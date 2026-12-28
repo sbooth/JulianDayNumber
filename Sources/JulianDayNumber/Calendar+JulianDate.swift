@@ -12,6 +12,9 @@ import Foundation
 /// The Julian date (JD) is the Julian day number (JDN) plus the fraction of a day since the preceding noon in Universal Time.
 /// Julian dates are expressed as a JDN with a decimal fraction added.
 ///
+/// - note: Because a Julian date is a `Double` the time of day is approximate. For present-day dates adjacent values
+/// are about 40 microseconds apart.
+///
 /// - seealso: [Julian day](https://en.wikipedia.org/wiki/Julian_day)
 public typealias JulianDate = Double
 
@@ -59,6 +62,9 @@ extension Calendar {
 	}
 
 	/// Converts the specified Julian date to a year, month, day, hour, minute, and second and returns the result.
+	///
+	/// - note: The time is not rounded and may be slightly earlier or later than the time used to create the Julian date.
+	/// For example, 10:20:00 may be returned as 10:19:59.99999. Round to the desired precision before displaying the time.
 	///
 	/// - parameter julianDate: A Julian date.
 	///

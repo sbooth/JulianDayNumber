@@ -27,6 +27,9 @@
 ///
 /// The Persian calendar epoch in the Julian calendar is June 16, 632 CE.
 ///
+/// - important: This is the historical calendar of the Yazdegerd era, which has no leap years. It is not the
+/// Solar Hijri calendar used in Iran today.
+///
 /// - seealso: [Persian calendar](https://en.wikipedia.org/wiki/Persian_calendar)
 public struct PersianCalendar: Calendar {
 	/// The Julian day number of the epoch of the Persian calendar.

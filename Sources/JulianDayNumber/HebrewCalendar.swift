@@ -54,6 +54,9 @@
 ///
 /// The Hebrew calendar epoch in the Julian calendar is October 7, 3761 BCE.
 ///
+/// - important: Converting a date to a Julian day number is a runtime error if the month doesn't exist in the year,
+/// for example month `13` in a common year. Use ``isValidDate(_:)`` to check dates from untrusted sources.
+///
 /// - seealso: [Hebrew calendar](https://en.wikipedia.org/wiki/Hebrew_calendar)
 public struct HebrewCalendar: Calendar {
 	/// The Julian day number of the epoch of the Hebrew calendar.
