@@ -125,7 +125,23 @@ public struct JulianCalendar: Calendar {
 	/// The Julian day number when the Julian calendar took effect.
 	///
 	/// This JDN corresponds to January 1, 45 BCE in the Julian calendar.
+	///
+	/// - note: This date is computed using the regular four-year leap year rule. Because leap years were
+	/// observed irregularly following Caesar's reform, the day the Romans called January 1, 45 BCE may differ slightly.
+	///
+	/// - seealso: ``stabilizationJulianDayNumber``
 	public static let effectiveJulianDayNumber: JulianDayNumber = 1704987
+
+	/// The Julian day number from which the Julian calendar's four-year leap year rule matches the dates used in Rome.
+	///
+	/// This JDN corresponds to March 1, 4 CE in the Julian calendar.
+	///
+	/// Following Caesar's reform leap days were mistakenly inserted every third year. Augustus corrected the error
+	/// by omitting leap days for a period, after which they were observed every fourth year. The details of the
+	/// correction are uncertain; this value assumes 4 CE was the last year in which a leap day was omitted.
+	///
+	/// Earlier dates follow the regular four-year rule and may not match the dates actually used in Rome.
+	public static let stabilizationJulianDayNumber: JulianDayNumber = 1722579
 
 	/// The number of months in one year.
 	public static let numberOfMonthsInYear = 12
@@ -136,6 +152,9 @@ public struct JulianCalendar: Calendar {
 	/// Returns `true` if the specified Julian day number occurred before the Julian calendar took effect.
 	///
 	/// The Julian calendar took effect on JDN 1704987.
+	///
+	/// - note: Dates on or after JDN 1704987 but before ``stabilizationJulianDayNumber`` are not considered proleptic,
+	/// although they may not match the dates actually used in Rome.
 	///
 	/// - parameter julianDayNumber: A Julian day number.
 	///
