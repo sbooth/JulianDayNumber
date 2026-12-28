@@ -251,4 +251,13 @@ import Testing
 		_ = JulianCalendar.dayOfWeek(.min)
 		_ = JulianCalendar.dayOfWeek(.max)
 	}
+
+	@Test func proleptic() {
+		#expect(JulianCalendar.julianDayNumberFrom(year: -44, month: 1, day: 1) == JulianCalendar.effectiveJulianDayNumber)
+		#expect(JulianCalendar.isProleptic(julianDayNumber: JulianCalendar.effectiveJulianDayNumber - 1))
+		#expect(!JulianCalendar.isProleptic(julianDayNumber: JulianCalendar.effectiveJulianDayNumber))
+		#expect(JulianCalendar.julianDayNumberFrom(year: 4, month: 3, day: 1) == JulianCalendar.stabilizationJulianDayNumber)
+		// Dates between adoption and stabilization are intentionally not considered proleptic
+		#expect(!JulianCalendar.isProleptic(julianDayNumber: JulianCalendar.stabilizationJulianDayNumber - 1))
+	}
 }

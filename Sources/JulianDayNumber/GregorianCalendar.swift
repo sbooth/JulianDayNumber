@@ -20,7 +20,7 @@
 /// | 7 | July | 31 |
 /// | 8 | August | 31 |
 /// | 9 | September | 30 |
-/// | 19 | October | 31 |
+/// | 10 | October | 31 |
 /// | 11 | November | 30 |
 /// | 12 | December | 31 |
 ///

@@ -92,8 +92,7 @@ public struct AstronomicalCalendar: Calendar {
 	public static func numberOfDays(inYear Y: Year) -> Int {
 		if Y > firstGregorianCalendarDate.year {
 			return GregorianCalendar.numberOfDays(inYear: Y)
-		}
-		else if Y < firstGregorianCalendarDate.year {
+		} else if Y < firstGregorianCalendarDate.year {
 			return JulianCalendar.numberOfDays(inYear: Y)
 		} else {
 			return 355
@@ -111,11 +110,9 @@ public struct AstronomicalCalendar: Calendar {
 	public static func numberOfDaysIn(month M: Month, year Y: Year) -> Int {
 		if (Y, M) > (firstGregorianCalendarDate.year, firstGregorianCalendarDate.month) {
 			return GregorianCalendar.numberOfDaysIn(month: M, year: Y)
-		}
-		else if (Y, M) < (firstGregorianCalendarDate.year, firstGregorianCalendarDate.month) {
+		} else if (Y, M) < (firstGregorianCalendarDate.year, firstGregorianCalendarDate.month) {
 			return JulianCalendar.numberOfDaysIn(month: M, year: Y)
-		}
-		else {
+		} else {
 			return 21
 		}
 	}
