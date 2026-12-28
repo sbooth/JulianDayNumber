@@ -155,6 +155,11 @@ import Testing
 		let maxJ = GregorianCalendar.julianDayNumberFromDate(maxDate)
 		#expect(maxJ == .max)
 
+		// Values between Int.max / 4 and Int.max
+		for J in [.max / 4 - 68568, .max / 4, .max / 2, .max - 68570] {
+			#expect(GregorianCalendar.julianDayNumberFromDate(GregorianCalendar.dateFromJulianDayNumber(J)) == J)
+		}
+
 		_ = GregorianCalendar.isLeapYear(.min)
 		_ = GregorianCalendar.isLeapYear(.max)
 
