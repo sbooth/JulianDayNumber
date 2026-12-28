@@ -161,4 +161,15 @@ import Testing
 		_ = GregorianCalendar.dayOfWeek(.min)
 		_ = GregorianCalendar.dayOfWeek(.max)
 	}
+
+	@Test func easterProleptic() {
+		#expect(GregorianCalendar.easter(year: 216) == (4, 21))
+		#expect(GregorianCalendar.easter(year: 222) == (4, 14))
+
+		for Y in -1000...1600 {
+			let (M, D) = GregorianCalendar.easter(year: Y)
+			#expect(GregorianCalendar.dayOfWeek(GregorianCalendar.julianDayNumberFrom(year: Y, month: M, day: D)) == 1)
+			#expect((M, D) == GregorianCalendar.easter(year: Y + 5700000))
+		}
+	}
 }
