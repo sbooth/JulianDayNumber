@@ -35,13 +35,15 @@ public struct JulianCalendar: Calendar {
 	/// This JDN corresponds to January 1, 1 CE in the Julian calendar.
 	public static let epoch: JulianDayNumber = 1721424
 
-	/// The recurrence (solar) cycle of the Julian calendar is 21 common years of 365 days and 7 leap years of 366 days.
-	static let recurrenceCycle = (years: 28, days: 10227)
+	/// The leap year cycle of the Julian calendar is 3 common years of 365 days and 1 leap year of 366 days.
+	static let leapYearCycle = (years: 4, days: 1461)
 
-	/// The leap year cycle of the Julian calendar.
+	/// The era arithmetic for the Julian calendar.
+	///
+	/// Era 0 begins on March 1, 1 BCE in the Julian calendar, which is JDN 1721118 = 1178 × 1461 + 60.
 	@inline(__always)
 	private static var era: EraArithmetic {
-		EraArithmetic(years: 4, days: 1461, zeroBlock: 1178, zeroDayOfBlock: 60)
+		EraArithmetic(years: leapYearCycle.years, days: leapYearCycle.days, zeroBlock: 1178, zeroDayOfBlock: 60)
 	}
 
 	public static func julianDayNumberFromDate(_ date: DateType) -> JulianDayNumber {

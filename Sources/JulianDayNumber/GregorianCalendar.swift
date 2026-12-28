@@ -41,9 +41,13 @@ public struct GregorianCalendar: Calendar {
 	public static let epoch: JulianDayNumber = 1721426
 
 	/// The recurrence (solar) cycle of the Gregorian calendar is 303 common years of 365 days and 97 leap years of 366 days.
+	///
+	/// This is also the leap year cycle because 146097 days is a whole number of weeks.
 	static let recurrenceCycle = (years: 400, days: 146097)
 
-	/// The leap year cycle of the Gregorian calendar.
+	/// The era arithmetic for the Gregorian calendar.
+	///
+	/// Era 0 begins on March 1, 1 BCE in the Gregorian calendar, which is JDN 1721120 = 11 × 146097 + 114053.
 	@inline(__always)
 	private static var era: EraArithmetic {
 		EraArithmetic(years: recurrenceCycle.years, days: recurrenceCycle.days, zeroBlock: 11, zeroDayOfBlock: 114053)
