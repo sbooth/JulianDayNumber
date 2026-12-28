@@ -20,13 +20,17 @@ import Testing
 	let maxYear = 9999
 #endif
 
+	// `#expect` is slow when evaluated for millions of dates so only mismatches are recorded
 	func testCalendar<C>(_ calendar: C.Type) where C: Calendar {
 		for year in minYear...maxYear {
 			for month in 1...calendar.numberOfMonths(inYear: year) {
 				for day in 1...calendar.numberOfDaysIn(month: month, year: year) {
 					let jdn = calendar.julianDayNumberFrom(year: year, month: month, day: day)
 					let (Y, M, D) = calendar.dateFromJulianDayNumber(jdn)
-					#expect((year, month, day) == (Y, M, D))
+					if (year, month, day) != (Y, M, D) {
+						Issue.record("Expected \((year, month, day)) for JDN \(jdn), got \((Y, M, D))")
+						return
+					}
 				}
 			}
 		}
@@ -42,13 +46,12 @@ import Testing
 				for day in 1...AstronomicalCalendar.numberOfDaysIn(month: month, year: year) {
 					let jdn = AstronomicalCalendar.julianDayNumberFrom(year: year, month: month, day: day)
 					let (Y, M, D) = AstronomicalCalendar.dateFromJulianDayNumber(jdn)
-					#expect(year == Y)
-					#expect(month == M)
-					// Handle Julian to Gregorian calendar changeover by ignoring "nonexistent" dates
-					if Y == 1582 && M == 10 && (day > 4 && day < 15) {
-						continue
+					// Handle Julian to Gregorian calendar changeover by ignoring the day of "nonexistent" dates
+					let isNonexistent = year == 1582 && month == 10 && day > 4 && day < 15
+					if year != Y || month != M || (day != D && !isNonexistent) {
+						Issue.record("Expected \((year, month, day)) for JDN \(jdn), got \((Y, M, D))")
+						return
 					}
-					#expect(day == D)
 				}
 			}
 		}
@@ -104,7 +107,10 @@ import Testing
 		for J in minJ...maxJ {
 			let (b, k, t, u, d) = MayaCalendar.longCountFromJulianDayNumber(J)
 			let jdn = MayaCalendar.julianDayNumberFromLongCount(baktun: b, katun: k, tun: t, uinal: u, kin: d)
-			#expect(J == jdn)
+			if J != jdn {
+				Issue.record("Expected JDN \(J), got \(jdn)")
+				return
+			}
 		}
 	}
 
