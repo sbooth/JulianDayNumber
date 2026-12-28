@@ -97,9 +97,9 @@ public struct MayaCalendar: CalendarProtocol {
 
 	/// A kin is one day and is numbered from `0` to `19`.
 	public typealias Kin = Int
-	/// A uinal is 20 kin and is numbered from `0` to `19`.
+	/// A uinal is 20 kin and is numbered from `0` to `17`.
 	public typealias Uinal = Int
-	/// A tun is 18 uinal and is numbered from `0` to `17`.
+	/// A tun is 18 uinal and is numbered from `0` to `19`.
 	public typealias Tun = Int
 	/// A katun is 20 tun and is numbered from `0` to `19`.
 	public typealias Katun = Int
@@ -148,10 +148,10 @@ extension MayaCalendar {
 		var baktun, katun, tun, uinal, kin: Int
 
 		// Compute the long count cycle values
-		(uinal, kin) = J.quotientAndRemainder(dividingBy: kinPerUinal)
-		(tun, uinal) = uinal.quotientAndRemainder(dividingBy: uinalPerTun)
-		(katun, tun) = tun.quotientAndRemainder(dividingBy: tunPerKatun)
-		(baktun, katun) = katun.quotientAndRemainder(dividingBy: katunPerBaktun)
+		(uinal, kin) = J.flooredQuotientAndRemainder(dividingBy: kinPerUinal)
+		(tun, uinal) = uinal.flooredQuotientAndRemainder(dividingBy: uinalPerTun)
+		(katun, tun) = tun.flooredQuotientAndRemainder(dividingBy: tunPerKatun)
+		(baktun, katun) = katun.flooredQuotientAndRemainder(dividingBy: katunPerBaktun)
 
 		// Correct for the epoch
 		kin -= longCountAtTrueEpoch.kin
@@ -231,7 +231,7 @@ extension MayaCalendar {
 	/// - returns: `true` if the specified long count is valid.
 	public static func isValidLongCount(baktun: Baktun, katun: Katun, tun: Tun, uinal: Uinal, kin: Kin) -> Bool {
 		// TODO: Determine the acceptable range of Baktun
-		/*abs(baktun) <= X &&*/ katun >= 0 && katun <= 19 && tun >= 0 && tun <= 17 && uinal >= 0 && uinal <= 19 && kin >= 0 && kin <= 19
+		/*abs(baktun) <= X &&*/ katun >= 0 && katun <= 19 && tun >= 0 && tun <= 19 && uinal >= 0 && uinal <= 17 && kin >= 0 && kin <= 19
 	}
 }
 
@@ -247,6 +247,9 @@ extension MayaCalendar {
 	/// The Haabʼ cycle began 348 days before the long count epoch.
 	/// The Haabʼ date at the long count epoch was 8 Kumkʼu.
 	public static let haabEpoch = longCountEpoch - 348
+
+	/// The number of days in a Calendar Round.
+	static let calendarRoundLength = 18980
 
 	/// A Tzolk’in number from `1` to `13`.
 	public typealias TzolkinNumber = Int
@@ -271,11 +274,13 @@ extension MayaCalendar {
 	///
 	/// - returns: The Calendar Round corresponding to the specified Julian day number.
 	public static func calendarRoundFromJulianDayNumber(_ J: JulianDayNumber) -> CalendarRound {
-		let T = J - tzolkinEpoch
-		let H = J - haabEpoch
+		// Reduce `J` before subtracting the epochs to avoid overflow
+		let R = J.flooredRemainder(dividingBy: calendarRoundLength)
+		let T = (R - tzolkinEpoch).flooredRemainder(dividingBy: 260)
+		let H = (R - haabEpoch).flooredRemainder(dividingBy: 365)
 
 		let (number, name) = (T % 13 + 1, T % 20)
-		let (month, day) = (H % 365).quotientAndRemainder(dividingBy: 20)
+		let (month, day) = H.quotientAndRemainder(dividingBy: 20)
 
 		return (number, name + 1, day, month + 1)
 	}
@@ -290,12 +295,16 @@ extension MayaCalendar {
 	/// - parameter month: A Haabʼ month.
 	/// - parameter J0: A Julian day number to anchor the Calendar Round.
 	///
-	/// - returns: The most recent Julian day number corresponding to the specified Calendar Round occurring before the specified Julian day number or `nil` if none.
+	/// - returns: The most recent Julian day number corresponding to the specified Calendar Round occurring before the specified Julian day number or `nil` if the Calendar Round is invalid or the result is not representable.
 	public static func julianDayNumberFromCalendarRound(number: TzolkinNumber, name: TzolkinDayName, day: HaabDay, month: HaabMonth, before J0: JulianDayNumber) -> JulianDayNumber? {
 		guard let J = julianDayNumberFromCalendarRound(number: number, name: name, day: day, month: month) else {
 			return nil
 		}
-		return J0 + (J - J0) % 18980 - 18980
+		let R = J0.flooredRemainder(dividingBy: calendarRoundLength)
+		// The number of days before `J0`, from `1` to `calendarRoundLength`
+		let distance = calendarRoundLength - (J - R).flooredRemainder(dividingBy: calendarRoundLength)
+		let (result, overflow) = J0.subtractingReportingOverflow(distance)
+		return overflow ? nil : result
 	}
 
 	/// Returns the least recent Julian day number for a Calendar Round in the Maya calendar occurring on or after a Julian day number.
@@ -308,12 +317,16 @@ extension MayaCalendar {
 	/// - parameter month: A Haabʼ month.
 	/// - parameter J0: A Julian day number to anchor the Calendar Round.
 	///
-	/// - returns: The least recent Julian day number corresponding to the specified Calendar Round occurring on or after the specified Julian day number or `nil` if none.
+	/// - returns: The least recent Julian day number corresponding to the specified Calendar Round occurring on or after the specified Julian day number or `nil` if the Calendar Round is invalid or the result is not representable.
 	public static func julianDayNumberFromCalendarRound(number: TzolkinNumber, name: TzolkinDayName, day: HaabDay, month: HaabMonth, onOrAfter J0: JulianDayNumber = longCountEpoch) -> JulianDayNumber? {
 		guard let J = julianDayNumberFromCalendarRound(number: number, name: name, day: day, month: month) else {
 			return nil
 		}
-		return J0 - (J0 - J) % 18980 //+ 18980
+		let R = J0.flooredRemainder(dividingBy: calendarRoundLength)
+		// The number of days after `J0`, from `0` to `calendarRoundLength - 1`
+		let distance = (J - R).flooredRemainder(dividingBy: calendarRoundLength)
+		let (result, overflow) = J0.addingReportingOverflow(distance)
+		return overflow ? nil : result
 	}
 
 	/// Returns a possible Julian day number for a Calendar Round in the Maya calendar.
@@ -325,18 +338,23 @@ extension MayaCalendar {
 	///
 	/// - returns: A possible Julian day number corresponding to the specified Calendar Round or `nil` if none.
 	static func julianDayNumberFromCalendarRound(number: TzolkinNumber, name: TzolkinDayName, day: HaabDay, month: HaabMonth) -> JulianDayNumber? {
+		// The last Haabʼ month, Wayebʼ, has only five days
+		guard (1...13).contains(number), (1...20).contains(name), (1...19).contains(month), (0..<(month == 19 ? 5 : 20)).contains(day) else {
+			return nil
+		}
+
 		// The number of days into the Tzolkʼin cycle
-		let T = (40 * number + 221 * name - 1) % 260
+		let T = (40 * number + 221 * name - 1).flooredRemainder(dividingBy: 260)
 
 		// The number of days into the Haabʼ cycle
 		let H = 20 * (month - 1) + day
 
 		// Not all combinations of H and T are valid
-		guard (H - T) % 5 == 4 else {
+		guard (H - T).flooredRemainder(dividingBy: 5) == 4 else {
 			return nil
 		}
 
-		return (365 * T - 364 * H + 7600) % 18980
+		return (365 * T - 364 * H + 7600).flooredRemainder(dividingBy: calendarRoundLength)
 	}
 }
 
