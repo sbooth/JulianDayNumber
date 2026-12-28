@@ -245,27 +245,40 @@ import Testing
 		#expect(HebrewCalendar.dateAndTimeFromJulianDate(365594433.5) == (999999, 12, 29, 0, 0, 0))
 	}
 
+	@Test func postponementThreshold() {
+		// The molad of Tishrei 639802 is Monday, 15 hours and 588 parts, one part before the threshold for postponement
+		#expect(HebrewCalendar.firstDayOfTishrei(year: 639802) == 234033275)
+		#expect(HebrewCalendar.numberOfDays(inYear: 639801) == 384)
+		#expect(HebrewCalendar.numberOfDays(inYear: 639802) == 355)
+	}
+
+	@Test func recurrenceCycleBoundaries() {
+		let days = HebrewCalendar.recurrenceCycle.days
+		let years = HebrewCalendar.recurrenceCycle.years
+		for J in stride(from: 0, through: 700_000, by: 97) {
+			let (Y, M, D) = HebrewCalendar.dateFromJulianDayNumber(J)
+			for cycle in [-2, -1, 1, 2] {
+				let date = HebrewCalendar.dateFromJulianDayNumber(J + cycle * days)
+				if date != (Y + cycle * years, M, D) || HebrewCalendar.julianDayNumberFromDate(date) != J + cycle * days {
+					Issue.record("Incorrect Hebrew date \(date) for JDN \(J + cycle * days)")
+				}
+			}
+		}
+	}
+
 	@Test func arithmeticLimits() {
-		// Values smaller than this cause an arithmetic overflow in dateFromJulianDayNumber
-//		let smallestJDNForHebrewCalendar: JulianDayNumber = .min + 106959827
-		// Values smaller than this cause an arithmetic overflow in julianDayNumberFrom
-		let smallestJDNForHebrewCalendar: JulianDayNumber = .min + 106960181
-		var (Y, M, D) = HebrewCalendar.dateFromJulianDayNumber(smallestJDNForHebrewCalendar)
-		var jdn = HebrewCalendar.julianDayNumberFrom(year: Y, month: M, day: D)
-		#expect(smallestJDNForHebrewCalendar == jdn)
+		for J in [.min, .min + 1, .min / 2, .max / 2, .max - 1, .max] {
+			#expect(HebrewCalendar.julianDayNumberFromDate(HebrewCalendar.dateFromJulianDayNumber(J)) == J)
+		}
 
 #if _pointerBitWidth(_64)
-		// Values larger than this cause an arithmetic overflow in dateFromJulianDayNumber
-#if true
-		let largestJDNForHebrewCalendar: JulianDayNumber = 355839970905664
-#else
-		let largestJDNForHebrewCalendar: JulianDayNumber = 343469932136373189
-#endif
-		(Y, M, D) = HebrewCalendar.dateFromJulianDayNumber(largestJDNForHebrewCalendar)
-		jdn = HebrewCalendar.julianDayNumberFrom(year: Y, month: M, day: D)
-		#expect(largestJDNForHebrewCalendar == jdn)
+		// Larger than the previous upper limit
+		let J: JulianDayNumber = 355839970905665
+		#expect(HebrewCalendar.julianDayNumberFromDate(HebrewCalendar.dateFromJulianDayNumber(J)) == J)
 #endif
 
+		_ = HebrewCalendar.numberOfDays(inYear: .min)
+		_ = HebrewCalendar.numberOfDays(inYear: .max)
 		_ = HebrewCalendar.isLeapYear(.min)
 		_ = HebrewCalendar.isLeapYear(.max)
 	}

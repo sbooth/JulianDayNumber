@@ -64,35 +64,37 @@ public struct HebrewCalendar: Calendar {
 	/// The recurrence cycle of the Hebrew calendar is 689,472 years, 8,527,680 months, 35,975,351 weeks, or 251,827,457 days.
 	static let recurrenceCycle = (years: 689472, days: 251827457)
 
-	public static func julianDayNumberFromDate(_ date: DateType) -> JulianDayNumber {
-		var Y = date.year
-		var cycles = 0
+	/// Translates a year into the first recurrence cycle.
+	///
+	/// - parameter Y: A year number.
+	///
+	/// - returns: The number of cycles from the first recurrence cycle and the equivalent year from `1` to `recurrenceCycle.years`.
+	private static func cycleAndYear(_ Y: Year) -> (cycle: Int, year: Year) {
+		let (cycle, year) = Y.flooredQuotientAndRemainder(dividingBy: recurrenceCycle.years)
+		return year == 0 ? (cycle - 1, recurrenceCycle.years) : (cycle, year)
+	}
 
-		if Y < 1 {
-			cycles = (1 - Y) / recurrenceCycle.years + 1
-			Y += cycles * recurrenceCycle.years
-		}
+	public static func julianDayNumberFromDate(_ date: DateType) -> JulianDayNumber {
+		var (cycle, Y) = cycleAndYear(date.year)
 
 		let a = firstDayOfTishrei(year: Y)
 		let b = firstDayOfTishrei(year: Y + 1)
 		let K = b - a - 352 - 27 * (((7 * Y + 13) % 19) / 12)
-		var J = a + A[K - 1][date.month - 1] + date.day - 1
+		let J = a + A[K - 1][date.month - 1] + date.day - 1
 
-		if cycles > 0 {
-			J -= cycles * recurrenceCycle.days
-		}
+		let (carry, day) = J.flooredQuotientAndRemainder(dividingBy: recurrenceCycle.days)
+		cycle += carry
 
-		return J
+		// For negative cycles avoid overflow in the product when the result is representable
+		return cycle < 0 ? (cycle + 1) * recurrenceCycle.days + (day - recurrenceCycle.days) : cycle * recurrenceCycle.days + day
 	}
 
 	public static func dateFromJulianDayNumber(_ J: JulianDayNumber) -> DateType {
-		var J = J
-		var cycles = 0
-
+		// Translate `J` into the first recurrence cycle, which starts at the epoch
+		var (cycle, J) = J.flooredQuotientAndRemainder(dividingBy: recurrenceCycle.days)
 		if J < epoch {
-			let qr = J.quotientAndRemainder(dividingBy: -recurrenceCycle.days)
-			cycles = qr.quotient + 1
-			J = recurrenceCycle.days + qr.remainder
+			cycle -= 1
+			J += recurrenceCycle.days
 		}
 
 		var Y = yearContaining(julianDayNumber: J)
@@ -105,9 +107,7 @@ public struct HebrewCalendar: Calendar {
 		let M = AK.lastIndex(where: {$0 < c})! + 1
 		let D = c - AK[M - 1]
 
-		if cycles != 0 {
-			Y -= cycles * recurrenceCycle.years
-		}
+		Y += cycle * recurrenceCycle.years
 
 		return (Y, M, D)
 	}
@@ -167,13 +167,7 @@ public struct HebrewCalendar: Calendar {
 	}
 
 	public static func numberOfDays(inYear Y: Year) -> Int {
-		var Y = Y
-		var cycles = 0
-
-		if Y < 1 {
-			cycles = (1 - Y) / recurrenceCycle.years + 1
-			Y += cycles * recurrenceCycle.years
-		}
+		let Y = cycleAndYear(Y).year
 
 		let a = firstDayOfTishrei(year: Y)
 		let b = firstDayOfTishrei(year: Y + 1)
@@ -195,13 +189,7 @@ public struct HebrewCalendar: Calendar {
 			return 0
 		}
 
-		var Y = Y
-		var cycles = 0
-
-		if Y < 1 {
-			cycles = (1 - Y) / recurrenceCycle.years + 1
-			Y += cycles * recurrenceCycle.years
-		}
+		let Y = cycleAndYear(Y).year
 
 		let a = firstDayOfTishrei(year: Y)
 		let b = firstDayOfTishrei(year: Y + 1)
@@ -230,56 +218,25 @@ extension HebrewCalendar {
 		// calculate correct values for the first day of Tishrei in proleptic years. However,
 		// this isn't a public function and the callers perform the translation before calling.
 
-#if false
-		// Arithmetic upper limit
-		// `Y` values larger than this cause overflow when `b` is computed
-//		let maxY = ((((.max - 31524) / 765433) * 19) + 234) / 235
-//		precondition(Y <= maxY, "First day of Tishrei calculations overflow with year numbers > \(maxY)")
-		let b = 31524 + 765433 * ((235 * Y - 234) / 19)
-		var d = b / 25920
-		let e = b % 25920
-#else
-		// Arithmetic upper limit
-		// `Y` values larger than this cause overflow when `b` is computed
-		let maxY = (((.max / 793) * 19) + 234) / 235
-
-		var Y = Y
-		var cycles = 0
-		var adjusted = false
-
-		// Translate out-of-range years into the valid range using
-		// multiples of the cycle
-		if Y > maxY {
-			adjusted = true
-			cycles = (Y - maxY) / recurrenceCycle.years
-			Y -= cycles * recurrenceCycle.years
-			Y -= recurrenceCycle.years
-		}
-
 		// Richards states:
 		//   > N.B. If integers requiring more than 15 bits are not acceptable, steps 1 to 3 may be replaced by:
 		// [the steps below]
+		// The multiple of 1080 in `a` is added directly to `c` so that `793 * a` can't overflow a 32-bit `Int`
 
 		let a = (235 * Y - 234) / 19
-		let b = 204 + 793 * a
-		let c = 5 + 12 * a + b / 1080
+		let b = 204 + 793 * (a % 1080)
+		let c = 5 + 12 * a + 793 * (a / 1080) + b / 1080
 		var d = 1 + 29 * a + c / 24
 		let e = (b % 1080) + 1080 * (c % 24)
-#endif
 		let f = 1 + (d % 7)
 		let g = ((7 * Y + 13) % 19) / 12
 		let h = ((7 * Y + 6) % 19) / 12
-		if e >= 19440 || (e >= 9924 && f == 3 && g == 0) || (e >= 16788 && f == 2 && g == 0 && h == 1) {
+		// Richards gives 16788 (15h 588p) for the last condition in Algorithm 5, but the rule
+		// is 15h 589p, or 16789, as stated in his own description of the postponements (p. 604).
+		if e >= 19440 || (e >= 9924 && f == 3 && g == 0) || (e >= 16789 && f == 2 && g == 0 && h == 1) {
 			d = d + 1
 		}
-		var D = d + (((d + 5) % 7) % 2) + 347997
-
-		if adjusted {
-			D += cycles * recurrenceCycle.days
-			D += recurrenceCycle.days
-		}
-
-		return D
+		return d + (((d + 5) % 7) % 2) + 347997
 	}
 
 	/// Returns the year A.M. containing the specified Julian day number.
@@ -290,21 +247,8 @@ extension HebrewCalendar {
 	static func yearContaining(julianDayNumber J: JulianDayNumber) -> Year {
 		precondition(J >= epoch, "Julian day number must be >= epoch")
 
-#if true
-//		let maxJ = .max / 25920 + 347996
-//		precondition(J <= maxJ, "Year containing Julian Day Number calculations overflow with JDNs > \(maxJ)")
-		let M = (25920 * (J - 347996)) / 765433 + 1
-#else
-		// Richards states:
-		//   > N.B. The ratio 25 920/765 433 = 0.033 863 18;
-		//   > M may be set to the integral part of 0.033 863 18 * (J - 347 996).
-		// However, when using Double for the calculation the largest value
-		// for which the statement holds true is 9223372036854774895 (i.e. Int64.max - 912).
-		// Using Float80 (Intel-only) the statement is true for all 64-bit integers but that
-		// is not a good general-purpose solution.
-		let ratio: Double = 25920 / 765433
-		let M = Int(ratio * Double(J - 347996)) + 1
-#endif
+		// This product requires more than 32 bits
+		let M = Int(25920 * Int64(J - 347996) / 765433) + 1
 		var Y = 19 * (M / 235) + (19 * (M % 235) - 2) / 235 + 1
 		let K = firstDayOfTishrei(year: Y)
 		if K > J {
