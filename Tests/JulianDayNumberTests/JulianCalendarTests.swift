@@ -260,4 +260,12 @@ import Testing
 		// Dates between adoption and stabilization are intentionally not considered proleptic
 		#expect(!JulianCalendar.isProleptic(julianDayNumber: JulianCalendar.stabilizationJulianDayNumber - 1))
 	}
+
+	@Test func easterProleptic() {
+		for Y in -1000...1600 {
+			let (M, D) = JulianCalendar.easter(year: Y)
+			#expect(JulianCalendar.dayOfWeek(JulianCalendar.julianDayNumberFrom(year: Y, month: M, day: D)) == 1)
+			#expect((M, D) == JulianCalendar.easter(year: Y + 532))
+		}
+	}
 }

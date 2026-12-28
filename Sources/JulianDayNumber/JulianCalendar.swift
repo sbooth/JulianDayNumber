@@ -215,6 +215,8 @@ extension JulianCalendar {
 	/// - returns: The month and day of Easter in the specified year.
 	public static func easter(year Y: Year) -> (month: Month, day: Day) {
 		// Algorithm from the Explanatory Supplement to the Astronomical Almanac, 3rd edition, S.E Urban and P.K. Seidelmann eds., (Mill Valley, CA: University Science Books), Chapter 15, pp. 585-624.
+		// The dates of Easter repeat every 532 years
+		let Y = Y.flooredRemainder(dividingBy: 532)
 		let a = 22 + ((225 - 11 * (Y % 19)) % 30)
 		let g = a + ((56 + 6 * Y - Y / 4 - a) % 7)
 		let M = 3 + g / 32

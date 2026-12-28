@@ -222,12 +222,14 @@ extension GregorianCalendar {
 	/// - returns: The month and day of Easter in the specified year.
 	public static func easter(year Y: Year) -> (month: Month, day: Day) {
 		// Algorithm from the Explanatory Supplement to the Astronomical Almanac, 3rd edition, S.E Urban and P.K. Seidelmann eds., (Mill Valley, CA: University Science Books), Chapter 15, pp. 585-624.
+		// The dates of Easter repeat every 5,700,000 years
+		let Y = Y.flooredRemainder(dividingBy: 5_700_000)
 		let a = Y / 100
 		let b = a - a / 4
 		let c = (Y % 19)
-		let e = ((15 + 19 * c + b - (a - (a - 17) / 25) / 3) % 30)
+		let e = ((15 + 19 * c + b - (a - (a + 8) / 25 + 1) / 3) % 30)
 		let f = e - (c + 11 * e) / 319
-		let g = 22 + f + ((140004 - Y - Y / 4 + b - f) % 7)
+		let g = 22 + f + (4 - Y - Y / 4 + b - f).flooredRemainder(dividingBy: 7)
 		let M = 3 + g / 32
 		let D = 1 + ((g - 1) % 31)
 		return (M, D)
