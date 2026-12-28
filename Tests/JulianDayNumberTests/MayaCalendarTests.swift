@@ -17,13 +17,26 @@ import Testing
 	@Test func dateValidation() {
 		#expect(MayaCalendar.isValidLongCount(baktun: 0, katun: 0, tun: 0, uinal: 0, kin: 19))
 		#expect(!MayaCalendar.isValidLongCount(baktun: 0, katun: 0, tun: 0, uinal: 0, kin: 20))
-		#expect(MayaCalendar.isValidLongCount(baktun: 0, katun: 0, tun: 0, uinal: 19, kin: 0))
-		#expect(!MayaCalendar.isValidLongCount(baktun: 0, katun: 0, tun: 0, uinal: 20, kin: 0))
-		#expect(MayaCalendar.isValidLongCount(baktun: 0, katun: 0, tun: 17, uinal: 0, kin: 0))
-		#expect(!MayaCalendar.isValidLongCount(baktun: 0, katun: 0, tun: 18, uinal: 0, kin: 0))
+		#expect(MayaCalendar.isValidLongCount(baktun: 0, katun: 0, tun: 0, uinal: 17, kin: 0))
+		#expect(!MayaCalendar.isValidLongCount(baktun: 0, katun: 0, tun: 0, uinal: 18, kin: 0))
+		#expect(MayaCalendar.isValidLongCount(baktun: 0, katun: 0, tun: 19, uinal: 0, kin: 0))
+		#expect(!MayaCalendar.isValidLongCount(baktun: 0, katun: 0, tun: 20, uinal: 0, kin: 0))
 		#expect(MayaCalendar.isValidLongCount(baktun: 0, katun: 19, tun: 0, uinal: 0, kin: 0))
 		#expect(!MayaCalendar.isValidLongCount(baktun: 0, katun: 20, tun: 0, uinal: 0, kin: 0))
 		#expect(MayaCalendar.isValidLongCount(baktun: -1, katun: 0, tun: 0, uinal: 0, kin: 0))
+
+		// December 20, 2012, the last day of the twelfth baktun
+		#expect(MayaCalendar.dateFromJulianDayNumber(2456282) == (12, 19, 19, 17, 19))
+		#expect(MayaCalendar.isValidLongCount(baktun: 12, katun: 19, tun: 19, uinal: 17, kin: 19))
+	}
+
+	@Test func longCountsAreValid() {
+		for J in -200_000...800_000 {
+			let date = MayaCalendar.dateFromJulianDayNumber(J)
+			if !MayaCalendar.isValidDate(date) || MayaCalendar.julianDayNumberFromDate(date) != J {
+				Issue.record("Invalid long count \(date) for JDN \(J)")
+			}
+		}
 	}
 
 	@Test func longCount() {
@@ -58,6 +71,32 @@ import Testing
 		#expect(MayaCalendar.julianDayNumberFromCalendarRound(number: 4, name: 20, day: 8, month: 18, before: MayaCalendar.longCountEpoch) == MayaCalendar.longCountEpoch - 18980)
 
 		#expect(MayaCalendar.julianDayNumberFromCalendarRound(number: 1, name: 11, day: 10, month: 11) == nil)
+	}
+
+	@Test(arguments: [-5000, 0, 584283, 2400000, 2456283])
+	func calendarRoundSearch(anchor: JulianDayNumber) {
+		for J in anchor..<(anchor + 18980) {
+			let (number, name, day, month) = MayaCalendar.calendarRoundFromJulianDayNumber(J)
+			let next = MayaCalendar.julianDayNumberFromCalendarRound(number: number, name: name, day: day, month: month, onOrAfter: anchor)
+			let previous = MayaCalendar.julianDayNumberFromCalendarRound(number: number, name: name, day: day, month: month, before: anchor)
+			if next != J || previous != J - 18980 {
+				Issue.record("Incorrect search results for JDN \(J)")
+			}
+		}
+	}
+
+	@Test func calendarRoundRange() {
+		#expect(MayaCalendar.calendarRoundFromJulianDayNumber(584282) == (3, 19, 7, 18))
+
+		for J in -20_000...600_000 {
+			let (number, name, day, month) = MayaCalendar.calendarRoundFromJulianDayNumber(J)
+			if !(1...13).contains(number) || !(1...20).contains(name) || !(0...19).contains(day) || !(1...19).contains(month) {
+				Issue.record("Calendar Round out of range for JDN \(J)")
+			}
+		}
+
+		_ = MayaCalendar.calendarRoundFromJulianDayNumber(.min)
+		_ = MayaCalendar.calendarRoundFromJulianDayNumber(.max)
 	}
 
 	@Test func lordOfTheNight() {
