@@ -257,6 +257,7 @@ import Testing
 		#expect(JulianCalendar.isProleptic(julianDayNumber: JulianCalendar.effectiveJulianDayNumber - 1))
 		#expect(!JulianCalendar.isProleptic(julianDayNumber: JulianCalendar.effectiveJulianDayNumber))
 		#expect(JulianCalendar.julianDayNumberFrom(year: 4, month: 3, day: 1) == JulianCalendar.stabilizationJulianDayNumber)
+		// Dates between adoption and stabilization are intentionally not considered proleptic
 		#expect(!JulianCalendar.isProleptic(julianDayNumber: JulianCalendar.stabilizationJulianDayNumber - 1))
 	}
 }
