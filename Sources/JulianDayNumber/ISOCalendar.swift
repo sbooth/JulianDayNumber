@@ -43,14 +43,16 @@ public struct ISOCalendar: CalendarProtocol {
 	static func isoWeeksInYear(_ Y: Int) -> Int {
 		/// Returns the day of the week for December 31st in the specified year.
 		///
-		/// - parameter Y: A Gregorian year number.
+		/// - parameter Y: A Gregorian year number in the half-open interval `[0, 400)`.
 		///
 		/// - returns: The day of the week for December 31st in the specified year.
 		func p(_ Y: Int) -> Int {
 			(Y + Y / 4 - Y / 100 + Y / 400) % 7
 		}
 
-		if p(Y) == 4 || p(Y - 1) == 3 {
+		// The days of the week repeat every 400 years
+		let y = Y.flooredRemainder(dividingBy: 400)
+		if p(y) == 4 || p((y + 399) % 400) == 3 {
 			return 53
 		}
 		return 52
@@ -69,7 +71,6 @@ public struct ISOCalendar: CalendarProtocol {
 	}
 
 	public static func isValidDate(_ date: (year: Year, week: WeekNumber, weekday: WeekdayNumber)) -> Bool {
-		// TODO: Is this correct?
 		date.weekday > 0 && date.weekday <= 7 && date.week > 0 && date.week <= isoWeeksInYear(date.year)
 	}
 
