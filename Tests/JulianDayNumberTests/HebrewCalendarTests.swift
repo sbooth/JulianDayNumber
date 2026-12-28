@@ -267,9 +267,15 @@ import Testing
 	}
 
 	@Test func arithmeticLimits() {
-		for J in [.min, .min + 1, .min / 2, 355839970905665, .max / 2, .max - 1, .max] {
+		for J in [.min, .min + 1, .min / 2, .max / 2, .max - 1, .max] {
 			#expect(HebrewCalendar.julianDayNumberFromDate(HebrewCalendar.dateFromJulianDayNumber(J)) == J)
 		}
+
+#if _pointerBitWidth(_64)
+		// Larger than the previous upper limit
+		let J: JulianDayNumber = 355839970905665
+		#expect(HebrewCalendar.julianDayNumberFromDate(HebrewCalendar.dateFromJulianDayNumber(J)) == J)
+#endif
 
 		_ = HebrewCalendar.numberOfDays(inYear: .min)
 		_ = HebrewCalendar.numberOfDays(inYear: .max)

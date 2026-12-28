@@ -221,10 +221,11 @@ extension HebrewCalendar {
 		// Richards states:
 		//   > N.B. If integers requiring more than 15 bits are not acceptable, steps 1 to 3 may be replaced by:
 		// [the steps below]
+		// The multiple of 1080 in `a` is added directly to `c` so that `793 * a` can't overflow a 32-bit `Int`
 
 		let a = (235 * Y - 234) / 19
-		let b = 204 + 793 * a
-		let c = 5 + 12 * a + b / 1080
+		let b = 204 + 793 * (a % 1080)
+		let c = 5 + 12 * a + 793 * (a / 1080) + b / 1080
 		var d = 1 + 29 * a + c / 24
 		let e = (b % 1080) + 1080 * (c % 24)
 		let f = 1 + (d % 7)
