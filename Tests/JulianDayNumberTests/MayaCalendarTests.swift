@@ -85,6 +85,54 @@ import Testing
 		}
 	}
 
+	@Test func calendarRoundSearchLimits() {
+		func before(_ round: MayaCalendar.CalendarRound, _ J0: JulianDayNumber) -> JulianDayNumber? {
+			MayaCalendar.julianDayNumberFromCalendarRound(number: round.number, name: round.name, day: round.day, month: round.month, before: J0)
+		}
+		func onOrAfter(_ round: MayaCalendar.CalendarRound, _ J0: JulianDayNumber) -> JulianDayNumber? {
+			MayaCalendar.julianDayNumberFromCalendarRound(number: round.number, name: round.name, day: round.day, month: round.month, onOrAfter: J0)
+		}
+
+		let first = MayaCalendar.calendarRoundFromJulianDayNumber(.min)
+		#expect(before(first, .min + 1) == .min)
+		#expect(before(first, .min) == nil)
+		#expect(onOrAfter(first, .min) == .min)
+
+		let last = MayaCalendar.calendarRoundFromJulianDayNumber(.max)
+		#expect(onOrAfter(last, .max) == .max)
+		#expect(before(last, .max) == .max - 18980)
+		#expect(onOrAfter(MayaCalendar.calendarRoundFromJulianDayNumber(.max - 1), .max) == nil)
+	}
+
+	@Test func calendarRoundValidation() {
+		// Each valid Calendar Round occurs once per cycle and all other combinations are rejected
+		var count = 0
+		for number in -1...15 {
+			for name in -1...22 {
+				for month in -1...21 {
+					for day in -1...21 {
+						let next = MayaCalendar.julianDayNumberFromCalendarRound(number: number, name: name, day: day, month: month, onOrAfter: 584283)
+						let previous = MayaCalendar.julianDayNumberFromCalendarRound(number: number, name: name, day: day, month: month, before: 584283)
+						if (next == nil) != (previous == nil) {
+							Issue.record("Inconsistent results for \((number, name, day, month))")
+						}
+						guard let next else {
+							continue
+						}
+						count += 1
+						if MayaCalendar.calendarRoundFromJulianDayNumber(next) != (number, name, day, month) {
+							Issue.record("Incorrect result for \((number, name, day, month))")
+						}
+					}
+				}
+			}
+		}
+		#expect(count == 18980)
+
+		#expect(MayaCalendar.julianDayNumberFromCalendarRound(number: 14, name: 2, day: 0, month: 12) == nil)
+		#expect(MayaCalendar.julianDayNumberFromCalendarRound(number: .max, name: .max, day: .max, month: .max) == nil)
+	}
+
 	@Test func calendarRoundRange() {
 		#expect(MayaCalendar.calendarRoundFromJulianDayNumber(584282) == (3, 19, 7, 18))
 

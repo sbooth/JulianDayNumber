@@ -295,13 +295,16 @@ extension MayaCalendar {
 	/// - parameter month: A Haabʼ month.
 	/// - parameter J0: A Julian day number to anchor the Calendar Round.
 	///
-	/// - returns: The most recent Julian day number corresponding to the specified Calendar Round occurring before the specified Julian day number or `nil` if none.
+	/// - returns: The most recent Julian day number corresponding to the specified Calendar Round occurring before the specified Julian day number or `nil` if the Calendar Round is invalid or the result is not representable.
 	public static func julianDayNumberFromCalendarRound(number: TzolkinNumber, name: TzolkinDayName, day: HaabDay, month: HaabMonth, before J0: JulianDayNumber) -> JulianDayNumber? {
 		guard let J = julianDayNumberFromCalendarRound(number: number, name: name, day: day, month: month) else {
 			return nil
 		}
 		let R = J0.flooredRemainder(dividingBy: calendarRoundLength)
-		return J0 - calendarRoundLength + (J - R).flooredRemainder(dividingBy: calendarRoundLength)
+		// The number of days before `J0`, from `1` to `calendarRoundLength`
+		let distance = calendarRoundLength - (J - R).flooredRemainder(dividingBy: calendarRoundLength)
+		let (result, overflow) = J0.subtractingReportingOverflow(distance)
+		return overflow ? nil : result
 	}
 
 	/// Returns the least recent Julian day number for a Calendar Round in the Maya calendar occurring on or after a Julian day number.
@@ -314,13 +317,16 @@ extension MayaCalendar {
 	/// - parameter month: A Haabʼ month.
 	/// - parameter J0: A Julian day number to anchor the Calendar Round.
 	///
-	/// - returns: The least recent Julian day number corresponding to the specified Calendar Round occurring on or after the specified Julian day number or `nil` if none.
+	/// - returns: The least recent Julian day number corresponding to the specified Calendar Round occurring on or after the specified Julian day number or `nil` if the Calendar Round is invalid or the result is not representable.
 	public static func julianDayNumberFromCalendarRound(number: TzolkinNumber, name: TzolkinDayName, day: HaabDay, month: HaabMonth, onOrAfter J0: JulianDayNumber = longCountEpoch) -> JulianDayNumber? {
 		guard let J = julianDayNumberFromCalendarRound(number: number, name: name, day: day, month: month) else {
 			return nil
 		}
 		let R = J0.flooredRemainder(dividingBy: calendarRoundLength)
-		return J0 + (J - R).flooredRemainder(dividingBy: calendarRoundLength)
+		// The number of days after `J0`, from `0` to `calendarRoundLength - 1`
+		let distance = (J - R).flooredRemainder(dividingBy: calendarRoundLength)
+		let (result, overflow) = J0.addingReportingOverflow(distance)
+		return overflow ? nil : result
 	}
 
 	/// Returns a possible Julian day number for a Calendar Round in the Maya calendar.
@@ -332,6 +338,11 @@ extension MayaCalendar {
 	///
 	/// - returns: A possible Julian day number corresponding to the specified Calendar Round or `nil` if none.
 	static func julianDayNumberFromCalendarRound(number: TzolkinNumber, name: TzolkinDayName, day: HaabDay, month: HaabMonth) -> JulianDayNumber? {
+		// The last Haabʼ month, Wayebʼ, has only five days
+		guard (1...13).contains(number), (1...20).contains(name), (1...19).contains(month), (0..<(month == 19 ? 5 : 20)).contains(day) else {
+			return nil
+		}
+
 		// The number of days into the Tzolkʼin cycle
 		let T = (40 * number + 221 * name - 1).flooredRemainder(dividingBy: 260)
 
