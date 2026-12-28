@@ -41,91 +41,29 @@ public struct GregorianCalendar: Calendar {
 	public static let epoch: JulianDayNumber = 1721426
 
 	/// The recurrence (solar) cycle of the Gregorian calendar is 303 common years of 365 days and 97 leap years of 366 days.
+	///
+	/// This is also the leap year cycle because 146097 days is a whole number of weeks.
 	static let recurrenceCycle = (years: 400, days: 146097)
 
-	/// The Gregorian calendar date corresponding to JDN 0.
-	static let jdnZero: DateType = (-4713, 11, 24)
-
-	// These algorithms are valid for all Gregorian calendar dates
-	// corresponding to JDN ≥ 0.
-	//
-	// For more information see:
-	//   Fliegel, H.F. & van Flandern, T.C. 1968, Communications of the ACM, 11, 657.
-	//   https://doi.org/10.1145/364096.364097
-
-	public static func julianDayNumberFromDate(_ date: DateType) -> JulianDayNumber {
-		// Years greater than maxY cause arithmetic overflow
-		// when computing J even when the final result is ≤ .max
-		// N.B. this is an estimated upper bound
-		let maxY = .max / 1461 - 4800
-
-		var Y = date.year
-		var cycles = 0
-		var adjustment = TemporalTranslation.none
-
-		// Translate out-of-range dates into the valid range using
-		// multiples of the Gregorian calendar's 400 year recurrence cycle
-		if Y > maxY {
-			adjustment = .negative
-			cycles = (Y - maxY) / recurrenceCycle.years
-			Y -= cycles * recurrenceCycle.years + recurrenceCycle.years
-		} else if date < jdnZero {
-			adjustment = .positive
-			cycles = (Y - jdnZero.year) / -recurrenceCycle.years
-			Y += cycles * recurrenceCycle.years + recurrenceCycle.years
-		}
-
-//		precondition((Y, date.month, date.day) >= minDate)
-		var J = (1461 * (Y + 4800 + (date.month - 14) / 12)) / 4
-				+ (367 * (date.month - 2 - 12 * ((date.month - 14) / 12))) / 12
-				- (3 * ((Y + 4900 + (date.month - 14) / 12) / 100)) / 4
-				+ date.day
-				- 32075
-
-		if adjustment == .negative {
-			J += cycles * recurrenceCycle.days
-			J += recurrenceCycle.days
-		} else if adjustment == .positive {
-			J -= cycles * recurrenceCycle.days
-			J -= recurrenceCycle.days
-		}
-
-		return J
+	/// The era arithmetic for the Gregorian calendar.
+	///
+	/// Era 0 begins on March 1, 1 BCE in the Gregorian calendar, which is JDN 1721120 = 11 × 146097 + 114053.
+	@inline(__always)
+	private static var era: EraArithmetic {
+		EraArithmetic(years: recurrenceCycle.years, days: recurrenceCycle.days, zeroBlock: 11, zeroDayOfBlock: 114053)
 	}
 
-	public static func dateFromJulianDayNumber(_ JD: JulianDayNumber) -> DateType {
-		// JDN values greater than maxJD cause arithmetic overflow
-		// when computing L
-		let maxJD = .max - 68569
+	public static func julianDayNumberFromDate(_ date: DateType) -> JulianDayNumber {
+		let (e, yoe, m) = era.eraFrom(year: date.year, month: date.month)
+		let doe = yoe * 365 + yoe / 4 - yoe / 100 + (153 * m + 2) / 5
+		return era.julianDayNumberFrom(era: e, dayOfEra: doe, day: date.day)
+	}
 
-		var JD = JD
-		var cycles = 0
-
-		// Translate out-of-range JDNs into the valid range using
-		// multiples of the Gregorian calendar's 146097 day recurrence cycle
-		if JD > maxJD || JD < 0 {
-			let qr = JD.quotientAndRemainder(dividingBy: -recurrenceCycle.days)
-			cycles = qr.quotient + 1
-			JD = recurrenceCycle.days + qr.remainder
-		}
-
-//		precondition(JD >= minJD)
-		var L = JD + 68569
-		let N = (4 * L) / 146097
-		L = L - (146097 * N + 3) / 4
-		let I = (4000 * (L + 1)) / 1461001
-		L = L - (1461 * I) / 4 + 31
-		let J = (80 * L) / 2447
-		let D = L - (2447 * J) / 80
-		L = J / 11
-		let M = J + 2 - 12 * L
-		var Y = 100 * (N - 49) + I + L
-
-		if cycles != 0 {
-			Y -= cycles * recurrenceCycle.years
-		}
-
-		return (Y, M, D)
+	public static func dateFromJulianDayNumber(_ J: JulianDayNumber) -> DateType {
+		let (e, doe) = era.eraFrom(julianDayNumber: J)
+		let yoe = (doe - doe / 1460 + doe / 36524 - doe / 146096) / 365
+		let doy = doe - (365 * yoe + yoe / 4 - yoe / 100)
+		return era.dateFrom(era: e, yearOfEra: yoe, dayOfYear: doy)
 	}
 
 	/// The Julian day number when the Gregorian calendar took effect.
