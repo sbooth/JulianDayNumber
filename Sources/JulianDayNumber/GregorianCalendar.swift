@@ -40,6 +40,16 @@ public struct GregorianCalendar: Calendar {
 	/// This JDN corresponds to January 3, 1 CE in the Julian calendar.
 	public static let epoch: JulianDayNumber = 1721426
 
+	/// The earliest date that can be converted to a Julian day number.
+	///
+	/// This is the date corresponding to JDN `Int.min`.
+	public static let earliestDate: DateType = dateFromJulianDayNumber(.min)
+
+	/// The latest date that can be converted to a Julian day number.
+	///
+	/// This is the date corresponding to JDN `Int.max`.
+	public static let latestDate: DateType = dateFromJulianDayNumber(.max)
+
 	/// The recurrence (solar) cycle of the Gregorian calendar is 303 common years of 365 days and 97 leap years of 366 days.
 	///
 	/// This is also the leap year cycle because 146097 days is a whole number of weeks.

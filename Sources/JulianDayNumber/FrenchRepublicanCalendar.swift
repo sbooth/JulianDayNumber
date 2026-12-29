@@ -39,6 +39,16 @@ public struct FrenchRepublicanCalendar: Calendar {
 	/// This JDN corresponds to September 22, 1792 in the Gregorian calendar.
 	public static let epoch: JulianDayNumber = 2375840
 
+	/// The earliest date that can be converted to a Julian day number.
+	///
+	/// This is the date corresponding to JDN `Int.min`.
+	public static let earliestDate: DateType = dateFromJulianDayNumber(.min)
+
+	/// The latest date that can be converted to a Julian day number.
+	///
+	/// This is the date corresponding to JDN `Int.max`.
+	public static let latestDate: DateType = dateFromJulianDayNumber(.max)
+
 	/// The converter for the French Republican calendar.
 	static let converter = JDNGregorianConverter(y: 6504, j: 111, m: 0, n: 13, r: 4, p: 1461, q: 0, v: 3, u: 1, s: 30, t: 0, w: 0, A: 396, B: 578797, C: -51)
 

@@ -35,6 +35,16 @@ public struct SakaCalendar: Calendar {
 	/// This JDN corresponds to March 24, 79 CE in the Julian calendar.
 	public static let epoch: JulianDayNumber = 1749995
 
+	/// The earliest date that can be converted to a Julian day number.
+	///
+	/// This is the date corresponding to JDN `Int.min`.
+	public static let earliestDate: DateType = dateFromJulianDayNumber(.min)
+
+	/// The latest date that can be converted to a Julian day number.
+	///
+	/// This is the date corresponding to JDN `Int.max`.
+	public static let latestDate: DateType = dateFromJulianDayNumber(.max)
+
 	/// The converter for the Śaka calendar.
 	static let converter = JDNSakaConverter()
 

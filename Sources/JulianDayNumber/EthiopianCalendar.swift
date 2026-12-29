@@ -34,6 +34,16 @@ public struct EthiopianCalendar: Calendar {
 	/// This JDN corresponds to August 29, 8 CE in the Julian calendar.
 	public static let epoch: JulianDayNumber = 1724221
 
+	/// The earliest date that can be converted to a Julian day number.
+	///
+	/// This is the date corresponding to JDN `Int.min`.
+	public static let earliestDate: DateType = dateFromJulianDayNumber(.min)
+
+	/// The latest date that can be converted to a Julian day number.
+	///
+	/// This is the date corresponding to JDN `Int.max`.
+	public static let latestDate: DateType = dateFromJulianDayNumber(.max)
+
 	/// The converter for the Ethiopian calendar.
 	static let converter = JDNConverter(y: 4720, j: 124, m: 0, n: 13, r: 4, p: 1461, q: 0, v: 3, u: 1, s: 30, t: 0, w: 0)
 

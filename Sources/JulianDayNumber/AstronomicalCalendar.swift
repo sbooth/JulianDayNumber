@@ -12,6 +12,16 @@ public struct AstronomicalCalendar: Calendar {
 	/// This JDN corresponds to January 1, 1 CE in the Julian calendar.
 	public static let epoch = JulianCalendar.epoch
 
+	/// The earliest date that can be converted to a Julian day number.
+	///
+	/// This is the date corresponding to JDN `Int.min`.
+	public static let earliestDate: DateType = dateFromJulianDayNumber(.min)
+
+	/// The latest date that can be converted to a Julian day number.
+	///
+	/// This is the date corresponding to JDN `Int.max`.
+	public static let latestDate: DateType = dateFromJulianDayNumber(.max)
+
 	/// The year, month, and day of the last valid Julian calendar date in the astronomical calendar.
 	public static let lastJulianCalendarDate: DateType = (year: 1582, month: 10, day: 4)
 

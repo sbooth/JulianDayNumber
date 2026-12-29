@@ -35,6 +35,16 @@ public struct JulianCalendar: Calendar {
 	/// This JDN corresponds to January 1, 1 CE in the Julian calendar.
 	public static let epoch: JulianDayNumber = 1721424
 
+	/// The earliest date that can be converted to a Julian day number.
+	///
+	/// This is the date corresponding to JDN `Int.min`.
+	public static let earliestDate: DateType = dateFromJulianDayNumber(.min)
+
+	/// The latest date that can be converted to a Julian day number.
+	///
+	/// This is the date corresponding to JDN `Int.max`.
+	public static let latestDate: DateType = dateFromJulianDayNumber(.max)
+
 	/// The leap year cycle of the Julian calendar is 3 common years of 365 days and 1 leap year of 366 days.
 	static let leapYearCycle = (years: 4, days: 1461)
 

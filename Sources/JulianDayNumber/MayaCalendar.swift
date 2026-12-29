@@ -90,6 +90,16 @@ public struct MayaCalendar: CalendarProtocol {
 	/// This JDN corresponds to September 6, 3114 BCE in the Julian calendar.
 	public static let epoch = longCountEpoch
 
+	/// The earliest date that can be converted to a Julian day number.
+	///
+	/// This is the date corresponding to JDN `Int.min`.
+	public static let earliestDate: DateType = dateFromJulianDayNumber(.min)
+
+	/// The latest date that can be converted to a Julian day number.
+	///
+	/// This is the date corresponding to JDN `Int.max`.
+	public static let latestDate: DateType = dateFromJulianDayNumber(.max)
+
 	/// The Julian day number of the Goodman-Martinez-Thompson correlation constant for the long count of the Maya calendar.
 	///
 	/// This JDN corresponds to September 6, 3114 BCE in the Julian calendar.

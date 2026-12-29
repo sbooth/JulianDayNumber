@@ -64,6 +64,16 @@ public struct HebrewCalendar: Calendar {
 	/// This JDN corresponds to October 7, 3761 BCE in the Julian calendar.
 	public static let epoch: JulianDayNumber = 347998
 
+	/// The earliest date that can be converted to a Julian day number.
+	///
+	/// This is the date corresponding to JDN `Int.min`.
+	public static let earliestDate: DateType = dateFromJulianDayNumber(.min)
+
+	/// The latest date that can be converted to a Julian day number.
+	///
+	/// This is the date corresponding to JDN `Int.max`.
+	public static let latestDate: DateType = dateFromJulianDayNumber(.max)
+
 	/// The recurrence cycle of the Hebrew calendar is 689,472 years, 8,527,680 months, 35,975,351 weeks, or 251,827,457 days.
 	static let recurrenceCycle = (years: 689472, days: 251827457)
 

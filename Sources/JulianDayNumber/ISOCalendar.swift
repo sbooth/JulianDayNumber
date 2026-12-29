@@ -26,6 +26,16 @@ public struct ISOCalendar: CalendarProtocol {
 	/// This JDN corresponds to January 3, 1 CE in the Julian calendar.
 	public static let epoch = GregorianCalendar.epoch
 
+	/// The earliest date that can be converted to a Julian day number.
+	///
+	/// This is the date corresponding to JDN `Int.min`.
+	public static let earliestDate: DateType = dateFromJulianDayNumber(.min)
+
+	/// The latest date that can be converted to a Julian day number.
+	///
+	/// This is the date corresponding to JDN `Int.max`.
+	public static let latestDate: DateType = dateFromJulianDayNumber(.max)
+
 	public static func julianDayNumberFromDate(_ date: DateType) -> JulianDayNumber {
 		GregorianCalendar.julianDayNumberFromDate(dateFromISO(year: date.year, week: date.week, weekday: date.weekday))
 	}
