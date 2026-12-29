@@ -11,13 +11,13 @@ import Testing
 @Suite struct BahaiCalendarTests {
 	@Test func epoch() {
 		#expect(BahaiCalendar.julianDayNumberFrom(year: 1, month: 1, day: 1) == BahaiCalendar.epoch)
-		#expect(BahaiCalendar.dateFromJulianDayNumber(BahaiCalendar.epoch) == (1, 1, 1))
+		#expect(BahaiCalendar.date(fromJulianDayNumber: BahaiCalendar.epoch) == (1, 1, 1))
 	}
 
 	@Test func dateValidation() {
-		#expect(BahaiCalendar.isValid(year: 1, month: 1, day: 1))
-		#expect(!BahaiCalendar.isValid(year: 3, month: 19, day: 5))
-		#expect(BahaiCalendar.isValid(year: 4, month: 19, day: 5))
+		#expect(BahaiCalendar.isValidDate(year: 1, month: 1, day: 1))
+		#expect(!BahaiCalendar.isValidDate(year: 3, month: 19, day: 5))
+		#expect(BahaiCalendar.isValidDate(year: 4, month: 19, day: 5))
 	}
 
 	@Test func leapYear() {
@@ -36,7 +36,7 @@ import Testing
 		for y in -500...500 {
 			let isLeap = BahaiCalendar.isLeapYear(y)
 			let j = BahaiCalendar.julianDayNumberFrom(year: y, month: 19, day: isLeap ? 5 : 4)
-			let d = BahaiCalendar.dateFromJulianDayNumber(j)
+			let d = BahaiCalendar.date(fromJulianDayNumber: j)
 			#expect(d.month == 19)
 			#expect(d.day == (isLeap ? 5 : 4))
 		}
@@ -88,8 +88,8 @@ import Testing
 	@Test func arithmeticLimits() {
 		for offset in 0..<1000 {
 			for J in [.min + offset, .max - offset] {
-				let date = BahaiCalendar.dateFromJulianDayNumber(J)
-				if BahaiCalendar.julianDayNumberFromDate(date) != J || !BahaiCalendar.isValidDate(date) {
+				let date = BahaiCalendar.date(fromJulianDayNumber: J)
+				if BahaiCalendar.julianDayNumber(from: date) != J || !BahaiCalendar.isValidDate(date) {
 					Issue.record("Incorrect date \(date) for JDN \(J)")
 				}
 			}

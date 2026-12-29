@@ -30,7 +30,7 @@
 /// is an arithmetic calendar, sometimes called the civil Islamic calendar, that approximates the lunar phases.
 ///
 /// - seealso: [Islamic calendar](https://en.wikipedia.org/wiki/Islamic_calendar)
-public struct IslamicCalendar: Calendar {
+public struct IslamicCalendar: YearMonthDayCalendar {
 	/// The Julian day number of the epoch of the Islamic calendar.
 	///
 	/// This JDN corresponds to July 16, 622 CE in the Julian calendar.
@@ -39,22 +39,22 @@ public struct IslamicCalendar: Calendar {
 	/// The earliest date that can be converted to a Julian day number.
 	///
 	/// This is the date corresponding to JDN `Int.min`.
-	public static let earliestDate: DateType = dateFromJulianDayNumber(.min)
+	public static let earliestDate: DateType = date(fromJulianDayNumber: .min)
 
 	/// The latest date that can be converted to a Julian day number.
 	///
 	/// This is the date corresponding to JDN `Int.max`.
-	public static let latestDate: DateType = dateFromJulianDayNumber(.max)
+	public static let latestDate: DateType = date(fromJulianDayNumber: .max)
 
 	/// The converter for the Islamic calendar.
 	static let converter = JDNConverter(y: 5519, j: 7664, m: 0, n: 12, r: 30, p: 10631, q: 14, v: 15, u: 100, s: 2951, t: 51, w: 10)
 
-	public static func julianDayNumberFromDate(_ date: DateType) -> JulianDayNumber {
-		converter.julianDayNumberFromDate(date)
+	public static func julianDayNumber(from date: DateType) -> JulianDayNumber {
+		converter.julianDayNumber(from: date)
 	}
 
-	public static func dateFromJulianDayNumber(_ J: JulianDayNumber) -> DateType {
-		converter.dateFromJulianDayNumber(J)
+	public static func date(fromJulianDayNumber J: JulianDayNumber) -> DateType {
+		converter.date(fromJulianDayNumber: J)
 	}
 
 	/// The number of months in one year.

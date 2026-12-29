@@ -27,7 +27,7 @@
 /// The Macedonian calendar epoch in the Julian calendar is September 1, 312 BCE.
 ///
 /// - seealso: [Macedonian calendar](https://en.wikipedia.org/wiki/Ancient_Macedonian_calendar)
-public struct MacedonianCalendar: Calendar {
+public struct MacedonianCalendar: YearMonthDayCalendar {
 	/// The Julian day number of the epoch of the Macedonian calendar.
 	///
 	/// This JDN corresponds to September 1, 312 BCE in the Julian calendar.
@@ -36,22 +36,22 @@ public struct MacedonianCalendar: Calendar {
 	/// The earliest date that can be converted to a Julian day number.
 	///
 	/// This is the date corresponding to JDN `Int.min`.
-	public static let earliestDate: DateType = dateFromJulianDayNumber(.min)
+	public static let earliestDate: DateType = date(fromJulianDayNumber: .min)
 
 	/// The latest date that can be converted to a Julian day number.
 	///
 	/// This is the date corresponding to JDN `Int.max`.
-	public static let latestDate: DateType = dateFromJulianDayNumber(.max)
+	public static let latestDate: DateType = date(fromJulianDayNumber: .max)
 
 	/// The converter for the Macedonian calendar.
 	static let converter = JDNConverter(y: 4405, j: 1401, m: 6, n: 12, r: 4, p: 1461, q: 0, v: 3, u: 5, s: 153, t: 2, w: 2)
 
-	public static func julianDayNumberFromDate(_ date: DateType) -> JulianDayNumber {
-		converter.julianDayNumberFromDate(date)
+	public static func julianDayNumber(from date: DateType) -> JulianDayNumber {
+		converter.julianDayNumber(from: date)
 	}
 
-	public static func dateFromJulianDayNumber(_ J: JulianDayNumber) -> DateType {
-		converter.dateFromJulianDayNumber(J)
+	public static func date(fromJulianDayNumber J: JulianDayNumber) -> DateType {
+		converter.date(fromJulianDayNumber: J)
 	}
 
 	/// The number of months in one year.

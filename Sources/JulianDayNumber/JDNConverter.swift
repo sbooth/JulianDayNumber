@@ -47,7 +47,7 @@ struct JDNConverter {
 	/// - parameter date: A date to convert.
 	///
 	/// - returns: The Julian day number corresponding to the specified date.
-	func julianDayNumberFromDate(_ date: Calendar.YearMonthDay) -> JulianDayNumber {
+	func julianDayNumber(from date: YearMonthDayCalendar.YearMonthDay) -> JulianDayNumber {
 		// Arithmetic upper limit
 		// `Y` values larger than this cause overflow when `e` is computed
 		let maxY = (.max / p) - y + (n - (date.month - m)) / n
@@ -91,7 +91,7 @@ struct JDNConverter {
 	/// - parameter J: A Julian day number.
 	///
 	/// - returns: The date corresponding to the specified Julian day number.
-	func dateFromJulianDayNumber(_ J: JulianDayNumber) -> Calendar.YearMonthDay {
+	func date(fromJulianDayNumber J: JulianDayNumber) -> YearMonthDayCalendar.YearMonthDay {
 		// Arithmetic upper limit
 		// `J` values larger than this cause overflow when `e` is computed
 		let maxJ = (.max - v) / r - j

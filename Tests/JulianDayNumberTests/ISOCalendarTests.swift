@@ -51,8 +51,8 @@ import Testing
 	}
 
 	@Test func julianDayNumber() {
-		#expect(ISOCalendar.julianDayNumberFromDate((2023, 46, 4)) == 2460265)
-		#expect(ISOCalendar.dateFromJulianDayNumber(2460265) == (2023, 46, 4))
+		#expect(ISOCalendar.julianDayNumber(from: (2023, 46, 4)) == 2460265)
+		#expect(ISOCalendar.date(fromJulianDayNumber: 2460265) == (2023, 46, 4))
 	}
 
 	@Test func thursdayRule() {
@@ -60,11 +60,11 @@ import Testing
 		for J in 1_400_000...2_000_000 {
 			let weekday = J % 7 + 1
 			let thursday = J - weekday + 4
-			let year = GregorianCalendar.dateFromJulianDayNumber(thursday).year
+			let year = GregorianCalendar.date(fromJulianDayNumber: thursday).year
 			let week = (thursday - GregorianCalendar.julianDayNumberFrom(year: year, month: 1, day: 1)) / 7 + 1
 
-			let date = ISOCalendar.dateFromJulianDayNumber(J)
-			if date != (year, week, weekday) || !ISOCalendar.isValidDate(date) || ISOCalendar.julianDayNumberFromDate(date) != J {
+			let date = ISOCalendar.date(fromJulianDayNumber: J)
+			if date != (year, week, weekday) || !ISOCalendar.isValidDate(date) || ISOCalendar.julianDayNumber(from: date) != J {
 				Issue.record("Incorrect ISO date \(date) for JDN \(J)")
 			}
 		}
@@ -73,8 +73,8 @@ import Testing
 	@Test func arithmeticLimits() {
 		for offset in 0..<1000 {
 			for J in [.min + offset, .max - offset] {
-				let date = ISOCalendar.dateFromJulianDayNumber(J)
-				if ISOCalendar.julianDayNumberFromDate(date) != J || !ISOCalendar.isValidDate(date) {
+				let date = ISOCalendar.date(fromJulianDayNumber: J)
+				if ISOCalendar.julianDayNumber(from: date) != J || !ISOCalendar.isValidDate(date) {
 					Issue.record("Incorrect date \(date) for JDN \(J)")
 				}
 			}

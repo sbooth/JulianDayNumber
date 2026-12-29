@@ -58,7 +58,7 @@
 /// for example month `13` in a common year. Use ``isValidDate(_:)`` to check dates from untrusted sources.
 ///
 /// - seealso: [Hebrew calendar](https://en.wikipedia.org/wiki/Hebrew_calendar)
-public struct HebrewCalendar: Calendar {
+public struct HebrewCalendar: YearMonthDayCalendar {
 	/// The Julian day number of the epoch of the Hebrew calendar.
 	///
 	/// This JDN corresponds to October 7, 3761 BCE in the Julian calendar.
@@ -67,12 +67,12 @@ public struct HebrewCalendar: Calendar {
 	/// The earliest date that can be converted to a Julian day number.
 	///
 	/// This is the date corresponding to JDN `Int.min`.
-	public static let earliestDate: DateType = dateFromJulianDayNumber(.min)
+	public static let earliestDate: DateType = date(fromJulianDayNumber: .min)
 
 	/// The latest date that can be converted to a Julian day number.
 	///
 	/// This is the date corresponding to JDN `Int.max`.
-	public static let latestDate: DateType = dateFromJulianDayNumber(.max)
+	public static let latestDate: DateType = date(fromJulianDayNumber: .max)
 
 	/// The recurrence cycle of the Hebrew calendar is 689,472 years, 8,527,680 months, 35,975,351 weeks, or 251,827,457 days.
 	static let recurrenceCycle = (years: 689472, days: 251827457)
@@ -87,7 +87,7 @@ public struct HebrewCalendar: Calendar {
 		return year == 0 ? (cycle - 1, recurrenceCycle.years) : (cycle, year)
 	}
 
-	public static func julianDayNumberFromDate(_ date: DateType) -> JulianDayNumber {
+	public static func julianDayNumber(from date: DateType) -> JulianDayNumber {
 		var (cycle, Y) = cycleAndYear(date.year)
 
 		let a = firstDayOfTishrei(year: Y)
@@ -102,7 +102,7 @@ public struct HebrewCalendar: Calendar {
 		return cycle < 0 ? (cycle + 1) * recurrenceCycle.days + (day - recurrenceCycle.days) : cycle * recurrenceCycle.days + day
 	}
 
-	public static func dateFromJulianDayNumber(_ J: JulianDayNumber) -> DateType {
+	public static func date(fromJulianDayNumber J: JulianDayNumber) -> DateType {
 		// Translate `J` into the first recurrence cycle, which starts at the epoch
 		var (cycle, J) = J.flooredQuotientAndRemainder(dividingBy: recurrenceCycle.days)
 		if J < epoch {

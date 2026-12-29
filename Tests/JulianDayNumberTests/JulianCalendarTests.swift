@@ -11,12 +11,12 @@ import Testing
 @Suite struct JulianCalendarTests {
 	@Test func epoch() {
 		#expect(JulianCalendar.julianDayNumberFrom(year: 1, month: 1, day: 1) == JulianCalendar.epoch)
-		#expect(JulianCalendar.dateFromJulianDayNumber(JulianCalendar.epoch) == (1, 1, 1))
+		#expect(JulianCalendar.date(fromJulianDayNumber: JulianCalendar.epoch) == (1, 1, 1))
 	}
 
 	@Test func dateValidation() {
-		#expect(JulianCalendar.isValid(year: 1600, month: 2, day: 29))
-		#expect(JulianCalendar.isValid(year: 1700, month: 2, day: 29))
+		#expect(JulianCalendar.isValidDate(year: 1600, month: 2, day: 29))
+		#expect(JulianCalendar.isValidDate(year: 1700, month: 2, day: 29))
 	}
 
 	@Test func leapYear() {
@@ -36,7 +36,7 @@ import Testing
 		for y in -500...1752 {
 			let isLeap = JulianCalendar.isLeapYear(y)
 			let j = JulianCalendar.julianDayNumberFrom(year: y, month: 2, day: isLeap ? 29 : 28)
-			let d = JulianCalendar.dateFromJulianDayNumber(j)
+			let d = JulianCalendar.date(fromJulianDayNumber: j)
 			#expect(d.month == 2)
 			#expect(d.day == (isLeap ? 29 : 28))
 		}
@@ -162,25 +162,25 @@ import Testing
 	}
 
 	@Test func dayOfWeek() {
-		#expect(JulianCalendar.dayOfWeek(JulianCalendar.epoch) == 7)
-		#expect(JulianCalendar.dayOfWeek(-9) == 7)
-		#expect(JulianCalendar.dayOfWeek(-8) == 1)
-		#expect(JulianCalendar.dayOfWeek(-7) == 2)
-		#expect(JulianCalendar.dayOfWeek(-6) == 3)
-		#expect(JulianCalendar.dayOfWeek(-5) == 4)
-		#expect(JulianCalendar.dayOfWeek(-4) == 5)
-		#expect(JulianCalendar.dayOfWeek(-3) == 6)
-		#expect(JulianCalendar.dayOfWeek(-2) == 7)
-		#expect(JulianCalendar.dayOfWeek(-1) == 1)
-		#expect(JulianCalendar.dayOfWeek(0) == 2)
-		#expect(JulianCalendar.dayOfWeek(1) == 3)
-		#expect(JulianCalendar.dayOfWeek(2) == 4)
-		#expect(JulianCalendar.dayOfWeek(3) == 5)
-		#expect(JulianCalendar.dayOfWeek(4) == 6)
-		#expect(JulianCalendar.dayOfWeek(5) == 7)
-		#expect(JulianCalendar.dayOfWeek(6) == 1)
+		#expect(JulianCalendar.dayOfWeek(forJulianDayNumber: JulianCalendar.epoch) == 7)
+		#expect(JulianCalendar.dayOfWeek(forJulianDayNumber: -9) == 7)
+		#expect(JulianCalendar.dayOfWeek(forJulianDayNumber: -8) == 1)
+		#expect(JulianCalendar.dayOfWeek(forJulianDayNumber: -7) == 2)
+		#expect(JulianCalendar.dayOfWeek(forJulianDayNumber: -6) == 3)
+		#expect(JulianCalendar.dayOfWeek(forJulianDayNumber: -5) == 4)
+		#expect(JulianCalendar.dayOfWeek(forJulianDayNumber: -4) == 5)
+		#expect(JulianCalendar.dayOfWeek(forJulianDayNumber: -3) == 6)
+		#expect(JulianCalendar.dayOfWeek(forJulianDayNumber: -2) == 7)
+		#expect(JulianCalendar.dayOfWeek(forJulianDayNumber: -1) == 1)
+		#expect(JulianCalendar.dayOfWeek(forJulianDayNumber: 0) == 2)
+		#expect(JulianCalendar.dayOfWeek(forJulianDayNumber: 1) == 3)
+		#expect(JulianCalendar.dayOfWeek(forJulianDayNumber: 2) == 4)
+		#expect(JulianCalendar.dayOfWeek(forJulianDayNumber: 3) == 5)
+		#expect(JulianCalendar.dayOfWeek(forJulianDayNumber: 4) == 6)
+		#expect(JulianCalendar.dayOfWeek(forJulianDayNumber: 5) == 7)
+		#expect(JulianCalendar.dayOfWeek(forJulianDayNumber: 6) == 1)
 
-		#expect(JulianCalendar.dayOfWeek(JulianCalendar.julianDayNumberFromDate((-10028, 3, 1))) == JulianCalendar.dayOfWeek(JulianCalendar.julianDayNumberFromDate((-10000, 3, 1))))
+		#expect(JulianCalendar.dayOfWeek(forJulianDayNumber: JulianCalendar.julianDayNumber(from: (-10028, 3, 1))) == JulianCalendar.dayOfWeek(forJulianDayNumber: JulianCalendar.julianDayNumber(from: (-10000, 3, 1))))
 	}
 
 	@Test func easter() {
@@ -205,19 +205,19 @@ import Testing
 		#expect(JulianCalendar.julianDayNumberFrom(year: 2000, month: 1, day: 1) == 2451558)
 		#expect(JulianCalendar.julianDayNumberFrom(year: -5000, month: 1, day: 1) == -105192)
 
-		#expect(JulianCalendar.dateFromJulianDayNumber(-363528576) == (-999999, 1, 1))
-		#expect(JulianCalendar.dateFromJulianDayNumber(-34803576) == (-99999, 1, 1))
-		#expect(JulianCalendar.dateFromJulianDayNumber(-1931076) == (-9999, 1, 1))
-		#expect(JulianCalendar.dateFromJulianDayNumber(5373557) == (9999, 12, 31))
-		#expect(JulianCalendar.dateFromJulianDayNumber(38246057) == (99999, 12, 31))
-		#expect(JulianCalendar.dateFromJulianDayNumber(366971057) == (999999, 12, 31))
-		#expect(JulianCalendar.dateFromJulianDayNumber(-1) == (-4713, 12, 31))
-		#expect(JulianCalendar.dateFromJulianDayNumber(0) == (-4712, 1, 1))
-		#expect(JulianCalendar.dateFromJulianDayNumber(1) == (-4712, 1, 2))
-		#expect(JulianCalendar.dateFromJulianDayNumber(2299160) == (1582, 10, 4))
-		#expect(JulianCalendar.dateFromJulianDayNumber(2299171) == (1582, 10, 15))
-		#expect(JulianCalendar.dateFromJulianDayNumber(2451558) == (2000, 1, 1))
-		#expect(JulianCalendar.dateFromJulianDayNumber(-105192) == (-5000, 1, 1))
+		#expect(JulianCalendar.date(fromJulianDayNumber: -363528576) == (-999999, 1, 1))
+		#expect(JulianCalendar.date(fromJulianDayNumber: -34803576) == (-99999, 1, 1))
+		#expect(JulianCalendar.date(fromJulianDayNumber: -1931076) == (-9999, 1, 1))
+		#expect(JulianCalendar.date(fromJulianDayNumber: 5373557) == (9999, 12, 31))
+		#expect(JulianCalendar.date(fromJulianDayNumber: 38246057) == (99999, 12, 31))
+		#expect(JulianCalendar.date(fromJulianDayNumber: 366971057) == (999999, 12, 31))
+		#expect(JulianCalendar.date(fromJulianDayNumber: -1) == (-4713, 12, 31))
+		#expect(JulianCalendar.date(fromJulianDayNumber: 0) == (-4712, 1, 1))
+		#expect(JulianCalendar.date(fromJulianDayNumber: 1) == (-4712, 1, 2))
+		#expect(JulianCalendar.date(fromJulianDayNumber: 2299160) == (1582, 10, 4))
+		#expect(JulianCalendar.date(fromJulianDayNumber: 2299171) == (1582, 10, 15))
+		#expect(JulianCalendar.date(fromJulianDayNumber: 2451558) == (2000, 1, 1))
+		#expect(JulianCalendar.date(fromJulianDayNumber: -105192) == (-5000, 1, 1))
 	}
 
 	@Test func limits() {
@@ -239,8 +239,8 @@ import Testing
 	@Test func arithmeticLimits() {
 		for offset in 0..<1000 {
 			for J in [.min + offset, .max - offset] {
-				let date = JulianCalendar.dateFromJulianDayNumber(J)
-				if JulianCalendar.julianDayNumberFromDate(date) != J || !JulianCalendar.isValidDate(date) {
+				let date = JulianCalendar.date(fromJulianDayNumber: J)
+				if JulianCalendar.julianDayNumber(from: date) != J || !JulianCalendar.isValidDate(date) {
 					Issue.record("Incorrect date \(date) for JDN \(J)")
 				}
 			}
@@ -249,8 +249,8 @@ import Testing
 		_ = JulianCalendar.isLeapYear(.min)
 		_ = JulianCalendar.isLeapYear(.max)
 
-		_ = JulianCalendar.dayOfWeek(.min)
-		_ = JulianCalendar.dayOfWeek(.max)
+		_ = JulianCalendar.dayOfWeek(forJulianDayNumber: .min)
+		_ = JulianCalendar.dayOfWeek(forJulianDayNumber: .max)
 	}
 
 	@Test func proleptic() {
@@ -265,7 +265,7 @@ import Testing
 	@Test func easterProleptic() {
 		for Y in -1000...1600 {
 			let (M, D) = JulianCalendar.easter(year: Y)
-			#expect(JulianCalendar.dayOfWeek(JulianCalendar.julianDayNumberFrom(year: Y, month: M, day: D)) == 1)
+			#expect(JulianCalendar.dayOfWeek(forJulianDayNumber: JulianCalendar.julianDayNumberFrom(year: Y, month: M, day: D)) == 1)
 			#expect((M, D) == JulianCalendar.easter(year: Y + 532))
 		}
 	}

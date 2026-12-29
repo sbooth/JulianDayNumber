@@ -11,12 +11,12 @@ import Testing
 @Suite struct CopticCalendarTests {
 	@Test func epoch() {
 		#expect(CopticCalendar.julianDayNumberFrom(year: 1, month: 1, day: 1) == CopticCalendar.epoch)
-		#expect(CopticCalendar.dateFromJulianDayNumber(CopticCalendar.epoch) == (1, 1, 1))
+		#expect(CopticCalendar.date(fromJulianDayNumber: CopticCalendar.epoch) == (1, 1, 1))
 	}
 
 	@Test func dateValidation() {
-		#expect(CopticCalendar.isValid(year: 1739, month: 13, day: 6))
-		#expect(!CopticCalendar.isValid(year: 1740, month: 13, day: 6))
+		#expect(CopticCalendar.isValidDate(year: 1739, month: 13, day: 6))
+		#expect(!CopticCalendar.isValidDate(year: 1740, month: 13, day: 6))
 	}
 
 	@Test func leapYear() {
@@ -31,7 +31,7 @@ import Testing
 		for y in -500...500 {
 			let isLeap = CopticCalendar.isLeapYear(y)
 			let j = CopticCalendar.julianDayNumberFrom(year: y, month: 13, day: isLeap ? 6 : 5)
-			let d = CopticCalendar.dateFromJulianDayNumber(j)
+			let d = CopticCalendar.date(fromJulianDayNumber: j)
 			#expect(d.month == 13)
 			#expect(d.day == (isLeap ? 6 : 5))
 		}
@@ -59,7 +59,7 @@ import Testing
 
 	@Test func julianDayNumber() {
 		#expect(CopticCalendar.julianDayNumberFrom(year: 1, month: 1, day: 1) == 1825030)
-		#expect(CopticCalendar.dateFromJulianDayNumber(1825030) == (1, 1, 1))
+		#expect(CopticCalendar.date(fromJulianDayNumber: 1825030) == (1, 1, 1))
 	}
 
 	@Test func limits() {
@@ -81,8 +81,8 @@ import Testing
 	@Test func arithmeticLimits() {
 		for offset in 0..<1000 {
 			for J in [.min + offset, .max - offset] {
-				let date = CopticCalendar.dateFromJulianDayNumber(J)
-				if CopticCalendar.julianDayNumberFromDate(date) != J || !CopticCalendar.isValidDate(date) {
+				let date = CopticCalendar.date(fromJulianDayNumber: J)
+				if CopticCalendar.julianDayNumber(from: date) != J || !CopticCalendar.isValidDate(date) {
 					Issue.record("Incorrect date \(date) for JDN \(J)")
 				}
 			}

@@ -11,12 +11,12 @@ import Testing
 @Suite struct EthiopianCalendarTests {
 	@Test func epoch() {
 		#expect(EthiopianCalendar.julianDayNumberFrom(year: 1, month: 1, day: 1) == EthiopianCalendar.epoch)
-		#expect(EthiopianCalendar.dateFromJulianDayNumber(EthiopianCalendar.epoch) == (1, 1, 1))
+		#expect(EthiopianCalendar.date(fromJulianDayNumber: EthiopianCalendar.epoch) == (1, 1, 1))
 	}
 
 	@Test func dateValidation() {
-		#expect(EthiopianCalendar.isValid(year: 2015, month: 13, day: 6))
-		#expect(!EthiopianCalendar.isValid(year: 2016, month: 13, day: 6))
+		#expect(EthiopianCalendar.isValidDate(year: 2015, month: 13, day: 6))
+		#expect(!EthiopianCalendar.isValidDate(year: 2016, month: 13, day: 6))
 	}
 
 	@Test func leapYear() {
@@ -33,7 +33,7 @@ import Testing
 		for y in -500...500 {
 			let isLeap = EthiopianCalendar.isLeapYear(y)
 			let j = EthiopianCalendar.julianDayNumberFrom(year: y, month: 13, day: isLeap ? 6 : 5)
-			let d = EthiopianCalendar.dateFromJulianDayNumber(j)
+			let d = EthiopianCalendar.date(fromJulianDayNumber: j)
 			#expect(d.month == 13)
 			#expect(d.day == (isLeap ? 6 : 5))
 		}
@@ -61,7 +61,7 @@ import Testing
 
 	@Test func julianDayNumber() {
 		#expect(EthiopianCalendar.julianDayNumberFrom(year: 1, month: 1, day: 1) == 1724221)
-		#expect(EthiopianCalendar.dateFromJulianDayNumber(1724221) == (1, 1, 1))
+		#expect(EthiopianCalendar.date(fromJulianDayNumber: 1724221) == (1, 1, 1))
 		#expect(EthiopianCalendar.julianDayNumberFrom(year: 2000, month: 1, day: 1) == 2454356)
 	}
 
@@ -84,8 +84,8 @@ import Testing
 	@Test func arithmeticLimits() {
 		for offset in 0..<1000 {
 			for J in [.min + offset, .max - offset] {
-				let date = EthiopianCalendar.dateFromJulianDayNumber(J)
-				if EthiopianCalendar.julianDayNumberFromDate(date) != J || !EthiopianCalendar.isValidDate(date) {
+				let date = EthiopianCalendar.date(fromJulianDayNumber: J)
+				if EthiopianCalendar.julianDayNumber(from: date) != J || !EthiopianCalendar.isValidDate(date) {
 					Issue.record("Incorrect date \(date) for JDN \(J)")
 				}
 			}

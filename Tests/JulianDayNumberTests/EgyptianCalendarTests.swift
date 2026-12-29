@@ -11,11 +11,11 @@ import Testing
 @Suite struct EgyptianCalendarTests {
 	@Test func epoch() {
 		#expect(EgyptianCalendar.julianDayNumberFrom(year: 1, month: 1, day: 1) == EgyptianCalendar.epoch)
-		#expect(EgyptianCalendar.dateFromJulianDayNumber(EgyptianCalendar.epoch) == (1, 1, 1))
+		#expect(EgyptianCalendar.date(fromJulianDayNumber: EgyptianCalendar.epoch) == (1, 1, 1))
 	}
 
 	@Test func dateValidation() {
-		#expect(EgyptianCalendar.isValid(year: 1600, month: 2, day: 30))
+		#expect(EgyptianCalendar.isValidDate(year: 1600, month: 2, day: 30))
 	}
 
 	@Test func monthCount() {
@@ -57,8 +57,8 @@ import Testing
 	@Test func arithmeticLimits() {
 		for offset in 0..<1000 {
 			for J in [.min + offset, .max - offset] {
-				let date = EgyptianCalendar.dateFromJulianDayNumber(J)
-				if EgyptianCalendar.julianDayNumberFromDate(date) != J || !EgyptianCalendar.isValidDate(date) {
+				let date = EgyptianCalendar.date(fromJulianDayNumber: J)
+				if EgyptianCalendar.julianDayNumber(from: date) != J || !EgyptianCalendar.isValidDate(date) {
 					Issue.record("Incorrect date \(date) for JDN \(J)")
 				}
 			}

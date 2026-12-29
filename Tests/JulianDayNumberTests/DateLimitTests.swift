@@ -10,14 +10,14 @@ import Testing
 
 @Suite struct DateLimitTests {
 	/// A calendar using the default implementations of `earliestDate` and `latestDate`.
-	struct DayCountCalendar: CalendarProtocol {
+	struct DayCountCalendar: ArithmeticCalendar {
 		static let epoch: JulianDayNumber = 0
 
-		static func julianDayNumberFromDate(_ date: Int) -> JulianDayNumber {
+		static func julianDayNumber(from date: Int) -> JulianDayNumber {
 			date
 		}
 
-		static func dateFromJulianDayNumber(_ J: JulianDayNumber) -> Int {
+		static func date(fromJulianDayNumber J: JulianDayNumber) -> Int {
 			J
 		}
 
@@ -26,17 +26,17 @@ import Testing
 		}
 	}
 
-	func testLimits<C>(_ calendar: C.Type) where C: CalendarProtocol {
+	func testLimits<C>(_ calendar: C.Type) where C: ArithmeticCalendar {
 		#expect(C.isValidDate(C.earliestDate))
-		#expect(C.julianDayNumberFromDate(C.earliestDate) == .min)
+		#expect(C.julianDayNumber(from: C.earliestDate) == .min)
 
 		#expect(C.isValidDate(C.latestDate))
-		#expect(C.julianDayNumberFromDate(C.latestDate) == .max)
+		#expect(C.julianDayNumber(from: C.latestDate) == .max)
 	}
 
 	@Test func limits() {
 		testLimits(ArmenianCalendar.self)
-		testLimits(AstronomicalCalendar.self)
+		testLimits(JulianGregorianCalendar.self)
 		testLimits(BahaiCalendar.self)
 		testLimits(CopticCalendar.self)
 		testLimits(EgyptianCalendar.self)

@@ -11,7 +11,7 @@ import Testing
 @Suite struct MayaCalendarTests {
 	@Test func epoch() {
 		#expect(MayaCalendar.julianDayNumberFromLongCount(baktun: 0, katun: 0, tun: 0, uinal: 0, kin: 0) == MayaCalendar.epoch)
-		#expect(MayaCalendar.dateFromJulianDayNumber(MayaCalendar.epoch) == (0, 0, 0, 0, 0))
+		#expect(MayaCalendar.date(fromJulianDayNumber: MayaCalendar.epoch) == (0, 0, 0, 0, 0))
 	}
 
 	@Test func dateValidation() {
@@ -26,14 +26,14 @@ import Testing
 		#expect(MayaCalendar.isValidLongCount(baktun: -1, katun: 0, tun: 0, uinal: 0, kin: 0))
 
 		// December 20, 2012, the last day of the twelfth baktun
-		#expect(MayaCalendar.dateFromJulianDayNumber(2456282) == (12, 19, 19, 17, 19))
+		#expect(MayaCalendar.date(fromJulianDayNumber: 2456282) == (12, 19, 19, 17, 19))
 		#expect(MayaCalendar.isValidLongCount(baktun: 12, katun: 19, tun: 19, uinal: 17, kin: 19))
 	}
 
 	@Test func longCountsAreValid() {
 		for J in -200_000...800_000 {
-			let date = MayaCalendar.dateFromJulianDayNumber(J)
-			if !MayaCalendar.isValidDate(date) || MayaCalendar.julianDayNumberFromDate(date) != J {
+			let date = MayaCalendar.date(fromJulianDayNumber: J)
+			if !MayaCalendar.isValidDate(date) || MayaCalendar.julianDayNumber(from: date) != J {
 				Issue.record("Invalid long count \(date) for JDN \(J)")
 			}
 		}
@@ -172,8 +172,8 @@ import Testing
 	@Test func arithmeticLimits() {
 		for offset in 0..<1000 {
 			for J in [.min + offset, .max - offset] {
-				let date = MayaCalendar.dateFromJulianDayNumber(J)
-				if MayaCalendar.julianDayNumberFromDate(date) != J || !MayaCalendar.isValidDate(date) {
+				let date = MayaCalendar.date(fromJulianDayNumber: J)
+				if MayaCalendar.julianDayNumber(from: date) != J || !MayaCalendar.isValidDate(date) {
 					Issue.record("Incorrect date \(date) for JDN \(J)")
 				}
 			}

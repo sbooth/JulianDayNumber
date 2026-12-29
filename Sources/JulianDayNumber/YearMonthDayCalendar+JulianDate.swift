@@ -18,7 +18,7 @@ import Foundation
 /// - seealso: [Julian day](https://en.wikipedia.org/wiki/Julian_day)
 public typealias JulianDate = Double
 
-extension Calendar {
+extension YearMonthDayCalendar {
 	/// An hour number on the half-open interval `[0, 24)`.
 	public typealias Hour = Int
 
@@ -72,7 +72,7 @@ extension Calendar {
 	public static func dateAndTimeFromJulianDate(_ julianDate: JulianDate) -> (year: Year, month: Month, day: Day, hour: Hour, minute: Minute, second: Second) {
 		let julianDatePlus12Hours = julianDate + 0.5
 		let J = JulianDayNumber(julianDatePlus12Hours.rounded(.down))
-		let (Y, M, D) = dateFromJulianDayNumber(J)
+		let (Y, M, D) = date(fromJulianDayNumber: J)
 		var (_, dayFraction) = modf(julianDatePlus12Hours)
 		if dayFraction < 0 {
 			dayFraction += 1
@@ -93,7 +93,7 @@ extension Calendar {
 /// - parameter s: A second number on the half-open interval `[0, 60)`.
 ///
 /// - returns: The decimal fractional day for the specified hour, minute, and second.
-func fractionalDayFrom(hour h: Calendar.Hour, minute m: Calendar.Minute, second s: Calendar.Second) -> Calendar.FractionalDay {
+func fractionalDayFrom(hour h: YearMonthDayCalendar.Hour, minute m: YearMonthDayCalendar.Minute, second s: YearMonthDayCalendar.Second) -> YearMonthDayCalendar.FractionalDay {
 	(Double(h) / 24) + (Double(m) / 1440) + (s / 86400)
 }
 
@@ -104,7 +104,7 @@ func fractionalDayFrom(hour h: Calendar.Hour, minute m: Calendar.Minute, second 
 /// - parameter fractionalDay: A decimal fractional day in the half-open interval `[0,1)`.
 ///
 /// - returns: The hour, minute, and second for the specified decimal fractional day.
-func timeFromFractionalDay(_ fractionalDay: Calendar.FractionalDay) -> (hour: Calendar.Hour, minute: Calendar.Minute, second: Calendar.Second) {
+func timeFromFractionalDay(_ fractionalDay: YearMonthDayCalendar.FractionalDay) -> (hour: YearMonthDayCalendar.Hour, minute: YearMonthDayCalendar.Minute, second: YearMonthDayCalendar.Second) {
 	let (hour, hourFraction) = modf(fractionalDay * 24)
 	let (minute, minuteFraction) = modf(hourFraction * 60)
 	let second = minuteFraction * 60

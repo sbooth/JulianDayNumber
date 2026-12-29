@@ -11,7 +11,7 @@ import Testing
 @Suite struct KhwarizmianCalendarTests {
 	@Test func epoch() {
 		#expect(KhwarizmianCalendar.julianDayNumberFrom(year: 1, month: 1, day: 1) == KhwarizmianCalendar.epoch)
-		#expect(KhwarizmianCalendar.dateFromJulianDayNumber(KhwarizmianCalendar.epoch) == (1, 1, 1))
+		#expect(KhwarizmianCalendar.date(fromJulianDayNumber: KhwarizmianCalendar.epoch) == (1, 1, 1))
 	}
 
 	@Test func monthLength() {
@@ -27,7 +27,7 @@ import Testing
 
 	@Test func julianDayNumber() {
 		#expect(KhwarizmianCalendar.julianDayNumberFrom(year: 1, month: 1, day: 1) == 1952068)
-		#expect(KhwarizmianCalendar.dateFromJulianDayNumber(1952068) == (1, 1, 1))
+		#expect(KhwarizmianCalendar.date(fromJulianDayNumber: 1952068) == (1, 1, 1))
 	}
 
 	@Test func limits() {
@@ -49,8 +49,8 @@ import Testing
 	@Test func arithmeticLimits() {
 		for offset in 0..<1000 {
 			for J in [.min + offset, .max - offset] {
-				let date = KhwarizmianCalendar.dateFromJulianDayNumber(J)
-				if KhwarizmianCalendar.julianDayNumberFromDate(date) != J || !KhwarizmianCalendar.isValidDate(date) {
+				let date = KhwarizmianCalendar.date(fromJulianDayNumber: J)
+				if KhwarizmianCalendar.julianDayNumber(from: date) != J || !KhwarizmianCalendar.isValidDate(date) {
 					Issue.record("Incorrect date \(date) for JDN \(J)")
 				}
 			}

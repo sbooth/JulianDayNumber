@@ -11,12 +11,12 @@ import Testing
 @Suite struct SyrianCalendarTests {
 	@Test func epoch() {
 		#expect(SyrianCalendar.julianDayNumberFrom(year: 1, month: 1, day: 1) == SyrianCalendar.epoch)
-		#expect(SyrianCalendar.dateFromJulianDayNumber(SyrianCalendar.epoch) == (1, 1, 1))
+		#expect(SyrianCalendar.date(fromJulianDayNumber: SyrianCalendar.epoch) == (1, 1, 1))
 	}
 
 	@Test func julianDayNumber() {
 		#expect(SyrianCalendar.julianDayNumberFrom(year: 1, month: 1, day: 1) == 1607739)
-		#expect(SyrianCalendar.dateFromJulianDayNumber(1607739) == (1, 1, 1))
+		#expect(SyrianCalendar.date(fromJulianDayNumber: 1607739) == (1, 1, 1))
 	}
 
 	@Test func leapYear() {
@@ -31,7 +31,7 @@ import Testing
 		for y in -500...500 {
 			let isLeap = SyrianCalendar.isLeapYear(y)
 			let j = SyrianCalendar.julianDayNumberFrom(year: y, month: 6, day: isLeap ? 29 : 28)
-			let d = SyrianCalendar.dateFromJulianDayNumber(j)
+			let d = SyrianCalendar.date(fromJulianDayNumber: j)
 			#expect(d.month == 6)
 			#expect(d.day == (isLeap ? 29 : 28))
 		}
@@ -85,8 +85,8 @@ import Testing
 	@Test func arithmeticLimits() {
 		for offset in 0..<1000 {
 			for J in [.min + offset, .max - offset] {
-				let date = SyrianCalendar.dateFromJulianDayNumber(J)
-				if SyrianCalendar.julianDayNumberFromDate(date) != J || !SyrianCalendar.isValidDate(date) {
+				let date = SyrianCalendar.date(fromJulianDayNumber: J)
+				if SyrianCalendar.julianDayNumber(from: date) != J || !SyrianCalendar.isValidDate(date) {
 					Issue.record("Incorrect date \(date) for JDN \(J)")
 				}
 			}

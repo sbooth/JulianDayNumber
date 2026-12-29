@@ -29,7 +29,7 @@
 /// The Julian calendar epoch in the Julian calendar is January 1, 1 CE.
 ///
 /// - seealso: [Julian calendar](https://en.wikipedia.org/wiki/Julian_calendar)
-public struct JulianCalendar: Calendar {
+public struct JulianCalendar: YearMonthDayCalendar {
 	/// The Julian day number of the epoch of the Julian calendar.
 	///
 	/// This JDN corresponds to January 1, 1 CE in the Julian calendar.
@@ -38,12 +38,12 @@ public struct JulianCalendar: Calendar {
 	/// The earliest date that can be converted to a Julian day number.
 	///
 	/// This is the date corresponding to JDN `Int.min`.
-	public static let earliestDate: DateType = dateFromJulianDayNumber(.min)
+	public static let earliestDate: DateType = date(fromJulianDayNumber: .min)
 
 	/// The latest date that can be converted to a Julian day number.
 	///
 	/// This is the date corresponding to JDN `Int.max`.
-	public static let latestDate: DateType = dateFromJulianDayNumber(.max)
+	public static let latestDate: DateType = date(fromJulianDayNumber: .max)
 
 	/// The leap year cycle of the Julian calendar is 3 common years of 365 days and 1 leap year of 366 days.
 	static let leapYearCycle = (years: 4, days: 1461)
@@ -56,13 +56,13 @@ public struct JulianCalendar: Calendar {
 		EraArithmetic(years: leapYearCycle.years, days: leapYearCycle.days, zeroBlock: 1178, zeroDayOfBlock: 60)
 	}
 
-	public static func julianDayNumberFromDate(_ date: DateType) -> JulianDayNumber {
+	public static func julianDayNumber(from date: DateType) -> JulianDayNumber {
 		let (e, yoe, m) = era.eraFrom(year: date.year, month: date.month)
 		let doe = yoe * 365 + (153 * m + 2) / 5
 		return era.julianDayNumberFrom(era: e, dayOfEra: doe, day: date.day)
 	}
 
-	public static func dateFromJulianDayNumber(_ J: JulianDayNumber) -> DateType {
+	public static func date(fromJulianDayNumber J: JulianDayNumber) -> DateType {
 		let (e, doe) = era.eraFrom(julianDayNumber: J)
 		let yoe = (doe - doe / 1460) / 365
 		let doy = doe - 365 * yoe
@@ -151,7 +151,7 @@ extension JulianCalendar {
 	/// - parameter J: A Julian day number.
 	///
 	/// - returns: The day of the week for the specified Julian day number.
-	public static func dayOfWeek(_ J: JulianDayNumber) -> DayOfWeek {
+	public static func dayOfWeek(forJulianDayNumber J: JulianDayNumber) -> DayOfWeek {
 		DayOfWeek(1 + ((J % 7) + 8) % 7)
 	}
 
