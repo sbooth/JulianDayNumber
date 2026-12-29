@@ -21,12 +21,12 @@ import Testing
 #endif
 
 	// `#expect` is slow when evaluated for millions of dates so only mismatches are recorded
-	func testCalendar<C>(_ calendar: C.Type) where C: Calendar {
+	func testCalendar<C>(_ calendar: C.Type) where C: YearMonthDayCalendar {
 		for year in minYear...maxYear {
 			for month in 1...calendar.numberOfMonths(inYear: year) {
 				for day in 1...calendar.numberOfDaysIn(month: month, year: year) {
 					let jdn = calendar.julianDayNumberFrom(year: year, month: month, day: day)
-					let (Y, M, D) = calendar.dateFromJulianDayNumber(jdn)
+					let (Y, M, D) = calendar.date(fromJulianDayNumber: jdn)
 					if (year, month, day) != (Y, M, D) {
 						Issue.record("Expected \((year, month, day)) for JDN \(jdn), got \((Y, M, D))")
 						return
@@ -42,10 +42,10 @@ import Testing
 
 	@Test func astronomical() {
 		for year in minYear...maxYear {
-			for month in 1...AstronomicalCalendar.numberOfMonths(inYear: year) {
-				for day in 1...AstronomicalCalendar.numberOfDaysIn(month: month, year: year) {
-					let jdn = AstronomicalCalendar.julianDayNumberFrom(year: year, month: month, day: day)
-					let (Y, M, D) = AstronomicalCalendar.dateFromJulianDayNumber(jdn)
+			for month in 1...JulianGregorianCalendar.numberOfMonths(inYear: year) {
+				for day in 1...JulianGregorianCalendar.numberOfDaysIn(month: month, year: year) {
+					let jdn = JulianGregorianCalendar.julianDayNumberFrom(year: year, month: month, day: day)
+					let (Y, M, D) = JulianGregorianCalendar.date(fromJulianDayNumber: jdn)
 					// Handle Julian to Gregorian calendar changeover by ignoring the day of "nonexistent" dates
 					let isNonexistent = year == 1582 && month == 10 && day > 4 && day < 15
 					if year != Y || month != M || (day != D && !isNonexistent) {

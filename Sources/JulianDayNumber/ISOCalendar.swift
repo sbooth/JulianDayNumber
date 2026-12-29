@@ -8,7 +8,7 @@
 /// The ISO week-numbering calendar.
 ///
 /// - seealso: [ISO week date](https://en.wikipedia.org/wiki/ISO_week_date)
-public struct ISOCalendar: CalendarProtocol {
+public struct ISOCalendar: ArithmeticCalendar {
 	/// A year in the ISO calendar is equivalent to the Gregorian calendar year with the same value.
 	public typealias Year = GregorianCalendar.Year
 
@@ -29,19 +29,19 @@ public struct ISOCalendar: CalendarProtocol {
 	/// The earliest date that can be converted to a Julian day number.
 	///
 	/// This is the date corresponding to JDN `Int.min`.
-	public static let earliestDate: DateType = dateFromJulianDayNumber(.min)
+	public static let earliestDate: DateType = date(fromJulianDayNumber: .min)
 
 	/// The latest date that can be converted to a Julian day number.
 	///
 	/// This is the date corresponding to JDN `Int.max`.
-	public static let latestDate: DateType = dateFromJulianDayNumber(.max)
+	public static let latestDate: DateType = date(fromJulianDayNumber: .max)
 
-	public static func julianDayNumberFromDate(_ date: DateType) -> JulianDayNumber {
-		GregorianCalendar.julianDayNumberFromDate(dateFromISO(year: date.year, week: date.week, weekday: date.weekday))
+	public static func julianDayNumber(from date: DateType) -> JulianDayNumber {
+		GregorianCalendar.julianDayNumber(from: dateFromISO(year: date.year, week: date.week, weekday: date.weekday))
 	}
 
-	public static func dateFromJulianDayNumber(_ J: JulianDayNumber) -> DateType {
-		let (Y, M, D) = GregorianCalendar.dateFromJulianDayNumber(J)
+	public static func date(fromJulianDayNumber J: JulianDayNumber) -> DateType {
+		let (Y, M, D) = GregorianCalendar.date(fromJulianDayNumber: J)
 		return isoDateFrom(year: Y, month: M, day: D)
 	}
 

@@ -11,12 +11,12 @@ import Testing
 @Suite struct GregorianCalendarTests {
 	@Test func epoch() {
 		#expect(GregorianCalendar.julianDayNumberFrom(year: 1, month: 1, day: 1) == GregorianCalendar.epoch)
-		#expect(GregorianCalendar.dateFromJulianDayNumber(GregorianCalendar.epoch) == (1, 1, 1))
+		#expect(GregorianCalendar.date(fromJulianDayNumber: GregorianCalendar.epoch) == (1, 1, 1))
 	}
 
 	@Test func dateValidation() {
-		#expect(GregorianCalendar.isValid(year: 1600, month: 2, day: 29))
-		#expect(!GregorianCalendar.isValid(year: 1700, month: 2, day: 29))
+		#expect(GregorianCalendar.isValidDate(year: 1600, month: 2, day: 29))
+		#expect(!GregorianCalendar.isValidDate(year: 1700, month: 2, day: 29))
 	}
 
 	@Test func leapYear() {
@@ -37,7 +37,7 @@ import Testing
 		for y in 1583...2500 {
 			let isLeap = GregorianCalendar.isLeapYear(y)
 			let j = GregorianCalendar.julianDayNumberFrom(year: y, month: 2, day: isLeap ? 29 : 28)
-			let d = GregorianCalendar.dateFromJulianDayNumber(j)
+			let d = GregorianCalendar.date(fromJulianDayNumber: j)
 			#expect(d.month == 2)
 			#expect(d.day == (isLeap ? 29 : 28))
 		}
@@ -72,20 +72,20 @@ import Testing
 	}
 
 	@Test func dayOfWeek() {
-		#expect(GregorianCalendar.dayOfWeek(GregorianCalendar.epoch) == 2)
-		#expect(GregorianCalendar.dayOfWeek(GregorianCalendar.epoch) == GregorianCalendar.dayOfWeekFrom(year: 1, month: 1, day: 1))
+		#expect(GregorianCalendar.dayOfWeek(forJulianDayNumber: GregorianCalendar.epoch) == 2)
+		#expect(GregorianCalendar.dayOfWeek(forJulianDayNumber: GregorianCalendar.epoch) == GregorianCalendar.dayOfWeekFrom(year: 1, month: 1, day: 1))
 		#expect(GregorianCalendar.dayOfWeekFrom(year: -1, month: 1, day: 1) == 6)
 		#expect(GregorianCalendar.dayOfWeekFrom(year: -1, month: 12, day: 31) == 6)
 		#expect(GregorianCalendar.dayOfWeekFrom(year: 0, month: 1, day: 1) == 7)
 		#expect(GregorianCalendar.dayOfWeekFrom(year: 0, month: 12, day: 31) == 1)
 		#expect(GregorianCalendar.dayOfWeekFrom(year: 1, month: 1, day: 1) == 2)
 		#expect(GregorianCalendar.dayOfWeekFrom(year: 1, month: 12, day: 31) == 2)
-		#expect(GregorianCalendar.dayOfWeek(-1) == GregorianCalendar.dayOfWeekFrom(year: -4713, month: 11, day: 23))
-		#expect(GregorianCalendar.dayOfWeek(0) == GregorianCalendar.dayOfWeekFrom(year: -4713, month: 11, day: 24))
-		#expect(GregorianCalendar.dayOfWeek(1) == GregorianCalendar.dayOfWeekFrom(year: -4713, month: 11, day: 25))
+		#expect(GregorianCalendar.dayOfWeek(forJulianDayNumber: -1) == GregorianCalendar.dayOfWeekFrom(year: -4713, month: 11, day: 23))
+		#expect(GregorianCalendar.dayOfWeek(forJulianDayNumber: 0) == GregorianCalendar.dayOfWeekFrom(year: -4713, month: 11, day: 24))
+		#expect(GregorianCalendar.dayOfWeek(forJulianDayNumber: 1) == GregorianCalendar.dayOfWeekFrom(year: -4713, month: 11, day: 25))
 		// Date from Meeus (1998)
-		#expect(GregorianCalendar.dayOfWeek(GregorianCalendar.julianDayNumberFrom(year: 1954, month: 6, day: 30)) == 4)
-		#expect(GregorianCalendar.dayOfWeek(2434924) == GregorianCalendar.dayOfWeekFrom(year: 1954, month: 6, day: 30))
+		#expect(GregorianCalendar.dayOfWeek(forJulianDayNumber: GregorianCalendar.julianDayNumberFrom(year: 1954, month: 6, day: 30)) == 4)
+		#expect(GregorianCalendar.dayOfWeek(forJulianDayNumber: 2434924) == GregorianCalendar.dayOfWeekFrom(year: 1954, month: 6, day: 30))
 	}
 
 	@Test func easter() {
@@ -114,20 +114,20 @@ import Testing
 		#expect(GregorianCalendar.julianDayNumberFrom(year: 2000, month: 1, day: 1) == 2451545)
 		#expect(GregorianCalendar.julianDayNumberFrom(year: -5000, month: 1, day: 1) == -105152)
 
-		#expect(GregorianCalendar.dateFromJulianDayNumber(-363521074) == (-999999, 1, 1))
-		#expect(GregorianCalendar.dateFromJulianDayNumber(-34802824) == (-99999, 1, 1))
-		#expect(GregorianCalendar.dateFromJulianDayNumber(-1930999) == (-9999, 1, 1))
-		#expect(GregorianCalendar.dateFromJulianDayNumber(5373484) == (9999, 12, 31))
-		#expect(GregorianCalendar.dateFromJulianDayNumber(38245309) == (99999, 12, 31))
-		#expect(GregorianCalendar.dateFromJulianDayNumber(366963559) == (999999, 12, 31))
-		#expect(GregorianCalendar.dateFromJulianDayNumber(38) == (-4712, 1, 1))
-		#expect(GregorianCalendar.dateFromJulianDayNumber(-1) == (-4713, 11, 23))
-		#expect(GregorianCalendar.dateFromJulianDayNumber(0) == (-4713, 11, 24))
-		#expect(GregorianCalendar.dateFromJulianDayNumber(1) == (-4713, 11, 25))
-		#expect(GregorianCalendar.dateFromJulianDayNumber(2299150) == (1582, 10, 4))
-		#expect(GregorianCalendar.dateFromJulianDayNumber(2299161) == (1582, 10, 15))
-		#expect(GregorianCalendar.dateFromJulianDayNumber(2451545) == (2000, 1, 1))
-		#expect(GregorianCalendar.dateFromJulianDayNumber(-105152) == (-5000, 1, 1))
+		#expect(GregorianCalendar.date(fromJulianDayNumber: -363521074) == (-999999, 1, 1))
+		#expect(GregorianCalendar.date(fromJulianDayNumber: -34802824) == (-99999, 1, 1))
+		#expect(GregorianCalendar.date(fromJulianDayNumber: -1930999) == (-9999, 1, 1))
+		#expect(GregorianCalendar.date(fromJulianDayNumber: 5373484) == (9999, 12, 31))
+		#expect(GregorianCalendar.date(fromJulianDayNumber: 38245309) == (99999, 12, 31))
+		#expect(GregorianCalendar.date(fromJulianDayNumber: 366963559) == (999999, 12, 31))
+		#expect(GregorianCalendar.date(fromJulianDayNumber: 38) == (-4712, 1, 1))
+		#expect(GregorianCalendar.date(fromJulianDayNumber: -1) == (-4713, 11, 23))
+		#expect(GregorianCalendar.date(fromJulianDayNumber: 0) == (-4713, 11, 24))
+		#expect(GregorianCalendar.date(fromJulianDayNumber: 1) == (-4713, 11, 25))
+		#expect(GregorianCalendar.date(fromJulianDayNumber: 2299150) == (1582, 10, 4))
+		#expect(GregorianCalendar.date(fromJulianDayNumber: 2299161) == (1582, 10, 15))
+		#expect(GregorianCalendar.date(fromJulianDayNumber: 2451545) == (2000, 1, 1))
+		#expect(GregorianCalendar.date(fromJulianDayNumber: -105152) == (-5000, 1, 1))
 	}
 
 	@Test func limits() {
@@ -149,8 +149,8 @@ import Testing
 	@Test func arithmeticLimits() {
 		for offset in 0..<1000 {
 			for J in [.min + offset, .max - offset] {
-				let date = GregorianCalendar.dateFromJulianDayNumber(J)
-				if GregorianCalendar.julianDayNumberFromDate(date) != J || !GregorianCalendar.isValidDate(date) {
+				let date = GregorianCalendar.date(fromJulianDayNumber: J)
+				if GregorianCalendar.julianDayNumber(from: date) != J || !GregorianCalendar.isValidDate(date) {
 					Issue.record("Incorrect date \(date) for JDN \(J)")
 				}
 			}
@@ -158,14 +158,14 @@ import Testing
 
 		// Values between Int.max / 4 and Int.max
 		for J in [.max / 4 - 68568, .max / 4, .max / 2, .max - 68570] {
-			#expect(GregorianCalendar.julianDayNumberFromDate(GregorianCalendar.dateFromJulianDayNumber(J)) == J)
+			#expect(GregorianCalendar.julianDayNumber(from: GregorianCalendar.date(fromJulianDayNumber: J)) == J)
 		}
 
 		_ = GregorianCalendar.isLeapYear(.min)
 		_ = GregorianCalendar.isLeapYear(.max)
 
-		_ = GregorianCalendar.dayOfWeek(.min)
-		_ = GregorianCalendar.dayOfWeek(.max)
+		_ = GregorianCalendar.dayOfWeek(forJulianDayNumber: .min)
+		_ = GregorianCalendar.dayOfWeek(forJulianDayNumber: .max)
 	}
 
 	@Test func easterProleptic() {
@@ -174,7 +174,7 @@ import Testing
 
 		for Y in -1000...1600 {
 			let (M, D) = GregorianCalendar.easter(year: Y)
-			#expect(GregorianCalendar.dayOfWeek(GregorianCalendar.julianDayNumberFrom(year: Y, month: M, day: D)) == 1)
+			#expect(GregorianCalendar.dayOfWeek(forJulianDayNumber: GregorianCalendar.julianDayNumberFrom(year: Y, month: M, day: D)) == 1)
 			#expect((M, D) == GregorianCalendar.easter(year: Y + 5700000))
 		}
 	}

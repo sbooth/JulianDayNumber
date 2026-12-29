@@ -50,7 +50,7 @@ struct EraArithmetic {
 
 	/// Returns the date for a day of a year of an era, where day `0` is March 1.
 	@inline(__always)
-	func dateFrom(era: Int, yearOfEra yoe: Int, dayOfYear doy: Int) -> Calendar.YearMonthDay {
+	func dateFrom(era: Int, yearOfEra yoe: Int, dayOfYear doy: Int) -> YearMonthDayCalendar.YearMonthDay {
 		let m = (5 * doy + 2) / 153
 		let D = doy - (153 * m + 2) / 5 + 1
 		let M = m < 10 ? m + 3 : m - 9

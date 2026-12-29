@@ -84,7 +84,7 @@
 /// - seealso: [Mesoamerican Long Count calendar](https://en.wikipedia.org/wiki/Mesoamerican_Long_Count_calendar)
 /// - seealso: [Tzolkʼin](https://en.wikipedia.org/wiki/Tzolkʼin)
 /// - seealso: [Haabʼ](https://en.wikipedia.org/wiki/Haabʼ)
-public struct MayaCalendar: CalendarProtocol {
+public struct MayaCalendar: ArithmeticCalendar {
 	/// The Julian day number of the Goodman-Martinez-Thompson correlation constant for the long count of the Maya calendar.
 	///
 	/// This JDN corresponds to September 6, 3114 BCE in the Julian calendar.
@@ -93,12 +93,12 @@ public struct MayaCalendar: CalendarProtocol {
 	/// The earliest date that can be converted to a Julian day number.
 	///
 	/// This is the date corresponding to JDN `Int.min`.
-	public static let earliestDate: DateType = dateFromJulianDayNumber(.min)
+	public static let earliestDate: DateType = date(fromJulianDayNumber: .min)
 
 	/// The latest date that can be converted to a Julian day number.
 	///
 	/// This is the date corresponding to JDN `Int.max`.
-	public static let latestDate: DateType = dateFromJulianDayNumber(.max)
+	public static let latestDate: DateType = date(fromJulianDayNumber: .max)
 
 	/// The Julian day number of the Goodman-Martinez-Thompson correlation constant for the long count of the Maya calendar.
 	///
@@ -121,11 +121,11 @@ public struct MayaCalendar: CalendarProtocol {
 
 	public typealias DateType = LongCount
 
-	public static func julianDayNumberFromDate(_ date: DateType) -> JulianDayNumber {
+	public static func julianDayNumber(from date: DateType) -> JulianDayNumber {
 		julianDayNumberFromLongCount(baktun: date.baktun, katun: date.katun, tun: date.tun, uinal: date.uinal, kin: date.kin)
 	}
 
-	public static func dateFromJulianDayNumber(_ J: JulianDayNumber) -> DateType {
+	public static func date(fromJulianDayNumber J: JulianDayNumber) -> DateType {
 		longCountFromJulianDayNumber(J)
 	}
 

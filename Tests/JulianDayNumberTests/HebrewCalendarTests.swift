@@ -87,12 +87,12 @@ import Testing
 
 	@Test func epoch() {
 		#expect(HebrewCalendar.julianDayNumberFrom(year: 1, month: 1, day: 1) == HebrewCalendar.epoch)
-		#expect(HebrewCalendar.dateFromJulianDayNumber(HebrewCalendar.epoch) == (1, 1, 1))
+		#expect(HebrewCalendar.date(fromJulianDayNumber: HebrewCalendar.epoch) == (1, 1, 1))
 	}
 
 	@Test func dateValidation() {
-		#expect(HebrewCalendar.isValid(year: 3, month: 6, day: 30))
-		#expect(!HebrewCalendar.isValid(year: 4, month: 6, day: 30))
+		#expect(HebrewCalendar.isValidDate(year: 3, month: 6, day: 30))
+		#expect(!HebrewCalendar.isValidDate(year: 4, month: 6, day: 30))
 	}
 
 	@Test func leapYear() {
@@ -218,15 +218,15 @@ import Testing
 		#expect(HebrewCalendar.julianDayNumberFrom(year: 2000, month: 1, day: 1) == 1078112)
 		#expect(HebrewCalendar.julianDayNumberFrom(year: -5000, month: 1, day: 1) == -1478617)
 
-		#expect(HebrewCalendar.dateFromJulianDayNumber(-364898823) == (-999999, 1, 1))
-		#expect(HebrewCalendar.dateFromJulianDayNumber(-36176711) == (-99999, 1, 1))
-		#expect(HebrewCalendar.dateFromJulianDayNumber(-3304494) == (-9999, 1, 1))
-		#expect(HebrewCalendar.dateFromJulianDayNumber(4000075) == (9999, 12, 29))
-		#expect(HebrewCalendar.dateFromJulianDayNumber(36872292) == (99999, 12, 29))
-		#expect(HebrewCalendar.dateFromJulianDayNumber(365594434) == (999999, 12, 29))
-		#expect(HebrewCalendar.dateFromJulianDayNumber(0) == (-952, 4, 20))
-		#expect(HebrewCalendar.dateFromJulianDayNumber(1078112) == (2000, 1, 1))
-		#expect(HebrewCalendar.dateFromJulianDayNumber(-1478617) == (-5000, 1, 1))
+		#expect(HebrewCalendar.date(fromJulianDayNumber: -364898823) == (-999999, 1, 1))
+		#expect(HebrewCalendar.date(fromJulianDayNumber: -36176711) == (-99999, 1, 1))
+		#expect(HebrewCalendar.date(fromJulianDayNumber: -3304494) == (-9999, 1, 1))
+		#expect(HebrewCalendar.date(fromJulianDayNumber: 4000075) == (9999, 12, 29))
+		#expect(HebrewCalendar.date(fromJulianDayNumber: 36872292) == (99999, 12, 29))
+		#expect(HebrewCalendar.date(fromJulianDayNumber: 365594434) == (999999, 12, 29))
+		#expect(HebrewCalendar.date(fromJulianDayNumber: 0) == (-952, 4, 20))
+		#expect(HebrewCalendar.date(fromJulianDayNumber: 1078112) == (2000, 1, 1))
+		#expect(HebrewCalendar.date(fromJulianDayNumber: -1478617) == (-5000, 1, 1))
 	}
 
 	@Test func limits() {
@@ -256,10 +256,10 @@ import Testing
 		let days = HebrewCalendar.recurrenceCycle.days
 		let years = HebrewCalendar.recurrenceCycle.years
 		for J in stride(from: 0, through: 700_000, by: 97) {
-			let (Y, M, D) = HebrewCalendar.dateFromJulianDayNumber(J)
+			let (Y, M, D) = HebrewCalendar.date(fromJulianDayNumber: J)
 			for cycle in [-2, -1, 1, 2] {
-				let date = HebrewCalendar.dateFromJulianDayNumber(J + cycle * days)
-				if date != (Y + cycle * years, M, D) || HebrewCalendar.julianDayNumberFromDate(date) != J + cycle * days {
+				let date = HebrewCalendar.date(fromJulianDayNumber: J + cycle * days)
+				if date != (Y + cycle * years, M, D) || HebrewCalendar.julianDayNumber(from: date) != J + cycle * days {
 					Issue.record("Incorrect Hebrew date \(date) for JDN \(J + cycle * days)")
 				}
 			}
@@ -269,21 +269,21 @@ import Testing
 	@Test func arithmeticLimits() {
 		for offset in 0..<1000 {
 			for J in [.min + offset, .max - offset] {
-				let date = HebrewCalendar.dateFromJulianDayNumber(J)
-				if HebrewCalendar.julianDayNumberFromDate(date) != J || !HebrewCalendar.isValidDate(date) {
+				let date = HebrewCalendar.date(fromJulianDayNumber: J)
+				if HebrewCalendar.julianDayNumber(from: date) != J || !HebrewCalendar.isValidDate(date) {
 					Issue.record("Incorrect date \(date) for JDN \(J)")
 				}
 			}
 		}
 
 		for J in [.min / 2, .max / 2] {
-			#expect(HebrewCalendar.julianDayNumberFromDate(HebrewCalendar.dateFromJulianDayNumber(J)) == J)
+			#expect(HebrewCalendar.julianDayNumber(from: HebrewCalendar.date(fromJulianDayNumber: J)) == J)
 		}
 
 #if _pointerBitWidth(_64)
 		// Larger than the previous upper limit
 		let J: JulianDayNumber = 355839970905665
-		#expect(HebrewCalendar.julianDayNumberFromDate(HebrewCalendar.dateFromJulianDayNumber(J)) == J)
+		#expect(HebrewCalendar.julianDayNumber(from: HebrewCalendar.date(fromJulianDayNumber: J)) == J)
 #endif
 
 		_ = HebrewCalendar.numberOfDays(inYear: .min)

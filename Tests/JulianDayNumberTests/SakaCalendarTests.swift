@@ -11,13 +11,13 @@ import Testing
 @Suite struct SakaCalendarTests {
 	@Test func epoch() {
 		#expect(SakaCalendar.julianDayNumberFrom(year: 1, month: 1, day: 1) == SakaCalendar.epoch)
-		#expect(SakaCalendar.dateFromJulianDayNumber(SakaCalendar.epoch) == (1, 1, 1))
+		#expect(SakaCalendar.date(fromJulianDayNumber: SakaCalendar.epoch) == (1, 1, 1))
 	}
 
 	@Test func dateValidation() {
-		#expect(SakaCalendar.isValid(year: 1, month: 1, day: 1))
-		#expect(!SakaCalendar.isValid(year: 3, month: 1, day: 31))
-		#expect(SakaCalendar.isValid(year: 2, month: 1, day: 31))
+		#expect(SakaCalendar.isValidDate(year: 1, month: 1, day: 1))
+		#expect(!SakaCalendar.isValidDate(year: 3, month: 1, day: 31))
+		#expect(SakaCalendar.isValidDate(year: 2, month: 1, day: 31))
 	}
 
 	@Test func leapYear() {
@@ -33,7 +33,7 @@ import Testing
 		for y in -500...500 {
 			let isLeap = SakaCalendar.isLeapYear(y)
 			let j = SakaCalendar.julianDayNumberFrom(year: y, month: 1, day: isLeap ? 31 : 30)
-			let d = SakaCalendar.dateFromJulianDayNumber(j)
+			let d = SakaCalendar.date(fromJulianDayNumber: j)
 			#expect(d.month == 1)
 			#expect(d.day == (isLeap ? 31 : 30))
 		}
@@ -89,8 +89,8 @@ import Testing
 	@Test func arithmeticLimits() {
 		for offset in 0..<1000 {
 			for J in [.min + offset, .max - offset] {
-				let date = SakaCalendar.dateFromJulianDayNumber(J)
-				if SakaCalendar.julianDayNumberFromDate(date) != J || !SakaCalendar.isValidDate(date) {
+				let date = SakaCalendar.date(fromJulianDayNumber: J)
+				if SakaCalendar.julianDayNumber(from: date) != J || !SakaCalendar.isValidDate(date) {
 					Issue.record("Incorrect date \(date) for JDN \(J)")
 				}
 			}

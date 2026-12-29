@@ -29,7 +29,7 @@
 /// The Śaka calendar epoch in the Julian calendar is March 24, 79 CE.
 ///
 /// - seealso: [Indian national calendar](https://en.wikipedia.org/wiki/Indian_national_calendar)
-public struct SakaCalendar: Calendar {
+public struct SakaCalendar: YearMonthDayCalendar {
 	/// The Julian day number of the epoch of the Śaka calendar.
 	///
 	/// This JDN corresponds to March 24, 79 CE in the Julian calendar.
@@ -38,22 +38,22 @@ public struct SakaCalendar: Calendar {
 	/// The earliest date that can be converted to a Julian day number.
 	///
 	/// This is the date corresponding to JDN `Int.min`.
-	public static let earliestDate: DateType = dateFromJulianDayNumber(.min)
+	public static let earliestDate: DateType = date(fromJulianDayNumber: .min)
 
 	/// The latest date that can be converted to a Julian day number.
 	///
 	/// This is the date corresponding to JDN `Int.max`.
-	public static let latestDate: DateType = dateFromJulianDayNumber(.max)
+	public static let latestDate: DateType = date(fromJulianDayNumber: .max)
 
 	/// The converter for the Śaka calendar.
 	static let converter = JDNSakaConverter()
 
-	public static func julianDayNumberFromDate(_ date: DateType) -> JulianDayNumber {
-		converter.julianDayNumberFromDate(date)
+	public static func julianDayNumber(from date: DateType) -> JulianDayNumber {
+		converter.julianDayNumber(from: date)
 	}
 
-	public static func dateFromJulianDayNumber(_ J: JulianDayNumber) -> DateType {
-		converter.dateFromJulianDayNumber(J)
+	public static func date(fromJulianDayNumber J: JulianDayNumber) -> DateType {
+		converter.date(fromJulianDayNumber: J)
 	}
 
 	/// The Julian day number when the Śaka calendar took effect.

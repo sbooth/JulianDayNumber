@@ -11,12 +11,12 @@ import Testing
 @Suite struct MacedonianCalendarTests {
 	@Test func epoch() {
 		#expect(MacedonianCalendar.julianDayNumberFrom(year: 1, month: 1, day: 1) == MacedonianCalendar.epoch)
-		#expect(MacedonianCalendar.dateFromJulianDayNumber(MacedonianCalendar.epoch) == (1, 1, 1))
+		#expect(MacedonianCalendar.date(fromJulianDayNumber: MacedonianCalendar.epoch) == (1, 1, 1))
 	}
 
 	@Test func julianDayNumber() {
 		#expect(MacedonianCalendar.julianDayNumberFrom(year: 1, month: 1, day: 1) == 1607709)
-		#expect(MacedonianCalendar.dateFromJulianDayNumber(1607709) == (1, 1, 1))
+		#expect(MacedonianCalendar.date(fromJulianDayNumber: 1607709) == (1, 1, 1))
 	}
 
 	@Test func leapYear() {
@@ -31,7 +31,7 @@ import Testing
 		for y in -500...500 {
 			let isLeap = MacedonianCalendar.isLeapYear(y)
 			let j = MacedonianCalendar.julianDayNumberFrom(year: y, month: 6, day: isLeap ? 29 : 28)
-			let d = MacedonianCalendar.dateFromJulianDayNumber(j)
+			let d = MacedonianCalendar.date(fromJulianDayNumber: j)
 			#expect(d.month == 6)
 			#expect(d.day == (isLeap ? 29 : 28))
 		}
@@ -85,8 +85,8 @@ import Testing
 	@Test func arithmeticLimits() {
 		for offset in 0..<1000 {
 			for J in [.min + offset, .max - offset] {
-				let date = MacedonianCalendar.dateFromJulianDayNumber(J)
-				if MacedonianCalendar.julianDayNumberFromDate(date) != J || !MacedonianCalendar.isValidDate(date) {
+				let date = MacedonianCalendar.date(fromJulianDayNumber: J)
+				if MacedonianCalendar.julianDayNumber(from: date) != J || !MacedonianCalendar.isValidDate(date) {
 					Issue.record("Incorrect date \(date) for JDN \(J)")
 				}
 			}

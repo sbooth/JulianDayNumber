@@ -8,7 +8,6 @@ Julian day number and Julian date calculations supporting the following calendar
 | Calendar | Epoch ¹ | Era |
 | --- | --- | --- |
 | [Armenian](https://swiftpackageindex.com/sbooth/juliandaynumber/main/documentation/juliandaynumber/armeniancalendar) | 0552-07-11 CE | Armenian |
-| [Astronomical](https://swiftpackageindex.com/sbooth/juliandaynumber/main/documentation/juliandaynumber/astronomicalcalendar) | 0001-01-01 CE | CE |
 | [Baháʼí](https://swiftpackageindex.com/sbooth/juliandaynumber/main/documentation/juliandaynumber/bahaicalendar) | 1844-03-21 CE | Baháʼí |
 | [Coptic](https://swiftpackageindex.com/sbooth/juliandaynumber/main/documentation/juliandaynumber/copticcalendar) | 0284-08-29 CE | Diocletian |
 | [Egyptian](https://swiftpackageindex.com/sbooth/juliandaynumber/main/documentation/juliandaynumber/egyptiancalendar) | 0747-02-26 BCE | Nabonassar |
@@ -19,6 +18,7 @@ Julian day number and Julian date calculations supporting the following calendar
 | [Islamic](https://swiftpackageindex.com/sbooth/juliandaynumber/main/documentation/juliandaynumber/islamiccalendar) | 0622-07-16 CE | AH |
 | [ISO](https://swiftpackageindex.com/sbooth/juliandaynumber/main/documentation/juliandaynumber/isocalendar) | |
 | [Julian](https://swiftpackageindex.com/sbooth/juliandaynumber/main/documentation/juliandaynumber/juliancalendar) | 0001-01-01 CE | CE |
+| [Julian/Gregorian](https://swiftpackageindex.com/sbooth/juliandaynumber/main/documentation/juliandaynumber/juliangregoriancalendar) | 0001-01-01 CE | CE |
 | [Khwarizmian](https://swiftpackageindex.com/sbooth/juliandaynumber/main/documentation/juliandaynumber/khwarizmiancalendar) | 0632-06-21 CE | Yazdegerd |
 | [Macedonian](https://swiftpackageindex.com/sbooth/juliandaynumber/main/documentation/juliandaynumber/macedoniancalendar) | 0312-09-01 BCE | Alexander |
 | [Maya](https://swiftpackageindex.com/sbooth/juliandaynumber/main/documentation/juliandaynumber/mayacalendar) | 3114-09-06 BCE | |
@@ -46,12 +46,12 @@ Add a package dependency to https://github.com/sbooth/JulianDayNumber in Xcode.
 1. Calculate the Julian date for the total solar eclipse on 1919-05-29.
 
 ```swift
-let jd = AstronomicalCalendar.julianDateFrom(year: 1919, month: 5, day: 29)
+let jd = JulianGregorianCalendar.julianDateFrom(year: 1919, month: 5, day: 29)
 // 2422107.5
 ```
 
 > [!NOTE]
-> The astronomical calendar is a hybrid calendar using the Julian calendar for dates on or before October 4, 1582 and the Gregorian calendar for dates on or after October 15, 1582.
+> The Julian/Gregorian calendar is a hybrid calendar commonly used in astronomy. It uses the Julian calendar for dates on or before October 4, 1582 and the Gregorian calendar for dates on or after October 15, 1582.
 
 2. Convert the Julian date 2422107.5 to a `Date` instance.
 

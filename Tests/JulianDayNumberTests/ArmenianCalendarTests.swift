@@ -11,7 +11,7 @@ import Testing
 @Suite struct ArmenianCalendarTests {
 	@Test func epoch() {
 		#expect(ArmenianCalendar.julianDayNumberFrom(year: 1, month: 1, day: 1) == ArmenianCalendar.epoch)
-		#expect(ArmenianCalendar.dateFromJulianDayNumber(ArmenianCalendar.epoch) == (1, 1, 1))
+		#expect(ArmenianCalendar.date(fromJulianDayNumber: ArmenianCalendar.epoch) == (1, 1, 1))
 	}
 
 	@Test func monthLength() {
@@ -28,8 +28,8 @@ import Testing
 	@Test func julianDayNumber() {
 		#expect(ArmenianCalendar.julianDayNumberFrom(year: 1, month: 1, day: 1) == 1922868)
 		#expect(ArmenianCalendar.julianDayNumberFrom(year: 1473, month: 4, day: 24) == 2460261)
-		#expect(ArmenianCalendar.dateFromJulianDayNumber(1922868) == (1, 1, 1))
-		#expect(ArmenianCalendar.dateFromJulianDayNumber(2460261) == (1473, 4, 24))
+		#expect(ArmenianCalendar.date(fromJulianDayNumber: 1922868) == (1, 1, 1))
+		#expect(ArmenianCalendar.date(fromJulianDayNumber: 2460261) == (1473, 4, 24))
 	}
 
 	@Test func limits() {
@@ -51,8 +51,8 @@ import Testing
 	@Test func arithmeticLimits() {
 		for offset in 0..<1000 {
 			for J in [.min + offset, .max - offset] {
-				let date = ArmenianCalendar.dateFromJulianDayNumber(J)
-				if ArmenianCalendar.julianDayNumberFromDate(date) != J || !ArmenianCalendar.isValidDate(date) {
+				let date = ArmenianCalendar.date(fromJulianDayNumber: J)
+				if ArmenianCalendar.julianDayNumber(from: date) != J || !ArmenianCalendar.isValidDate(date) {
 					Issue.record("Incorrect date \(date) for JDN \(J)")
 				}
 			}

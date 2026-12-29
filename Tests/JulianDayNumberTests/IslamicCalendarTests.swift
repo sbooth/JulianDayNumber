@@ -11,13 +11,13 @@ import Testing
 @Suite struct IslamicCalendarTests {
 	@Test func epoch() {
 		#expect(IslamicCalendar.julianDayNumberFrom(year: 1, month: 1, day: 1) == IslamicCalendar.epoch)
-		#expect(IslamicCalendar.dateFromJulianDayNumber(IslamicCalendar.epoch) == (1, 1, 1))
+		#expect(IslamicCalendar.date(fromJulianDayNumber: IslamicCalendar.epoch) == (1, 1, 1))
 	}
 
 	@Test func dateValidation() {
-		#expect(IslamicCalendar.isValid(year: 7, month: 12, day: 30))
-		#expect(!IslamicCalendar.isValid(year: 7, month: 12, day: 31))
-		#expect(!IslamicCalendar.isValid(year: 38, month: 12, day: 30))
+		#expect(IslamicCalendar.isValidDate(year: 7, month: 12, day: 30))
+		#expect(!IslamicCalendar.isValidDate(year: 7, month: 12, day: 31))
+		#expect(!IslamicCalendar.isValidDate(year: 38, month: 12, day: 30))
 	}
 
 	@Test func leapYear() {
@@ -86,7 +86,7 @@ import Testing
 		for y in -500...500 {
 			let isLeap = IslamicCalendar.isLeapYear(y)
 			let j = IslamicCalendar.julianDayNumberFrom(year: y, month: 12, day: isLeap ? 30 : 29)
-			let d = IslamicCalendar.dateFromJulianDayNumber(j)
+			let d = IslamicCalendar.date(fromJulianDayNumber: j)
 			#expect(d.month == 12)
 			#expect(d.day == (isLeap ? 30 : 29))
 		}
@@ -167,8 +167,8 @@ import Testing
 	@Test func arithmeticLimits() {
 		for offset in 0..<1000 {
 			for J in [.min + offset, .max - offset] {
-				let date = IslamicCalendar.dateFromJulianDayNumber(J)
-				if IslamicCalendar.julianDayNumberFromDate(date) != J || !IslamicCalendar.isValidDate(date) {
+				let date = IslamicCalendar.date(fromJulianDayNumber: J)
+				if IslamicCalendar.julianDayNumber(from: date) != J || !IslamicCalendar.isValidDate(date) {
 					Issue.record("Incorrect date \(date) for JDN \(J)")
 				}
 			}

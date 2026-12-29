@@ -6,8 +6,12 @@
 //
 
 /// A hybrid calendar that uses the Julian calendar for dates on or before October 4, 1582 and the Gregorian calendar for dates on or after October 15, 1582.
-public struct AstronomicalCalendar: Calendar {
-	/// The Julian day number of the epoch of the astronomical calendar.
+///
+/// This calendar is commonly used in astronomy.
+///
+/// - note: Many countries adopted the Gregorian calendar after 1582. Dates in the intervening years may not match the dates used locally.
+public struct JulianGregorianCalendar: YearMonthDayCalendar {
+	/// The Julian day number of the epoch of the Julian/Gregorian calendar.
 	///
 	/// This JDN corresponds to January 1, 1 CE in the Julian calendar.
 	public static let epoch = JulianCalendar.epoch
@@ -15,20 +19,20 @@ public struct AstronomicalCalendar: Calendar {
 	/// The earliest date that can be converted to a Julian day number.
 	///
 	/// This is the date corresponding to JDN `Int.min`.
-	public static let earliestDate: DateType = dateFromJulianDayNumber(.min)
+	public static let earliestDate: DateType = date(fromJulianDayNumber: .min)
 
 	/// The latest date that can be converted to a Julian day number.
 	///
 	/// This is the date corresponding to JDN `Int.max`.
-	public static let latestDate: DateType = dateFromJulianDayNumber(.max)
+	public static let latestDate: DateType = date(fromJulianDayNumber: .max)
 
-	/// The year, month, and day of the last valid Julian calendar date in the astronomical calendar.
+	/// The year, month, and day of the last valid Julian calendar date in the Julian/Gregorian calendar.
 	public static let lastJulianCalendarDate: DateType = (year: 1582, month: 10, day: 4)
 
-	/// The year, month, and day of the first valid Gregorian calendar date in the astronomical calendar.
+	/// The year, month, and day of the first valid Gregorian calendar date in the Julian/Gregorian calendar.
 	public static let firstGregorianCalendarDate: DateType = (year: 1582, month: 10, day: 15)
 
-	/// Converts a date in the astronomical calendar to a Julian day number.
+	/// Converts a date in the Julian/Gregorian calendar to a Julian day number.
 	///
 	/// Dates before October 15, 1582 are treated as dates in the Julian calendar while later dates are treated as dates in the Gregorian calendar.
 	///
@@ -37,19 +41,19 @@ public struct AstronomicalCalendar: Calendar {
 	/// - parameter date: A date to convert.
 	///
 	/// - returns: The Julian day number corresponding to the specified date.
-	public static func julianDayNumberFromDate(_ date: DateType) -> JulianDayNumber {
-		date < firstGregorianCalendarDate ? JulianCalendar.julianDayNumberFromDate(date) : GregorianCalendar.julianDayNumberFromDate(date)
+	public static func julianDayNumber(from date: DateType) -> JulianDayNumber {
+		date < firstGregorianCalendarDate ? JulianCalendar.julianDayNumber(from: date) : GregorianCalendar.julianDayNumber(from: date)
 	}
 
-	/// Converts a Julian day number to a date in the astronomical calendar.
+	/// Converts a Julian day number to a date in the Julian/Gregorian calendar.
 	///
 	/// Julian day numbers less than 2299161 are treated as dates in the Julian calendar while equal or larger Julian day numbers are treated as dates in the Gregorian calendar.
 	///
 	/// - parameter J: A Julian day number.
 	///
 	/// - returns: The date corresponding to the specified Julian day number.
-	public static func dateFromJulianDayNumber(_ J: JulianDayNumber) -> DateType {
-		J < GregorianCalendar.effectiveJulianDayNumber ? JulianCalendar.dateFromJulianDayNumber(J): GregorianCalendar.dateFromJulianDayNumber(J)
+	public static func date(fromJulianDayNumber J: JulianDayNumber) -> DateType {
+		J < GregorianCalendar.effectiveJulianDayNumber ? JulianCalendar.date(fromJulianDayNumber: J): GregorianCalendar.date(fromJulianDayNumber: J)
 	}
 
 	/// The number of months in one year.
@@ -64,11 +68,11 @@ public struct AstronomicalCalendar: Calendar {
 		julianDayNumber < GregorianCalendar.effectiveJulianDayNumber
 	}
 
-	/// Returns `true` if the specified year is a leap year in the astronomical calendar.
+	/// Returns `true` if the specified year is a leap year in the Julian/Gregorian calendar.
 	///
 	/// - parameter Y: A year number.
 	///
-	/// - returns: `true` if the specified year is a leap year in the astronomical calendar.
+	/// - returns: `true` if the specified year is a leap year in the Julian/Gregorian calendar.
 	public static func isLeapYear(_ Y: Year) -> Bool {
 		// 1582 was not a leap year so there is no need to special-case
 		Y < firstGregorianCalendarDate.year ? JulianCalendar.isLeapYear(Y) : GregorianCalendar.isLeapYear(Y)
@@ -88,7 +92,7 @@ public struct AstronomicalCalendar: Calendar {
 		numberOfMonthsInYear
 	}
 
-	/// Returns the number of days in the specified year in the astronomical calendar.
+	/// Returns the number of days in the specified year in the Julian/Gregorian calendar.
 	///
 	/// - parameter Y: A year number.
 	///
@@ -105,7 +109,7 @@ public struct AstronomicalCalendar: Calendar {
 		}
 	}
 
-	/// Returns the number of days in the specified month and year in the astronomical calendar.
+	/// Returns the number of days in the specified month and year in the Julian/Gregorian calendar.
 	///
 	/// - parameter M: A month number.
 	/// - parameter Y: A year number.
@@ -124,20 +128,20 @@ public struct AstronomicalCalendar: Calendar {
 	}
 }
 
-extension AstronomicalCalendar {
+extension JulianGregorianCalendar {
 	/// A day of the week number from `1` (Sunday) to `7` (Saturday).
 	public typealias DayOfWeek = JulianCalendar.DayOfWeek
 
-	/// Returns the day of the week for the specified Julian day number in the astronomical calendar.
+	/// Returns the day of the week for the specified Julian day number in the Julian/Gregorian calendar.
 	///
 	/// - parameter J: A Julian day number.
 	///
 	/// - returns: The day of the week for the specified Julian day number.
-	public static func dayOfWeek(_ J: JulianDayNumber) -> DayOfWeek {
-		JulianCalendar.dayOfWeek(J)
+	public static func dayOfWeek(forJulianDayNumber J: JulianDayNumber) -> DayOfWeek {
+		JulianCalendar.dayOfWeek(forJulianDayNumber: J)
 	}
 
-	/// Returns the month and day of Easter in the specified year in the astronomical calendar.
+	/// Returns the month and day of Easter in the specified year in the Julian/Gregorian calendar.
 	///
 	/// - parameter Y: A year number.
 	///

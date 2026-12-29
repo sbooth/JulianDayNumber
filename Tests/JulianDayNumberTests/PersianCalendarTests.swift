@@ -11,7 +11,7 @@ import Testing
 @Suite struct PersianCalendarTests {
 	@Test func epoch() {
 		#expect(PersianCalendar.julianDayNumberFrom(year: 1, month: 1, day: 1) == PersianCalendar.epoch)
-		#expect(PersianCalendar.dateFromJulianDayNumber(PersianCalendar.epoch) == (1, 1, 1))
+		#expect(PersianCalendar.date(fromJulianDayNumber: PersianCalendar.epoch) == (1, 1, 1))
 	}
 
 	@Test func monthLength() {
@@ -30,7 +30,7 @@ import Testing
 
 	@Test func julianDayNumber() {
 		#expect(PersianCalendar.julianDayNumberFrom(year: 1, month: 1, day: 1) == 1952063)
-		#expect(PersianCalendar.dateFromJulianDayNumber(1952063) == (1, 1, 1))
+		#expect(PersianCalendar.date(fromJulianDayNumber: 1952063) == (1, 1, 1))
 	}
 
 	@Test func limits() {
@@ -52,8 +52,8 @@ import Testing
 	@Test func arithmeticLimits() {
 		for offset in 0..<1000 {
 			for J in [.min + offset, .max - offset] {
-				let date = PersianCalendar.dateFromJulianDayNumber(J)
-				if PersianCalendar.julianDayNumberFromDate(date) != J || !PersianCalendar.isValidDate(date) {
+				let date = PersianCalendar.date(fromJulianDayNumber: J)
+				if PersianCalendar.julianDayNumber(from: date) != J || !PersianCalendar.isValidDate(date) {
 					Issue.record("Incorrect date \(date) for JDN \(J)")
 				}
 			}

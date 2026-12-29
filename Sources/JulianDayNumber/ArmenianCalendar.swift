@@ -28,7 +28,7 @@
 /// The Armenian calendar epoch in the Julian calendar is July 11, 552 CE.
 ///
 /// - seealso: [Armenian calendar](https://en.wikipedia.org/wiki/Armenian_calendar)
-public struct ArmenianCalendar: Calendar {
+public struct ArmenianCalendar: YearMonthDayCalendar {
 	/// The Julian day number of the epoch of the Armenian calendar.
 	///
 	/// This JDN corresponds to July 11, 552 CE in the Julian calendar.
@@ -37,22 +37,22 @@ public struct ArmenianCalendar: Calendar {
 	/// The earliest date that can be converted to a Julian day number.
 	///
 	/// This is the date corresponding to JDN `Int.min`.
-	public static let earliestDate: DateType = dateFromJulianDayNumber(.min)
+	public static let earliestDate: DateType = date(fromJulianDayNumber: .min)
 
 	/// The latest date that can be converted to a Julian day number.
 	///
 	/// This is the date corresponding to JDN `Int.max`.
-	public static let latestDate: DateType = dateFromJulianDayNumber(.max)
+	public static let latestDate: DateType = date(fromJulianDayNumber: .max)
 
 	/// The converter for the Armenian calendar.
 	static let converter = JDNConverter(y: 5268, j: 317, m: 0, n: 13, r: 1, p: 365, q: 0, v: 0, u: 1, s: 30, t: 0, w: 0)
 
-	public static func julianDayNumberFromDate(_ date: DateType) -> JulianDayNumber {
-		converter.julianDayNumberFromDate(date)
+	public static func julianDayNumber(from date: DateType) -> JulianDayNumber {
+		converter.julianDayNumber(from: date)
 	}
 
-	public static func dateFromJulianDayNumber(_ J: JulianDayNumber) -> DateType {
-		converter.dateFromJulianDayNumber(J)
+	public static func date(fromJulianDayNumber J: JulianDayNumber) -> DateType {
+		converter.date(fromJulianDayNumber: J)
 	}
 
 	/// The number of months in one year.

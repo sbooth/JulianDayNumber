@@ -6,7 +6,7 @@
 //
 
 /// A calendar measuring time using years, months, and days.
-public protocol Calendar: CalendarProtocol where DateType == YearMonthDay {
+public protocol YearMonthDayCalendar: ArithmeticCalendar where DateType == YearMonthDay {
 	/// A year number relative to the calendar's epoch.
 	///
 	/// Year numbers may be positive or negative and the first year following the epoch has year number `1`.
@@ -49,7 +49,7 @@ public protocol Calendar: CalendarProtocol where DateType == YearMonthDay {
 	static func numberOfDaysIn(month M: Month, year Y: Year) -> Int
 }
 
-extension Calendar {
+extension YearMonthDayCalendar {
 	public static func isValidDate(_ date: DateType) -> Bool {
 		// It isn't necessary to validate `date.month` independently since it is checked in
 		// `numberOfDaysIn(month:year:)`
@@ -63,12 +63,12 @@ extension Calendar {
 	/// - parameter D: A day number.
 	///
 	/// - returns: `true` if the specified date is valid.
-	public static func isValid(year Y: Year, month M: Month, day D: Day) -> Bool {
+	public static func isValidDate(year Y: Year, month M: Month, day D: Day) -> Bool {
 		isValidDate((Y, M, D))
 	}
 }
 
-extension Calendar {
+extension YearMonthDayCalendar {
 	/// Converts a year, month, and day to a Julian day number and returns the result.
 	///
 	/// - parameter Y: A year number.
@@ -77,7 +77,7 @@ extension Calendar {
 	///
 	/// - returns: The Julian day number corresponding to the specified year, month, and day.
 	public static func julianDayNumberFrom(year Y: Year, month M: Month, day D: Day) -> JulianDayNumber {
-		julianDayNumberFromDate((Y, M, D))
+		julianDayNumber(from: (Y, M, D))
 	}
 
 	/// An ordinal day.
@@ -101,11 +101,11 @@ extension Calendar {
 	///
 	/// - returns: The year, month, and day corresponding to the specified year and ordinal day.
 	public static func dateFrom(year Y: Year, ordinalDay N: OrdinalDay) -> DateType {
-		dateFromJulianDayNumber(julianDayNumberFrom(year: Y, month: 1, day: 1) + JulianDayNumber(N) - 1)
+		date(fromJulianDayNumber: julianDayNumberFrom(year: Y, month: 1, day: 1) + JulianDayNumber(N) - 1)
 	}
 }
 
-extension Calendar {
+extension YearMonthDayCalendar {
 	/// Converts the specified date to a date in another calendar.
 	///
 	/// - parameter Y: A year number.
@@ -114,7 +114,7 @@ extension Calendar {
 	/// - parameter calendar: The calendar to use for conversion.
 	///
 	/// - returns: The specified date converted to a date in the specified calendar.
-	public static func convert<C>(year Y: Year, month M: Month, day D: Day, to calendar: C.Type) -> C.DateType where C: CalendarProtocol {
-		convertDate((Y, M, D), using: calendar)
+	public static func convert<C>(year Y: Year, month M: Month, day D: Day, to calendar: C.Type) -> C.DateType where C: ArithmeticCalendar {
+		convert((Y, M, D), to: calendar)
 	}
 }

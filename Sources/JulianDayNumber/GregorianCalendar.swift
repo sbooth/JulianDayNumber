@@ -34,7 +34,7 @@
 /// - note: The actual adoption date of the Gregorian calendar varies by country.
 ///
 /// - seealso: [Gregorian calendar](https://en.wikipedia.org/wiki/Gregorian_calendar)
-public struct GregorianCalendar: Calendar {
+public struct GregorianCalendar: YearMonthDayCalendar {
 	/// The Julian day number of the epoch of the Gregorian calendar.
 	///
 	/// This JDN corresponds to January 3, 1 CE in the Julian calendar.
@@ -43,12 +43,12 @@ public struct GregorianCalendar: Calendar {
 	/// The earliest date that can be converted to a Julian day number.
 	///
 	/// This is the date corresponding to JDN `Int.min`.
-	public static let earliestDate: DateType = dateFromJulianDayNumber(.min)
+	public static let earliestDate: DateType = date(fromJulianDayNumber: .min)
 
 	/// The latest date that can be converted to a Julian day number.
 	///
 	/// This is the date corresponding to JDN `Int.max`.
-	public static let latestDate: DateType = dateFromJulianDayNumber(.max)
+	public static let latestDate: DateType = date(fromJulianDayNumber: .max)
 
 	/// The recurrence (solar) cycle of the Gregorian calendar is 303 common years of 365 days and 97 leap years of 366 days.
 	///
@@ -63,13 +63,13 @@ public struct GregorianCalendar: Calendar {
 		EraArithmetic(years: recurrenceCycle.years, days: recurrenceCycle.days, zeroBlock: 11, zeroDayOfBlock: 114053)
 	}
 
-	public static func julianDayNumberFromDate(_ date: DateType) -> JulianDayNumber {
+	public static func julianDayNumber(from date: DateType) -> JulianDayNumber {
 		let (e, yoe, m) = era.eraFrom(year: date.year, month: date.month)
 		let doe = yoe * 365 + yoe / 4 - yoe / 100 + (153 * m + 2) / 5
 		return era.julianDayNumberFrom(era: e, dayOfEra: doe, day: date.day)
 	}
 
-	public static func dateFromJulianDayNumber(_ J: JulianDayNumber) -> DateType {
+	public static func date(fromJulianDayNumber J: JulianDayNumber) -> DateType {
 		let (e, doe) = era.eraFrom(julianDayNumber: J)
 		let yoe = (doe - doe / 1460 + doe / 36524 - doe / 146096) / 365
 		let doy = doe - (365 * yoe + yoe / 4 - yoe / 100)
@@ -137,8 +137,8 @@ extension GregorianCalendar {
 	/// - parameter J: A Julian day number.
 	///
 	/// - returns: The day of the week for the specified Julian day number.
-	public static func dayOfWeek(_ J: JulianDayNumber) -> DayOfWeek {
-		JulianCalendar.dayOfWeek(J)
+	public static func dayOfWeek(forJulianDayNumber J: JulianDayNumber) -> DayOfWeek {
+		JulianCalendar.dayOfWeek(forJulianDayNumber: J)
 	}
 
 	/// Returns the day of the week for the specified year, month, and day in the Gregorian calendar.

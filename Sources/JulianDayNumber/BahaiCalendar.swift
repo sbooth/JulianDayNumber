@@ -35,7 +35,7 @@
 /// The Baháʼí calendar epoch in the Gregorian calendar is March 21, 1844.
 ///
 /// - seealso: [Baháʼí calendar](https://en.wikipedia.org/wiki/Baháʼí_calendar)
-public struct BahaiCalendar: Calendar {
+public struct BahaiCalendar: YearMonthDayCalendar {
 	/// The Julian day number of the epoch of the Baháʼí calendar.
 	///
 	/// This JDN corresponds to March 21, 1844 in the Gregorian calendar.
@@ -44,22 +44,22 @@ public struct BahaiCalendar: Calendar {
 	/// The earliest date that can be converted to a Julian day number.
 	///
 	/// This is the date corresponding to JDN `Int.min`.
-	public static let earliestDate: DateType = dateFromJulianDayNumber(.min)
+	public static let earliestDate: DateType = date(fromJulianDayNumber: .min)
 
 	/// The latest date that can be converted to a Julian day number.
 	///
 	/// This is the date corresponding to JDN `Int.max`.
-	public static let latestDate: DateType = dateFromJulianDayNumber(.max)
+	public static let latestDate: DateType = date(fromJulianDayNumber: .max)
 
 	/// The converter for the Baháʼí calendar.
 	static let converter = JDNGregorianConverter(y: 6560, j: 1412, m: 19, n: 20, r: 4, p: 1461, q: 0, v: 3, u: 1, s: 19, t: 0, w: 0, A: 184, B: 274273, C: -50)
 
-	public static func julianDayNumberFromDate(_ date: DateType) -> JulianDayNumber {
-		converter.julianDayNumberFromDate(date)
+	public static func julianDayNumber(from date: DateType) -> JulianDayNumber {
+		converter.julianDayNumber(from: date)
 	}
 
-	public static func dateFromJulianDayNumber(_ J: JulianDayNumber) -> DateType {
-		converter.dateFromJulianDayNumber(J)
+	public static func date(fromJulianDayNumber J: JulianDayNumber) -> DateType {
+		converter.date(fromJulianDayNumber: J)
 	}
 
 	/// The number of months in one year.

@@ -11,13 +11,13 @@ import Testing
 @Suite struct FrenchRepublicanCalendarTests {
 	@Test func epoch() {
 		#expect(FrenchRepublicanCalendar.julianDayNumberFrom(year: 1, month: 1, day: 1) == FrenchRepublicanCalendar.epoch)
-		#expect(FrenchRepublicanCalendar.dateFromJulianDayNumber(FrenchRepublicanCalendar.epoch) == (1, 1, 1))
+		#expect(FrenchRepublicanCalendar.date(fromJulianDayNumber: FrenchRepublicanCalendar.epoch) == (1, 1, 1))
 	}
 
 	@Test func dateValidation() {
-		#expect(FrenchRepublicanCalendar.isValid(year: 1, month: 1, day: 1))
-		#expect(FrenchRepublicanCalendar.isValid(year: 3, month: 13, day: 6))
-		#expect(!FrenchRepublicanCalendar.isValid(year: 4, month: 13, day: 6))
+		#expect(FrenchRepublicanCalendar.isValidDate(year: 1, month: 1, day: 1))
+		#expect(FrenchRepublicanCalendar.isValidDate(year: 3, month: 13, day: 6))
+		#expect(!FrenchRepublicanCalendar.isValidDate(year: 4, month: 13, day: 6))
 	}
 
 	@Test func leapYear() {
@@ -36,7 +36,7 @@ import Testing
 		for y in -500...500 {
 			let isLeap = FrenchRepublicanCalendar.isLeapYear(y)
 			let j = FrenchRepublicanCalendar.julianDayNumberFrom(year: y, month: 13, day: isLeap ? 6 : 5)
-			let d = FrenchRepublicanCalendar.dateFromJulianDayNumber(j)
+			let d = FrenchRepublicanCalendar.date(fromJulianDayNumber: j)
 			#expect(d.month == 13)
 			#expect(d.day == (isLeap ? 6 : 5))
 		}
@@ -86,8 +86,8 @@ import Testing
 	@Test func arithmeticLimits() {
 		for offset in 0..<1000 {
 			for J in [.min + offset, .max - offset] {
-				let date = FrenchRepublicanCalendar.dateFromJulianDayNumber(J)
-				if FrenchRepublicanCalendar.julianDayNumberFromDate(date) != J || !FrenchRepublicanCalendar.isValidDate(date) {
+				let date = FrenchRepublicanCalendar.date(fromJulianDayNumber: J)
+				if FrenchRepublicanCalendar.julianDayNumber(from: date) != J || !FrenchRepublicanCalendar.isValidDate(date) {
 					Issue.record("Incorrect date \(date) for JDN \(J)")
 				}
 			}
