@@ -90,6 +90,7 @@ The following table summarizes the arithmetic limits for Julian day number calcu
 | Islamic | `Int.min` | `Int.max` |
 | ISO | `Int.min` | `Int.max` |
 | Julian | `Int.min` | `Int.max` |
+| Julian/Gregorian | `Int.min` | `Int.max` |
 | Khwarizmian | `Int.min` | `Int.max` |
 | Macedonian | `Int.min` | `Int.max` |
 | Maya Long Count | `Int.min` | `Int.max` |
