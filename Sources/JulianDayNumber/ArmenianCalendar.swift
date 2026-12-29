@@ -34,6 +34,16 @@ public struct ArmenianCalendar: Calendar {
 	/// This JDN corresponds to July 11, 552 CE in the Julian calendar.
 	public static let epoch: JulianDayNumber = 1922868
 
+	/// The earliest date that can be converted to a Julian day number.
+	///
+	/// This is the date corresponding to JDN `Int.min`.
+	public static let earliestDate: DateType = dateFromJulianDayNumber(.min)
+
+	/// The latest date that can be converted to a Julian day number.
+	///
+	/// This is the date corresponding to JDN `Int.max`.
+	public static let latestDate: DateType = dateFromJulianDayNumber(.max)
+
 	/// The converter for the Armenian calendar.
 	static let converter = JDNConverter(y: 5268, j: 317, m: 0, n: 13, r: 1, p: 365, q: 0, v: 0, u: 1, s: 30, t: 0, w: 0)
 
