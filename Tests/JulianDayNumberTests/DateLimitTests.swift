@@ -49,7 +49,7 @@ import Testing
 		testLimits(JulianCalendar.self)
 		testLimits(KhwarizmianCalendar.self)
 		testLimits(MacedonianCalendar.self)
-		testLimits(MayaCalendar.self)
+		testLimits(MayaLongCountCalendar.self)
 		testLimits(PersianCalendar.self)
 		testLimits(SakaCalendar.self)
 		testLimits(SyrianCalendar.self)
