@@ -219,13 +219,14 @@ import Testing
 	}
 
 	@Test func arithmeticLimits() {
-		let minDate = AstronomicalCalendar.dateFromJulianDayNumber(.min)
-		let minJ = AstronomicalCalendar.julianDayNumberFromDate(minDate)
-		#expect(minJ == .min)
-
-		let maxDate = AstronomicalCalendar.dateFromJulianDayNumber(.max)
-		let maxJ = AstronomicalCalendar.julianDayNumberFromDate(maxDate)
-		#expect(maxJ == .max)
+		for offset in 0..<1000 {
+			for J in [.min + offset, .max - offset] {
+				let date = AstronomicalCalendar.dateFromJulianDayNumber(J)
+				if AstronomicalCalendar.julianDayNumberFromDate(date) != J || !AstronomicalCalendar.isValidDate(date) {
+					Issue.record("Incorrect date \(date) for JDN \(J)")
+				}
+			}
+		}
 
 		_ = AstronomicalCalendar.isLeapYear(.min)
 		_ = AstronomicalCalendar.isLeapYear(.max)

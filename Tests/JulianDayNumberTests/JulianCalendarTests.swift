@@ -237,13 +237,14 @@ import Testing
 	}
 
 	@Test func arithmeticLimits() {
-		let minDate = JulianCalendar.dateFromJulianDayNumber(.min)
-		let minJ = JulianCalendar.julianDayNumberFromDate(minDate)
-		#expect(minJ == .min)
-
-		let maxDate = JulianCalendar.dateFromJulianDayNumber(.max)
-		let maxJ = JulianCalendar.julianDayNumberFromDate(maxDate)
-		#expect(maxJ == .max)
+		for offset in 0..<1000 {
+			for J in [.min + offset, .max - offset] {
+				let date = JulianCalendar.dateFromJulianDayNumber(J)
+				if JulianCalendar.julianDayNumberFromDate(date) != J || !JulianCalendar.isValidDate(date) {
+					Issue.record("Incorrect date \(date) for JDN \(J)")
+				}
+			}
+		}
 
 		_ = JulianCalendar.isLeapYear(.min)
 		_ = JulianCalendar.isLeapYear(.max)

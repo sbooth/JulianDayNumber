@@ -267,7 +267,16 @@ import Testing
 	}
 
 	@Test func arithmeticLimits() {
-		for J in [.min, .min + 1, .min / 2, .max / 2, .max - 1, .max] {
+		for offset in 0..<1000 {
+			for J in [.min + offset, .max - offset] {
+				let date = HebrewCalendar.dateFromJulianDayNumber(J)
+				if HebrewCalendar.julianDayNumberFromDate(date) != J || !HebrewCalendar.isValidDate(date) {
+					Issue.record("Incorrect date \(date) for JDN \(J)")
+				}
+			}
+		}
+
+		for J in [.min / 2, .max / 2] {
 			#expect(HebrewCalendar.julianDayNumberFromDate(HebrewCalendar.dateFromJulianDayNumber(J)) == J)
 		}
 

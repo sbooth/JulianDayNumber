@@ -87,13 +87,14 @@ import Testing
 	}
 
 	@Test func arithmeticLimits() {
-		let minDate = SakaCalendar.dateFromJulianDayNumber(.min)
-		let minJ = SakaCalendar.julianDayNumberFromDate(minDate)
-		#expect(minJ == .min)
-
-		let maxDate = SakaCalendar.dateFromJulianDayNumber(.max)
-		let maxJ = SakaCalendar.julianDayNumberFromDate(maxDate)
-		#expect(maxJ == .max)
+		for offset in 0..<1000 {
+			for J in [.min + offset, .max - offset] {
+				let date = SakaCalendar.dateFromJulianDayNumber(J)
+				if SakaCalendar.julianDayNumberFromDate(date) != J || !SakaCalendar.isValidDate(date) {
+					Issue.record("Incorrect date \(date) for JDN \(J)")
+				}
+			}
+		}
 
 		_ = SakaCalendar.isLeapYear(.min)
 		_ = SakaCalendar.isLeapYear(.max)

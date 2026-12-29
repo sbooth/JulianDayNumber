@@ -79,13 +79,14 @@ import Testing
 	}
 
 	@Test func arithmeticLimits() {
-		let minDate = CopticCalendar.dateFromJulianDayNumber(.min)
-		let minJ = CopticCalendar.julianDayNumberFromDate(minDate)
-		#expect(minJ == .min)
-
-		let maxDate = CopticCalendar.dateFromJulianDayNumber(.max)
-		let maxJ = CopticCalendar.julianDayNumberFromDate(maxDate)
-		#expect(maxJ == .max)
+		for offset in 0..<1000 {
+			for J in [.min + offset, .max - offset] {
+				let date = CopticCalendar.dateFromJulianDayNumber(J)
+				if CopticCalendar.julianDayNumberFromDate(date) != J || !CopticCalendar.isValidDate(date) {
+					Issue.record("Incorrect date \(date) for JDN \(J)")
+				}
+			}
+		}
 
 		_ = CopticCalendar.isLeapYear(.min)
 		_ = CopticCalendar.isLeapYear(.max)
