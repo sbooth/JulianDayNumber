@@ -79,20 +79,21 @@ The following table summarizes the arithmetic limits for Julian day number calcu
 
 | Calendar | Minimum JDN | Maximum JDN |
 | --- | --- | --- |
-| Armenian | `Int.min` + 341 | `Int.max` |
+| Armenian | `Int.min` | `Int.max` |
 | Baháʼí | `Int.min` | `Int.max` |
 | Coptic | `Int.min` | `Int.max` |
-| Egyptian | `Int.min` + 611 | `Int.max` |
+| Egyptian | `Int.min` | `Int.max` |
 | Ethiopian | `Int.min` | `Int.max` |
 | French Republican | `Int.min` | `Int.max` |
 | Gregorian | `Int.min` | `Int.max` |
 | Hebrew | `Int.min` | `Int.max` |
 | Islamic | `Int.min` | `Int.max` |
+| ISO | `Int.min` | `Int.max` |
 | Julian | `Int.min` | `Int.max` |
-| Khwarizmian | `Int.min` + 341 | `Int.max` |
+| Khwarizmian | `Int.min` | `Int.max` |
 | Macedonian | `Int.min` | `Int.max` |
 | Maya Long Count | `Int.min` | `Int.max` |
-| Persian | `Int.min` + 336 | `Int.max` |
+| Persian | `Int.min` | `Int.max` |
 | Śaka | `Int.min` | `Int.max` |
 | Syrian | `Int.min` | `Int.max` |
 

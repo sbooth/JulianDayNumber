@@ -47,12 +47,13 @@ import Testing
 	}
 
 	@Test func arithmeticLimits() {
-		let minDate = KhwarizmianCalendar.dateFromJulianDayNumber(.min + 341)
-		let minJ = KhwarizmianCalendar.julianDayNumberFromDate(minDate)
-		#expect(minJ == .min + 341)
-
-		let maxDate = KhwarizmianCalendar.dateFromJulianDayNumber(.max)
-		let maxJ = KhwarizmianCalendar.julianDayNumberFromDate(maxDate)
-		#expect(maxJ == .max)
+		for offset in 0..<1000 {
+			for J in [.min + offset, .max - offset] {
+				let date = KhwarizmianCalendar.dateFromJulianDayNumber(J)
+				if KhwarizmianCalendar.julianDayNumberFromDate(date) != J || !KhwarizmianCalendar.isValidDate(date) {
+					Issue.record("Incorrect date \(date) for JDN \(J)")
+				}
+			}
+		}
 	}
 }

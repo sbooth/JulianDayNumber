@@ -69,4 +69,15 @@ import Testing
 			}
 		}
 	}
+
+	@Test func arithmeticLimits() {
+		for offset in 0..<1000 {
+			for J in [.min + offset, .max - offset] {
+				let date = ISOCalendar.dateFromJulianDayNumber(J)
+				if ISOCalendar.julianDayNumberFromDate(date) != J || !ISOCalendar.isValidDate(date) {
+					Issue.record("Incorrect date \(date) for JDN \(J)")
+				}
+			}
+		}
+	}
 }

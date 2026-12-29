@@ -78,11 +78,9 @@ struct JDNConverter {
 		var J = e + (s * f + t) / u
 
 		if adjustment == .negative {
-			J += cycles * p
-			J += p
+			J = translate(J, byCycles: cycles + 1)
 		} else if adjustment == .positive {
-			J -= cycles * p
-			J -= p
+			J = translate(J, byCycles: -(cycles + 1))
 		}
 
 		return J
@@ -124,5 +122,19 @@ struct JDNConverter {
 		}
 
 		return (Y, M, D)
+	}
+
+	/// Translates a Julian day number by a number of intercalation cycles and returns the result.
+	///
+	/// Unlike `J + count * p`, this only overflows if the result itself isn't representable.
+	///
+	/// - parameter J: A Julian day number.
+	/// - parameter count: The number of intercalation cycles, which may be negative.
+	///
+	/// - returns: The translated Julian day number.
+	private func translate(_ J: JulianDayNumber, byCycles count: Int) -> JulianDayNumber {
+		let (quotient, remainder) = J.flooredQuotientAndRemainder(dividingBy: p)
+		let cycles = quotient + count
+		return cycles < 0 ? (cycles + 1) * p + (remainder - p) : cycles * p + remainder
 	}
 }
