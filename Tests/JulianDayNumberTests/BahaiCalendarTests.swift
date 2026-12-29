@@ -86,13 +86,14 @@ import Testing
 	}
 
 	@Test func arithmeticLimits() {
-		let minDate = BahaiCalendar.dateFromJulianDayNumber(.min)
-		let minJ = BahaiCalendar.julianDayNumberFromDate(minDate)
-		#expect(minJ == .min)
-
-		let maxDate = BahaiCalendar.dateFromJulianDayNumber(.max)
-		let maxJ = BahaiCalendar.julianDayNumberFromDate(maxDate)
-		#expect(maxJ == .max)
+		for offset in 0..<1000 {
+			for J in [.min + offset, .max - offset] {
+				let date = BahaiCalendar.dateFromJulianDayNumber(J)
+				if BahaiCalendar.julianDayNumberFromDate(date) != J || !BahaiCalendar.isValidDate(date) {
+					Issue.record("Incorrect date \(date) for JDN \(J)")
+				}
+			}
+		}
 
 		_ = BahaiCalendar.isLeapYear(.min)
 		_ = BahaiCalendar.isLeapYear(.max)

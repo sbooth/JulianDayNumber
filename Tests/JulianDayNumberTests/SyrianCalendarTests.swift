@@ -83,13 +83,14 @@ import Testing
 	}
 
 	@Test func arithmeticLimits() {
-		let minDate = SyrianCalendar.dateFromJulianDayNumber(.min)
-		let minJ = SyrianCalendar.julianDayNumberFromDate(minDate)
-		#expect(minJ == .min)
-
-		let maxDate = SyrianCalendar.dateFromJulianDayNumber(.max)
-		let maxJ = SyrianCalendar.julianDayNumberFromDate(maxDate)
-		#expect(maxJ == .max)
+		for offset in 0..<1000 {
+			for J in [.min + offset, .max - offset] {
+				let date = SyrianCalendar.dateFromJulianDayNumber(J)
+				if SyrianCalendar.julianDayNumberFromDate(date) != J || !SyrianCalendar.isValidDate(date) {
+					Issue.record("Incorrect date \(date) for JDN \(J)")
+				}
+			}
+		}
 
 		_ = SyrianCalendar.isLeapYear(.min)
 		_ = SyrianCalendar.isLeapYear(.max)

@@ -84,13 +84,14 @@ import Testing
 	}
 
 	@Test func arithmeticLimits() {
-		let minDate = FrenchRepublicanCalendar.dateFromJulianDayNumber(.min)
-		let minJ = FrenchRepublicanCalendar.julianDayNumberFromDate(minDate)
-		#expect(minJ == .min)
-
-		let maxDate = FrenchRepublicanCalendar.dateFromJulianDayNumber(.max)
-		let maxJ = FrenchRepublicanCalendar.julianDayNumberFromDate(maxDate)
-		#expect(maxJ == .max)
+		for offset in 0..<1000 {
+			for J in [.min + offset, .max - offset] {
+				let date = FrenchRepublicanCalendar.dateFromJulianDayNumber(J)
+				if FrenchRepublicanCalendar.julianDayNumberFromDate(date) != J || !FrenchRepublicanCalendar.isValidDate(date) {
+					Issue.record("Incorrect date \(date) for JDN \(J)")
+				}
+			}
+		}
 
 		_ = FrenchRepublicanCalendar.isLeapYear(.min)
 		_ = FrenchRepublicanCalendar.isLeapYear(.max)

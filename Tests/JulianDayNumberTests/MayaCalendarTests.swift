@@ -170,12 +170,13 @@ import Testing
 	}
 
 	@Test func arithmeticLimits() {
-		let minLC = MayaCalendar.dateFromJulianDayNumber(.min)
-		let minJ = MayaCalendar.julianDayNumberFromDate(minLC)
-		#expect(minJ == .min)
-
-		let maxLC = MayaCalendar.dateFromJulianDayNumber(.max)
-		let maxJ = MayaCalendar.julianDayNumberFromDate(maxLC)
-		#expect(maxJ == .max)
+		for offset in 0..<1000 {
+			for J in [.min + offset, .max - offset] {
+				let date = MayaCalendar.dateFromJulianDayNumber(J)
+				if MayaCalendar.julianDayNumberFromDate(date) != J || !MayaCalendar.isValidDate(date) {
+					Issue.record("Incorrect date \(date) for JDN \(J)")
+				}
+			}
+		}
 	}
 }

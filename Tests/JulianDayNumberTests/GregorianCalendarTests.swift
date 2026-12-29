@@ -147,13 +147,14 @@ import Testing
 	}
 
 	@Test func arithmeticLimits() {
-		let minDate = GregorianCalendar.dateFromJulianDayNumber(.min)
-		let minJ = GregorianCalendar.julianDayNumberFromDate(minDate)
-		#expect(minJ == .min)
-
-		let maxDate = GregorianCalendar.dateFromJulianDayNumber(.max)
-		let maxJ = GregorianCalendar.julianDayNumberFromDate(maxDate)
-		#expect(maxJ == .max)
+		for offset in 0..<1000 {
+			for J in [.min + offset, .max - offset] {
+				let date = GregorianCalendar.dateFromJulianDayNumber(J)
+				if GregorianCalendar.julianDayNumberFromDate(date) != J || !GregorianCalendar.isValidDate(date) {
+					Issue.record("Incorrect date \(date) for JDN \(J)")
+				}
+			}
+		}
 
 		// Values between Int.max / 4 and Int.max
 		for J in [.max / 4 - 68568, .max / 4, .max / 2, .max - 68570] {
