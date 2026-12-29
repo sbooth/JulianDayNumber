@@ -55,12 +55,13 @@ import Testing
 	}
 
 	@Test func arithmeticLimits() {
-		let minDate = EgyptianCalendar.dateFromJulianDayNumber(.min + 611)
-		let minJ = EgyptianCalendar.julianDayNumberFromDate(minDate)
-		#expect(minJ == .min + 611)
-
-		let maxDate = EgyptianCalendar.dateFromJulianDayNumber(.max)
-		let maxJ = EgyptianCalendar.julianDayNumberFromDate(maxDate)
-		#expect(maxJ == .max)
+		for offset in 0..<1000 {
+			for J in [.min + offset, .max - offset] {
+				let date = EgyptianCalendar.dateFromJulianDayNumber(J)
+				if EgyptianCalendar.julianDayNumberFromDate(date) != J || !EgyptianCalendar.isValidDate(date) {
+					Issue.record("Incorrect date \(date) for JDN \(J)")
+				}
+			}
+		}
 	}
 }

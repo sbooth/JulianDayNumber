@@ -82,8 +82,11 @@ public struct ISOCalendar: CalendarProtocol {
 	///
 	/// - returns: The ISO week date corresponding to the specified year, month, and day.
 	public static func isoDateFrom(year Y: Int, month M: Int, day D: Int) -> (year: Year, week: WeekNumber, weekday: WeekdayNumber) {
-		let N = GregorianCalendar.ordinalDayFrom(year: Y, month: M, day: D)
-		let weekday = isoWeekdayFrom(year: Y, month: M, day: D)
+		// The days of the week repeat every 400 years. Using the equivalent year avoids
+		// overflow when January 1 of `Y` precedes the earliest representable Julian day number.
+		let y = Y.flooredRemainder(dividingBy: GregorianCalendar.recurrenceCycle.years)
+		let N = GregorianCalendar.ordinalDayFrom(year: y, month: M, day: D)
+		let weekday = isoWeekdayFrom(year: y, month: M, day: D)
 		let w = (10 + N - weekday) / 7
 		if w == 0 {
 			return (Y - 1, isoWeeksInYear(Y - 1), weekday)
@@ -101,7 +104,10 @@ public struct ISOCalendar: CalendarProtocol {
 	///
 	/// - returns: The date corresponding to the specified Gregorian year, ISO week number, and ISO weekday number.
 	public static func dateFromISO(year Y: Year, week: WeekNumber, weekday: WeekdayNumber) -> (year: Int, month: Int, day: Int) {
-		let N = week * 7 + weekday - isoWeekdayFrom(year: Y, month: 1, day: 4) - 3
-		return GregorianCalendar.dateFrom(year: Y, ordinalDay: N)
+		// Use the equivalent year in the 400-year cycle to avoid overflow in intermediate values
+		let y = Y.flooredRemainder(dividingBy: GregorianCalendar.recurrenceCycle.years)
+		let N = week * 7 + weekday - isoWeekdayFrom(year: y, month: 1, day: 4) - 3
+		let date = GregorianCalendar.dateFrom(year: y, ordinalDay: N)
+		return (Y + (date.year - y), date.month, date.day)
 	}
 }
