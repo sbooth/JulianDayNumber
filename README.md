@@ -24,6 +24,7 @@ Julian day number and Julian date calculations supporting the following calendar
 | [Maya Calendar Round](https://swiftpackageindex.com/sbooth/juliandaynumber/main/documentation/juliandaynumber/mayacalendarround) | | |
 | [Maya Long Count](https://swiftpackageindex.com/sbooth/juliandaynumber/main/documentation/juliandaynumber/mayalongcountcalendar) | 3114-09-06 BCE | |
 | [Persian](https://swiftpackageindex.com/sbooth/juliandaynumber/main/documentation/juliandaynumber/persiancalendar) | 0632-06-16 CE | Yazdegerd |
+| [Revised Julian](https://swiftpackageindex.com/sbooth/juliandaynumber/main/documentation/juliandaynumber/revisedjuliancalendar) | 0001-01-03 CE | CE |
 | [Śaka](https://swiftpackageindex.com/sbooth/juliandaynumber/main/documentation/juliandaynumber/sakacalendar) | 0079-03-24 CE | Śaka |
 | [Syrian](https://swiftpackageindex.com/sbooth/juliandaynumber/main/documentation/juliandaynumber/syriancalendar) | 0312-10-01 BCE | Alexander |
 
@@ -96,6 +97,7 @@ The following table summarizes the arithmetic limits for Julian day number calcu
 | Macedonian | `Int.min` | `Int.max` |
 | Maya Long Count | `Int.min` | `Int.max` |
 | Persian | `Int.min` | `Int.max` |
+| Revised Julian | `Int.min` | `Int.max` |
 | Śaka | `Int.min` | `Int.max` |
 | Syrian | `Int.min` | `Int.max` |
 
