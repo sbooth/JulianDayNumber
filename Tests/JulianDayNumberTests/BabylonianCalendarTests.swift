@@ -9,6 +9,11 @@ import Testing
 @testable import JulianDayNumber
 
 @Suite struct BabylonianCalendarTests {
+	@Test func julianDayNumber() {
+		#expect(BabylonianCalendar.julianDayNumberFrom(year: 3, month: 9, day: 27) == 1608923)
+		#expect(BabylonianCalendar.date(fromJulianDayNumber: 1608923) == (3, 9, 27))
+	}
+
 	@Test func epoch() {
 		#expect(BabylonianCalendar.julianDayNumberFrom(year: 1, month: 1, day: 1) == BabylonianCalendar.epoch)
 		#expect(BabylonianCalendar.date(fromJulianDayNumber: BabylonianCalendar.epoch) == (1, 1, 1))
