@@ -79,7 +79,7 @@ All public classes, structs, and functions should be documented. If you notice a
 
 ## Limits
 
-All calendars that convert to and from Julian day numbers support every value from `Int.min` to `Int.max`. On platforms where `Int` is 64 bits this is about 25 quadrillion years in either direction. The exact limits for a calendar are available as `earliestDate` and `latestDate`.
+Calendars conforming to `ArithmeticCalendar` support every Julian day number from `Int.min` to `Int.max`. On platforms where `Int` is 64 bits this is about 25 quadrillion years in either direction. The exact limits for these calendars are available as `earliestDate` and `latestDate`.
 
 ## License
 
