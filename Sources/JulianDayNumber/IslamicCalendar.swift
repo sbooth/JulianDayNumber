@@ -29,6 +29,8 @@
 /// The true Islamic calendar is a purely lunar calendar in which months correspond to the lunar phases. This implementation
 /// is an arithmetic calendar, sometimes called the civil Islamic calendar, that approximates the lunar phases.
 ///
+/// - note: Other arithmetic Islamic calendars use a different set of leap years or an epoch of July 15, 622 CE, and may differ
+/// from this calendar by one day.
 /// - seealso: [Islamic calendar](https://en.wikipedia.org/wiki/Islamic_calendar)
 public struct IslamicCalendar: YearMonthDayCalendar {
 	/// The Julian day number of the epoch of the Islamic calendar.
@@ -60,7 +62,7 @@ public struct IslamicCalendar: YearMonthDayCalendar {
 	/// The number of months in one year.
 	public static let numberOfMonthsInYear = 12
 
-	/// The number of days in each month indexed from `0` (Muharram) to `11` (Dhú’l-Hijjab).
+	/// The number of days in each month indexed from `0` (al-Muḥarram) to `11` (Ḏū al-Ḥijjah).
 	static let monthLengths = [ 30, 29, 30, 29, 30, 29, 30, 29, 30, 29, 30, 29 ]
 
 	/// Returns `true` if the specified year is a leap year in the Islamic calendar.
