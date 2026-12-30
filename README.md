@@ -8,6 +8,7 @@ Julian day number and Julian date calculations supporting the following calendar
 | Calendar | Epoch ¹ | Era |
 | --- | --- | --- |
 | [Armenian](https://swiftpackageindex.com/sbooth/juliandaynumber/main/documentation/juliandaynumber/armeniancalendar) | 0552-07-11 CE | Armenian |
+| [Babylonian](https://swiftpackageindex.com/sbooth/juliandaynumber/main/documentation/juliandaynumber/babyloniancalendar) | 0311-04-03 BCE | Seleucid |
 | [Baháʼí](https://swiftpackageindex.com/sbooth/juliandaynumber/main/documentation/juliandaynumber/bahaicalendar) | 1844-03-21 CE | Baháʼí |
 | [Coptic](https://swiftpackageindex.com/sbooth/juliandaynumber/main/documentation/juliandaynumber/copticcalendar) | 0284-08-29 CE | Diocletian |
 | [Egyptian](https://swiftpackageindex.com/sbooth/juliandaynumber/main/documentation/juliandaynumber/egyptiancalendar) | 0747-02-26 BCE | Nabonassar |
@@ -83,6 +84,7 @@ The following table summarizes the arithmetic limits for Julian day number calcu
 | Calendar | Minimum JDN | Maximum JDN |
 | --- | --- | --- |
 | Armenian | `Int.min` | `Int.max` |
+| Babylonian | `Int.min` | `Int.max` |
 | Baháʼí | `Int.min` | `Int.max` |
 | Coptic | `Int.min` | `Int.max` |
 | Egyptian | `Int.min` | `Int.max` |
