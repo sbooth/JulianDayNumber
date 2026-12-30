@@ -51,10 +51,7 @@ public struct JulianCalendar: YearMonthDayCalendar {
 	/// The era arithmetic for the Julian calendar.
 	///
 	/// Era 0 begins on March 1, 1 BCE in the Julian calendar, which is JDN 1721118 = 1178 × 1461 + 60.
-	@inline(__always)
-	private static var era: EraArithmetic {
-		EraArithmetic(years: leapYearCycle.years, days: leapYearCycle.days, zeroBlock: 1178, zeroDayOfBlock: 60)
-	}
+	private static let era = EraArithmetic(years: leapYearCycle.years, days: leapYearCycle.days, zeroBlock: 1178, zeroDayOfBlock: 60)
 
 	public static func julianDayNumber(from date: DateType) -> JulianDayNumber {
 		let (e, yoe, m) = era.eraFrom(year: date.year, month: date.month)
