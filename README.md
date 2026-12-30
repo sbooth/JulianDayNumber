@@ -26,6 +26,7 @@ Julian day number and Julian date calculations supporting the following calendar
 | [Persian](https://swiftpackageindex.com/sbooth/juliandaynumber/main/documentation/juliandaynumber/persiancalendar) | 0632-06-16 CE | Yazdegerd |
 | [Revised Julian](https://swiftpackageindex.com/sbooth/juliandaynumber/main/documentation/juliandaynumber/revisedjuliancalendar) | 0001-01-03 CE | CE |
 | [Śaka](https://swiftpackageindex.com/sbooth/juliandaynumber/main/documentation/juliandaynumber/sakacalendar) | 0079-03-24 CE | Śaka |
+| [Solar Hijri](https://swiftpackageindex.com/sbooth/juliandaynumber/main/documentation/juliandaynumber/solarhijricalendar) | 0622-03-19 CE | AP |
 | [Syrian](https://swiftpackageindex.com/sbooth/juliandaynumber/main/documentation/juliandaynumber/syriancalendar) | 0312-10-01 BCE | Alexander |
 
 ¹ Epoch in Julian calendar
@@ -99,6 +100,7 @@ The following table summarizes the arithmetic limits for Julian day number calcu
 | Persian | `Int.min` | `Int.max` |
 | Revised Julian | `Int.min` | `Int.max` |
 | Śaka | `Int.min` | `Int.max` |
+| Solar Hijri | `Int.min` | `Int.max` |
 | Syrian | `Int.min` | `Int.max` |
 
 ## License

@@ -53,6 +53,7 @@ import Testing
 		testLimits(PersianCalendar.self)
 		testLimits(RevisedJulianCalendar.self)
 		testLimits(SakaCalendar.self)
+		testLimits(SolarHijriCalendar.self)
 		testLimits(SyrianCalendar.self)
 	}
 
