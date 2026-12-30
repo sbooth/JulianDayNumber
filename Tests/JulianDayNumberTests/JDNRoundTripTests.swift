@@ -118,6 +118,10 @@ import Testing
 		testCalendar(PersianCalendar.self)
 	}
 
+	@Test func revisedJulian() {
+		testCalendar(RevisedJulianCalendar.self)
+	}
+
 	@Test func saka() {
 		testCalendar(SakaCalendar.self)
 	}
