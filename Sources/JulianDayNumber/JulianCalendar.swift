@@ -102,7 +102,7 @@ public struct JulianCalendar: YearMonthDayCalendar {
 	///
 	/// - Parameter julianDayNumber: A Julian day number.
 	///
-	/// - Returns: `true` if the specified specified Julian day number occurred before the Julian calendar took effect.
+	/// - Returns: `true` if the specified Julian day number occurred before the Julian calendar took effect.
 	public static func isProleptic(julianDayNumber: JulianDayNumber) -> Bool {
 		julianDayNumber < effectiveJulianDayNumber
 	}

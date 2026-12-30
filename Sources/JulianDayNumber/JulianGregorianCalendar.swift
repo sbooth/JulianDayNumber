@@ -67,8 +67,7 @@ public struct JulianGregorianCalendar: YearMonthDayCalendar {
 	///
 	/// - Parameter julianDayNumber: A Julian day number.
 	///
-	/// - Returns: `true` if the specified specified Julian day number occurred before the Gregorian calendar took
-	///   effect.
+	/// - Returns: `true` if the specified Julian day number occurred before the Gregorian calendar took effect.
 	public static func isJulian(julianDayNumber: JulianDayNumber) -> Bool {
 		julianDayNumber < GregorianCalendar.effectiveJulianDayNumber
 	}
