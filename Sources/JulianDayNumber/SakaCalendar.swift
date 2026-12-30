@@ -46,7 +46,7 @@ public struct SakaCalendar: YearMonthDayCalendar {
 	public static let latestDate: DateType = date(fromJulianDayNumber: .max)
 
 	/// The converter for the Śaka calendar.
-	static let converter = JDNSakaConverter()
+	private static let converter = JDNSakaConverter()
 
 	public static func julianDayNumber(from date: DateType) -> JulianDayNumber {
 		converter.julianDayNumber(from: date)

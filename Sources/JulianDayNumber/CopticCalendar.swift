@@ -45,7 +45,7 @@ public struct CopticCalendar: YearMonthDayCalendar {
 	public static let latestDate: DateType = date(fromJulianDayNumber: .max)
 
 	/// The converter for the Coptic calendar.
-	static let converter = JDNConverter(y: 4996, j: 124, m: 0, n: 13, r: 4, p: 1461, q: 0, v: 3, u: 1, s: 30, t: 0, w: 0)
+	private static let converter = JDNConverter(y: 4996, j: 124, m: 0, n: 13, r: 4, p: 1461, q: 0, v: 3, u: 1, s: 30, t: 0, w: 0)
 
 	public static func julianDayNumber(from date: DateType) -> JulianDayNumber {
 		converter.julianDayNumber(from: date)
