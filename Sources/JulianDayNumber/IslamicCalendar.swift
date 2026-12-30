@@ -29,8 +29,8 @@
 /// The true Islamic calendar is a purely lunar calendar in which months correspond to the lunar phases. This implementation
 /// is an arithmetic calendar, sometimes called the civil Islamic calendar, that approximates the lunar phases.
 ///
-/// - note: Other arithmetic Islamic calendars use a different set of leap years or an epoch of July 15, 622 CE, and may differ
-/// from this calendar by one day.
+/// - note: Other arithmetic Islamic calendars use a different set of leap years or an epoch of July 15, 622 CE, or both, and may
+/// differ from this calendar by one or two days.
 /// - seealso: [Islamic calendar](https://en.wikipedia.org/wiki/Islamic_calendar)
 public struct IslamicCalendar: YearMonthDayCalendar {
 	/// The Julian day number of the epoch of the Islamic calendar.
