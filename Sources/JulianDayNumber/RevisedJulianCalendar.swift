@@ -51,7 +51,7 @@ public struct RevisedJulianCalendar: YearMonthDayCalendar {
 	public static let latestDate: DateType = date(fromJulianDayNumber: .max)
 
 	/// The leap year cycle of the Revised Julian calendar is 682 common years of 365 days and 218 leap years of 366 days.
-	private static let leapYearCycle = (years: 900, days: 328718)
+	static let leapYearCycle = (years: 900, days: 328718)
 
 	/// The era arithmetic for the Revised Julian calendar.
 	///
