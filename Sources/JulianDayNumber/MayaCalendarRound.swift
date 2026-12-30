@@ -7,7 +7,8 @@
 
 /// The Calendar Round used by the Maya.
 ///
-/// A Calendar Round is a repeating cycle of 18,980 days and consists of the combination of a Tzolkʼin date and a Haabʼ date.
+/// A Calendar Round is a repeating cycle of 18,980 days and consists of the combination of a Tzolkʼin date and a Haabʼ
+/// date.
 ///
 /// Because the cycle repeats, a Calendar Round date corresponds to many Julian day numbers. Converting a date to
 /// a Julian day number requires another Julian day number to anchor the search.
@@ -65,10 +66,10 @@
 /// | 18 | Kumkʼu |
 /// | 19 | Five unlucky days called Wayebʼ |
 ///
-/// - seealso: ``MayaLongCountCalendar``
-/// - seealso: [Maya calendar](https://en.wikipedia.org/wiki/Maya_calendar)
-/// - seealso: [Tzolkʼin](https://en.wikipedia.org/wiki/Tzolkʼin)
-/// - seealso: [Haabʼ](https://en.wikipedia.org/wiki/Haabʼ)
+/// - SeeAlso: ``MayaLongCountCalendar``
+/// - SeeAlso: [Maya calendar](https://en.wikipedia.org/wiki/Maya_calendar)
+/// - SeeAlso: [Tzolkʼin](https://en.wikipedia.org/wiki/Tzolkʼin)
+/// - SeeAlso: [Haabʼ](https://en.wikipedia.org/wiki/Haabʼ)
 public struct MayaCalendarRound {
 	/// The Julian day number of the start of the Tzolk’in cycle of the Maya calendar.
 	///
@@ -100,11 +101,11 @@ public struct MayaCalendarRound {
 
 	/// Converts a Julian day number to a date and returns the result.
 	///
-	/// - note: The same date recurs every 18,980 days.
+	/// - Note: The same date recurs every 18,980 days.
 	///
-	/// - parameter J: A Julian day number.
+	/// - Parameter J: A Julian day number.
 	///
-	/// - returns: The date corresponding to the specified Julian day number.
+	/// - Returns: The date corresponding to the specified Julian day number.
 	public static func date(fromJulianDayNumber J: JulianDayNumber) -> DateType {
 		// Reduce `J` before subtracting the epochs to avoid overflow
 		let R = J.flooredRemainder(dividingBy: numberOfDaysInCycle)
@@ -119,10 +120,11 @@ public struct MayaCalendarRound {
 
 	/// Returns the most recent Julian day number before the specified Julian day number having the specified date.
 	///
-	/// - parameter date: A Calendar Round date.
-	/// - parameter J0: A Julian day number to anchor the search.
+	/// - Parameter date: A Calendar Round date.
+	/// - Parameter J0: A Julian day number to anchor the search.
 	///
-	/// - returns: The most recent Julian day number before the specified Julian day number having the specified date or `nil` if the date is invalid or the result is not representable.
+	/// - Returns: The most recent Julian day number before the specified Julian day number having the specified date or
+	///   `nil` if the date is invalid or the result is not representable.
 	public static func julianDayNumber(from date: DateType, before J0: JulianDayNumber) -> JulianDayNumber? {
 		guard let J = dayOfCycle(for: date) else {
 			return nil
@@ -136,10 +138,11 @@ public struct MayaCalendarRound {
 
 	/// Returns the first Julian day number on or after the specified Julian day number having the specified date.
 	///
-	/// - parameter date: A Calendar Round date.
-	/// - parameter J0: A Julian day number to anchor the search.
+	/// - Parameter date: A Calendar Round date.
+	/// - Parameter J0: A Julian day number to anchor the search.
 	///
-	/// - returns: The first Julian day number on or after the specified Julian day number having the specified date or `nil` if the date is invalid or the result is not representable.
+	/// - Returns: The first Julian day number on or after the specified Julian day number having the specified date or
+	///   `nil` if the date is invalid or the result is not representable.
 	public static func julianDayNumber(from date: DateType, onOrAfter J0: JulianDayNumber) -> JulianDayNumber? {
 		guard let J = dayOfCycle(for: date) else {
 			return nil
@@ -153,20 +156,20 @@ public struct MayaCalendarRound {
 
 	/// Returns `true` if the specified date is valid.
 	///
-	/// - important: Not all combinations of Tzolkʼin and Haabʼ dates are valid.
+	/// - Important: Not all combinations of Tzolkʼin and Haabʼ dates are valid.
 	///
-	/// - parameter date: A date to check.
+	/// - Parameter date: A date to check.
 	///
-	/// - returns: `true` if the specified date is valid.
+	/// - Returns: `true` if the specified date is valid.
 	public static func isValidDate(_ date: DateType) -> Bool {
 		dayOfCycle(for: date) != nil
 	}
 
 	/// Returns the first nonnegative Julian day number having the specified date.
 	///
-	/// - parameter date: A Calendar Round date.
+	/// - Parameter date: A Calendar Round date.
 	///
-	/// - returns: The first nonnegative Julian day number having the specified date or `nil` if the date is invalid.
+	/// - Returns: The first nonnegative Julian day number having the specified date or `nil` if the date is invalid.
 	private static func dayOfCycle(for date: DateType) -> JulianDayNumber? {
 		// The last Haabʼ month, Wayebʼ, has only five days
 		guard (1...13).contains(date.number), (1...20).contains(date.name), (1...19).contains(date.month), (0..<(date.month == 19 ? 5 : 20)).contains(date.day) else {

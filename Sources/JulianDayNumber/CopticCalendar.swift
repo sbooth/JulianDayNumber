@@ -7,7 +7,8 @@
 
 /// The Coptic calendar is a solar calendar with 365 days in the year plus an additional leap day every fourth year.
 ///
-/// The year consists of twelve months having 30 days each. The twelfth month is followed by five epagomenal days (Pi Kogi Enavot) with a sixth in leap years.
+/// The year consists of twelve months having 30 days each. The twelfth month is followed by five epagomenal days (Pi
+/// Kogi Enavot) with a sixth in leap years.
 ///
 /// | Month | Name | | Days |
 /// | ---: | --- | --- | --- |
@@ -27,7 +28,7 @@
 ///
 /// The Coptic calendar epoch in the Julian calendar is August 29, 284 CE.
 ///
-/// - seealso: [Coptic calendar](https://en.wikipedia.org/wiki/Coptic_calendar)
+/// - SeeAlso: [Coptic calendar](https://en.wikipedia.org/wiki/Coptic_calendar)
 public struct CopticCalendar: YearMonthDayCalendar {
 	/// The Julian day number of the epoch of the Coptic calendar.
 	///
@@ -65,9 +66,9 @@ public struct CopticCalendar: YearMonthDayCalendar {
 	///
 	/// A Coptic leap year occurs every four years and the first leap year was year 3.
 	///
-	/// - parameter Y: A year number.
+	/// - Parameter Y: A year number.
 	///
-	/// - returns: `true` if the specified year is a leap year in the Coptic calendar.
+	/// - Returns: `true` if the specified year is a leap year in the Coptic calendar.
 	public static func isLeapYear(_ Y: Year) -> Bool {
 		Y > 0 ? Y % 4 == 3 : Y % 4 == -1
 	}

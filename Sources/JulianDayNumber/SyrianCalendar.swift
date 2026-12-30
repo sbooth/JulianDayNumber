@@ -26,7 +26,7 @@
 ///
 /// The Syrian calendar epoch in the Julian calendar is October 1, 312 BCE.
 ///
-/// - seealso: [Syrian calendar](https://en.wikipedia.org/wiki/Syrian_calendar)
+/// - SeeAlso: [Syrian calendar](https://en.wikipedia.org/wiki/Syrian_calendar)
 public struct SyrianCalendar: YearMonthDayCalendar {
 	/// The Julian day number of the epoch of the Syrian calendar.
 	///
@@ -64,9 +64,9 @@ public struct SyrianCalendar: YearMonthDayCalendar {
 	///
 	/// A Syrian leap year occurs every four years and the first leap year was year 3.
 	///
-	/// - parameter Y: A year number.
+	/// - Parameter Y: A year number.
 	///
-	/// - returns: `true` if the specified year is a leap year in the Syrian calendar.
+	/// - Returns: `true` if the specified year is a leap year in the Syrian calendar.
 	public static func isLeapYear(_ Y: Year) -> Bool {
 		Y > 0 ? Y % 4 == 3 : Y % 4 == -1
 	}

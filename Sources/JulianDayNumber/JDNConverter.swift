@@ -15,10 +15,12 @@ enum TemporalTranslation {
 	case positive
 }
 
-/// A converter implementing algorithms for interconverting a Julian day number and a year, month, and day for selected arithmetic calendars.
+/// A converter implementing algorithms for interconverting a Julian day number and a year, month, and day for selected
+/// arithmetic calendars.
 ///
-/// The algorithms are adapted from Richards, E.G. 2012, "[Calendars](https://aa.usno.navy.mil/downloads/c15_usb_online.pdf),"
-/// from the *Explanatory Supplement to the Astronomical Almanac, 3rd edition*, S.E Urban and P.K. Seidelmann eds., (Mill Valley, CA: University Science Books),
+/// The algorithms are adapted from Richards, E.G. 2012,
+/// "[Calendars](https://aa.usno.navy.mil/downloads/c15_usb_online.pdf)," from the *Explanatory Supplement to the
+/// Astronomical Almanac, 3rd edition*, S.E Urban and P.K. Seidelmann eds., (Mill Valley, CA: University Science Books),
 /// Chapter 15, pp. 585-624.
 struct JDNConverter {
 	/// The number of years in the computational calendar which precede the epoch.
@@ -42,11 +44,11 @@ struct JDNConverter {
 
 	/// Converts a date to a Julian day number and returns the result.
 	///
-	/// - important: No validation checks are performed on the date values.
+	/// - Important: No validation checks are performed on the date values.
 	///
-	/// - parameter date: A date to convert.
+	/// - Parameter date: A date to convert.
 	///
-	/// - returns: The Julian day number corresponding to the specified date.
+	/// - Returns: The Julian day number corresponding to the specified date.
 	func julianDayNumber(from date: YearMonthDayCalendar.YearMonthDay) -> JulianDayNumber {
 		// Arithmetic upper limit
 		// `Y` values larger than this cause overflow when `e` is computed
@@ -88,9 +90,9 @@ struct JDNConverter {
 
 	/// Converts a Julian day number to a date and returns the result.
 	///
-	/// - parameter J: A Julian day number.
+	/// - Parameter J: A Julian day number.
 	///
-	/// - returns: The date corresponding to the specified Julian day number.
+	/// - Returns: The date corresponding to the specified Julian day number.
 	func date(fromJulianDayNumber J: JulianDayNumber) -> YearMonthDayCalendar.YearMonthDay {
 		// Arithmetic upper limit
 		// `J` values larger than this cause overflow when `e` is computed
@@ -128,10 +130,10 @@ struct JDNConverter {
 	///
 	/// Unlike `J + count * p`, this only overflows if the result itself isn't representable.
 	///
-	/// - parameter J: A Julian day number.
-	/// - parameter count: The number of intercalation cycles, which may be negative.
+	/// - Parameter J: A Julian day number.
+	/// - Parameter count: The number of intercalation cycles, which may be negative.
 	///
-	/// - returns: The translated Julian day number.
+	/// - Returns: The translated Julian day number.
 	private func translate(_ J: JulianDayNumber, byCycles count: Int) -> JulianDayNumber {
 		let (quotient, remainder) = J.flooredQuotientAndRemainder(dividingBy: p)
 		let cycles = quotient + count

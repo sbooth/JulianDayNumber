@@ -27,10 +27,10 @@
 ///
 /// The Persian calendar epoch in the Julian calendar is June 16, 632 CE.
 ///
-/// - important: This is the historical calendar of the Yazdegerd era, which has no leap years. It is not the
-/// Solar Hijri calendar used in Iran today.
+/// - Important: This is the historical calendar of the Yazdegerd era, which has no leap years. It is not the
+///   Solar Hijri calendar used in Iran today.
 ///
-/// - seealso: [Persian calendar](https://en.wikipedia.org/wiki/Persian_calendar)
+/// - SeeAlso: [Persian calendar](https://en.wikipedia.org/wiki/Persian_calendar)
 public struct PersianCalendar: YearMonthDayCalendar {
 	/// The Julian day number of the epoch of the Persian calendar.
 	///
@@ -64,14 +64,15 @@ public struct PersianCalendar: YearMonthDayCalendar {
 	/// The number of days in one year.
 	public static let numberOfDaysInYear = 365
 
-	/// The number of days in each month indexed from `0` (?) to `12` (?), with the epagomenal days (?) treated as month `8`.
+	/// The number of days in each month indexed from `0` (?) to `12` (?), with the epagomenal days (?) treated as month
+	/// `8`.
 	static let monthLengths = [ 30, 30, 30, 30, 30, 30, 30, 30, 5, 30, 30, 30, 30 ]
 
 	/// Returns the number of days in the specified month in the Persian calendar.
 	///
-	/// - parameter M: A month number.
+	/// - Parameter M: A month number.
 	///
-	/// - returns: The number of days in the specified month.
+	/// - Returns: The number of days in the specified month.
 	public static func numberOfDays(inMonth M: Month) -> Int {
 		guard M > 0, M <= numberOfMonthsInYear else {
 			return 0

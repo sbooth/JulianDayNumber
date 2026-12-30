@@ -7,7 +7,8 @@
 
 /// The Islamic calendar is a lunar calendar with 354 days in the year plus an additional leap day in certain years.
 ///
-/// The year consists of twelve months having 29 or 30 days each. The twelfth month contains an additional day in leap years.
+/// The year consists of twelve months having 29 or 30 days each. The twelfth month contains an additional day in leap
+/// years.
 ///
 /// | Month | Name | | Days |
 /// | ---: | --- | --- | --- |
@@ -26,12 +27,14 @@
 ///
 /// The Islamic calendar epoch in the Julian calendar is July 16, 622 CE.
 ///
-/// The true Islamic calendar is a purely lunar calendar in which months correspond to the lunar phases. This implementation
-/// is an arithmetic calendar, sometimes called the civil Islamic calendar, that approximates the lunar phases.
+/// The true Islamic calendar is a purely lunar calendar in which months correspond to the lunar phases. This
+/// implementation is an arithmetic calendar, sometimes called the civil Islamic calendar, that approximates the lunar
+/// phases.
 ///
-/// - note: Other arithmetic Islamic calendars use a different set of leap years or an epoch of July 15, 622 CE, or both, and may
-/// differ from this calendar by one or two days.
-/// - seealso: [Islamic calendar](https://en.wikipedia.org/wiki/Islamic_calendar)
+/// - Note: Other arithmetic Islamic calendars use a different set of leap years or an epoch of July 15, 622 CE, or
+///   both, and may differ from this calendar by one or two days.
+///
+/// - SeeAlso: [Islamic calendar](https://en.wikipedia.org/wiki/Islamic_calendar)
 public struct IslamicCalendar: YearMonthDayCalendar {
 	/// The Julian day number of the epoch of the Islamic calendar.
 	///
@@ -71,9 +74,9 @@ public struct IslamicCalendar: YearMonthDayCalendar {
 	/// These are years 2, 5, 7, 10, 13, 16, 18, 21, 24, 26, and 29 of the cycle.
 	/// The year 1 AH was the first of a cycle.
 	///
-	/// - parameter Y: A year number.
+	/// - Parameter Y: A year number.
 	///
-	/// - returns: `true` if `Y` is a leap year in the Islamic calendar.
+	/// - Returns: `true` if `Y` is a leap year in the Islamic calendar.
 	public static func isLeapYear(_ Y: Year) -> Bool {
 		let yearInCycle = Y > 0 ? (Y - 1) % 30 + 1 : (Y % 30) + 30
 		return yearInCycle == 2 || yearInCycle == 5 || yearInCycle == 7 || yearInCycle == 10 || yearInCycle == 13 || yearInCycle == 16 || yearInCycle == 18 || yearInCycle == 21 || yearInCycle == 24 || yearInCycle == 26 || yearInCycle == 29

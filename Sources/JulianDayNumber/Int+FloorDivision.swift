@@ -6,15 +6,16 @@
 //
 
 extension Int {
-	/// Returns the quotient, rounded toward negative infinity, and the nonnegative remainder of this value divided by a positive divisor.
+	/// Returns the quotient, rounded toward negative infinity, and the nonnegative remainder of this value divided by a
+	/// positive divisor.
 	///
 	/// Unlike `/` and `%`, which round the quotient toward zero, the remainder is never negative.
 	///
-	/// - precondition: `divisor` is greater than one.
+	/// - Precondition: `divisor` is greater than one.
 	///
-	/// - parameter divisor: The value to divide this value by.
+	/// - Parameter divisor: The value to divide this value by.
 	///
-	/// - returns: The quotient and remainder.
+	/// - Returns: The quotient and remainder.
 	@inline(__always)
 	func flooredQuotientAndRemainder(dividingBy divisor: Int) -> (quotient: Int, remainder: Int) {
 		let (quotient, remainder) = quotientAndRemainder(dividingBy: divisor)
@@ -23,11 +24,11 @@ extension Int {
 
 	/// Returns the nonnegative remainder of this value divided by a positive divisor.
 	///
-	/// - precondition: `divisor` is greater than one.
+	/// - Precondition: `divisor` is greater than one.
 	///
-	/// - parameter divisor: The value to divide this value by.
+	/// - Parameter divisor: The value to divide this value by.
 	///
-	/// - returns: The remainder in the half-open interval `[0, divisor)`.
+	/// - Returns: The remainder in the half-open interval `[0, divisor)`.
 	@inline(__always)
 	func flooredRemainder(dividingBy divisor: Int) -> Int {
 		flooredQuotientAndRemainder(dividingBy: divisor).remainder

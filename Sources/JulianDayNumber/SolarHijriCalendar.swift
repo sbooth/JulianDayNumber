@@ -5,7 +5,8 @@
 // Part of https://github.com/sbooth/JulianDayNumber
 //
 
-/// The Solar Hijri calendar is a solar calendar with 365 days in the year plus an additional leap day every fourth or fifth year.
+/// The Solar Hijri calendar is a solar calendar with 365 days in the year plus an additional leap day every fourth or
+/// fifth year.
 ///
 /// The year consists of twelve months. The twelfth month contains an additional day in leap years.
 ///
@@ -27,18 +28,18 @@
 /// This is the official calendar of Iran, where it took effect in 1304 AP (1925 CE). It is not the calendar of the
 /// Yazdegerd era, which is ``PersianCalendar``.
 ///
-/// The official calendar has no arithmetic rule. The year begins on the day of the March equinox, or on the following day
-/// if the equinox occurs after noon, at the 52.5° E meridian. This implementation uses a 33-year cycle containing 8 leap
-/// years with tables of corrections from 1 to 3000 AP.
+/// The official calendar has no arithmetic rule. The year begins on the day of the March equinox, or on the following
+/// day if the equinox occurs after noon, at the 52.5° E meridian. This implementation uses a 33-year cycle containing 8
+/// leap years with tables of corrections from 1 to 3000 AP.
 ///
-/// - important: The 33-year cycle requires no corrections from 1178 to 1501 AP (1799 to 2123 CE). The corrections for other
-/// years depend on the rotation of the Earth, which is not known exactly for the distant past and can only be predicted
-/// for the future, and may differ from other implementations. Dates before 1 AP and after 3000 AP use only the 33-year
-/// cycle and are approximate.
+/// - Important: The 33-year cycle requires no corrections from 1178 to 1501 AP (1799 to 2123 CE). The corrections for
+///   other years depend on the rotation of the Earth, which is not known exactly for the distant past and can only be
+///   predicted for the future, and may differ from other implementations. Dates before 1 AP and after 3000 AP use only
+///   the 33-year cycle and are approximate.
 ///
 /// The Solar Hijri calendar epoch in the Julian calendar is March 19, 622 CE.
 ///
-/// - seealso: [Solar Hijri calendar](https://en.wikipedia.org/wiki/Solar_Hijri_calendar)
+/// - SeeAlso: [Solar Hijri calendar](https://en.wikipedia.org/wiki/Solar_Hijri_calendar)
 public struct SolarHijriCalendar: YearMonthDayCalendar {
 	/// The Julian day number of the epoch of the Solar Hijri calendar.
 	///
@@ -55,7 +56,8 @@ public struct SolarHijriCalendar: YearMonthDayCalendar {
 	/// This is the date corresponding to JDN `Int.max`.
 	public static let latestDate: DateType = date(fromJulianDayNumber: .max)
 
-	/// The leap year cycle used to approximate the Solar Hijri calendar is 25 common years of 365 days and 8 leap years of 366 days.
+	/// The leap year cycle used to approximate the Solar Hijri calendar is 25 common years of 365 days and 8 leap years
+	/// of 366 days.
 	static let leapYearCycle = (years: 33, days: 12053)
 
 	/// The Julian day number of the first day of year 1 in the 33-year cycle.
@@ -69,8 +71,8 @@ public struct SolarHijriCalendar: YearMonthDayCalendar {
 	/// [Astronomia](https://github.com/sbooth/Astronomia) and comparing it to apparent solar noon at 52.5° E, using the
 	/// expression for ΔT by Stephenson, Morrison, and Hohenkerk.
 	///
-	/// - note: The equinoxes in 1078 and 1177 AP are within one minute of noon, which is less than the uncertainty of the
-	/// calculation.
+	/// - Note: The equinoxes in 1078 and 1177 AP are within one minute of noon, which is less than the uncertainty of
+	///   the calculation.
 	static let lateNewYears = [
 		1, 22, 26, 30, 34, 55, 59, 63, 67, 88, 92, 96, 100, 121,
 		125, 129, 133, 154, 158, 162, 187, 191, 195, 220, 224, 228, 253, 257,
@@ -82,8 +84,8 @@ public struct SolarHijriCalendar: YearMonthDayCalendar {
 
 	/// The years that begin one day earlier than in the 33-year cycle.
 	///
-	/// The values were determined by calculating the time of the March equinox in each year from 1178 to 3000 AP and comparing
-	/// it to apparent solar noon at 52.5° E, using the expressions for ΔT by Espenak and Meeus.
+	/// The values were determined by calculating the time of the March equinox in each year from 1178 to 3000 AP and
+	/// comparing it to apparent solar noon at 52.5° E, using the expressions for ΔT by Espenak and Meeus.
 	static let earlyNewYears = [
 		1503, 1602, 1635, 1668, 1701, 1734, 1767, 1800, 1833, 1866, 1899, 1932, 1965, 1998,
 		2031, 2060, 2064, 2097, 2130, 2159, 2163, 2192, 2196, 2225, 2229, 2258, 2262, 2291,
@@ -93,11 +95,12 @@ public struct SolarHijriCalendar: YearMonthDayCalendar {
 		2918, 2922, 2947, 2951, 2955, 2980, 2984, 2988,
 	]
 
-	/// Returns the number of days from the first day of the specified year in the 33-year cycle to the first day of the year.
+	/// Returns the number of days from the first day of the specified year in the 33-year cycle to the first day of the
+	/// year.
 	///
-	/// - parameter Y: A year number.
+	/// - Parameter Y: A year number.
 	///
-	/// - returns: `1`, `0`, or `-1`.
+	/// - Returns: `1`, `0`, or `-1`.
 	private static func newYearCorrection(forYear Y: Year) -> Int {
 		if Y < 1178 {
 			return Y > 0 && contains(Y, in: lateNewYears) ? 1 : 0
@@ -108,10 +111,10 @@ public struct SolarHijriCalendar: YearMonthDayCalendar {
 
 	/// Returns `true` if a sorted array contains the specified year.
 	///
-	/// - parameter Y: A year number.
-	/// - parameter years: An array of year numbers in ascending order.
+	/// - Parameter Y: A year number.
+	/// - Parameter years: An array of year numbers in ascending order.
 	///
-	/// - returns: `true` if `years` contains `Y`.
+	/// - Returns: `true` if `years` contains `Y`.
 	private static func contains(_ Y: Year, in years: [Year]) -> Bool {
 		var low = 0
 		var high = years.count
@@ -128,10 +131,10 @@ public struct SolarHijriCalendar: YearMonthDayCalendar {
 
 	/// Returns the number of days in the 33-year cycle preceding the specified year.
 	///
-	/// - parameter n: The number of years since the start of the cycle, in the closed interval `[0, 33]`. The value for `33` is the
-	/// number of days in the cycle.
+	/// - Parameter n: The number of years since the start of the cycle, in the closed interval `[0, 33]`. The value for
+	///   `33` is the number of days in the cycle.
 	///
-	/// - returns: The number of days in the cycle preceding the year.
+	/// - Returns: The number of days in the cycle preceding the year.
 	private static func daysPreceding(yearOfCycle n: Int) -> Int {
 		365 * n + (8 * n + 29) / 33
 	}
@@ -192,9 +195,9 @@ public struct SolarHijriCalendar: YearMonthDayCalendar {
 
 	/// Returns `true` if the specified year is a leap year in the Solar Hijri calendar.
 	///
-	/// - parameter Y: A year number.
+	/// - Parameter Y: A year number.
 	///
-	/// - returns: `true` if the specified year is a leap year in the Solar Hijri calendar.
+	/// - Returns: `true` if the specified year is a leap year in the Solar Hijri calendar.
 	public static func isLeapYear(_ Y: Year) -> Bool {
 		let isLeapYearInCycle = (25 * Y.flooredRemainder(dividingBy: leapYearCycle.years) + 11) % 33 < 8
 		guard Y >= 0, Y <= 3000 else {

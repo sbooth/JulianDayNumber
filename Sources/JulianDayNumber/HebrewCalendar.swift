@@ -9,7 +9,8 @@
 ///
 /// A common year has 353, 354, or 355 days. A leap year is always 30 days longer.
 ///
-/// The number of days in a year depends on whether the year is a common or leap year and whether it is deficient, regular, or abundant.
+/// The number of days in a year depends on whether the year is a common or leap year and whether it is deficient,
+/// regular, or abundant.
 ///
 /// | | Common Year | Leap Year |
 /// | --- | --- | --- |
@@ -54,10 +55,10 @@
 ///
 /// The Hebrew calendar epoch in the Julian calendar is October 7, 3761 BCE.
 ///
-/// - important: Converting a date to a Julian day number is a runtime error if the month doesn't exist in the year,
-/// for example month `13` in a common year. Use ``isValidDate(_:)`` to check dates from untrusted sources.
+/// - Important: Converting a date to a Julian day number is a runtime error if the month doesn't exist in the year,
+///   for example month `13` in a common year. Use ``isValidDate(_:)`` to check dates from untrusted sources.
 ///
-/// - seealso: [Hebrew calendar](https://en.wikipedia.org/wiki/Hebrew_calendar)
+/// - SeeAlso: [Hebrew calendar](https://en.wikipedia.org/wiki/Hebrew_calendar)
 public struct HebrewCalendar: YearMonthDayCalendar {
 	/// The Julian day number of the epoch of the Hebrew calendar.
 	///
@@ -74,14 +75,16 @@ public struct HebrewCalendar: YearMonthDayCalendar {
 	/// This is the date corresponding to JDN `Int.max`.
 	public static let latestDate: DateType = date(fromJulianDayNumber: .max)
 
-	/// The recurrence cycle of the Hebrew calendar is 689,472 years, 8,527,680 months, 35,975,351 weeks, or 251,827,457 days.
+	/// The recurrence cycle of the Hebrew calendar is 689,472 years, 8,527,680 months, 35,975,351 weeks, or 251,827,457
+	/// days.
 	static let recurrenceCycle = (years: 689472, days: 251827457)
 
 	/// Translates a year into the first recurrence cycle.
 	///
-	/// - parameter Y: A year number.
+	/// - Parameter Y: A year number.
 	///
-	/// - returns: The number of cycles from the first recurrence cycle and the equivalent year from `1` to `recurrenceCycle.years`.
+	/// - Returns: The number of cycles from the first recurrence cycle and the equivalent year from `1` to
+	///   `recurrenceCycle.years`.
 	private static func cycleAndYear(_ Y: Year) -> (cycle: Int, year: Year) {
 		let (cycle, year) = Y.flooredQuotientAndRemainder(dividingBy: recurrenceCycle.years)
 		return year == 0 ? (cycle - 1, recurrenceCycle.years) : (cycle, year)
@@ -167,9 +170,9 @@ public struct HebrewCalendar: YearMonthDayCalendar {
 	/// These are years 3, 6, 8, 11, 14, 17, and 19 of the cycle.
 	/// The year 1 AM was the first of a cycle.
 	///
-	/// - parameter Y: A year number.
+	/// - Parameter Y: A year number.
 	///
-	/// - returns: `true` if the specified year is an embolismic (leap) year in the Hebrew calendar.
+	/// - Returns: `true` if the specified year is an embolismic (leap) year in the Hebrew calendar.
 	public static func isLeapYear(_ Y: Year) -> Bool {
 		let yearInCycle = Y > 0 ? (Y - 1) % 19 + 1 : (Y % 19) + 19
 		return yearInCycle == 3 || yearInCycle == 6 || yearInCycle == 8 || yearInCycle == 11 || yearInCycle == 14 || yearInCycle == 17 || yearInCycle == 19
@@ -221,9 +224,9 @@ public struct HebrewCalendar: YearMonthDayCalendar {
 extension HebrewCalendar {
 	/// Returns the Julian day number of the first day of Tishrei in the specified year.
 	///
-	/// - parameter Y: A year A.M.
+	/// - Parameter Y: A year A.M.
 	///
-	/// - returns: The Julian day number of the first day of Tishrei in the specified year.
+	/// - Returns: The Julian day number of the first day of Tishrei in the specified year.
 	static func firstDayOfTishrei(year Y: Year) -> JulianDayNumber {
 		precondition(Y > 0, "First day of Tishrei calculations only valid for year numbers > 0")
 
@@ -254,9 +257,9 @@ extension HebrewCalendar {
 
 	/// Returns the year A.M. containing the specified Julian day number.
 	///
-	/// - parameter J: A Julian day number.
+	/// - Parameter J: A Julian day number.
 	///
-	/// - returns: The year containing the specified Julian day number.
+	/// - Returns: The year containing the specified Julian day number.
 	static func yearContaining(julianDayNumber J: JulianDayNumber) -> Year {
 		precondition(J >= epoch, "Julian day number must be >= epoch")
 

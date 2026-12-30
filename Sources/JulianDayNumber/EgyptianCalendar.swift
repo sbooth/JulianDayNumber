@@ -27,7 +27,7 @@
 ///
 /// The Egyptian calendar epoch in the Julian calendar is February 26, 747 BCE.
 ///
-/// - seealso: [Egyptian calendar](https://en.wikipedia.org/wiki/Egyptian_calendar)
+/// - SeeAlso: [Egyptian calendar](https://en.wikipedia.org/wiki/Egyptian_calendar)
 public struct EgyptianCalendar: YearMonthDayCalendar {
 	/// The Julian day number of the epoch of the Egyptian calendar.
 	///
@@ -61,14 +61,15 @@ public struct EgyptianCalendar: YearMonthDayCalendar {
 	/// The number of days in one year.
 	public static let numberOfDaysInYear = 365
 
-	/// The number of days in each month indexed from `0` (Thoth) to `11` (Mesore), with the 5 epagomenal days treated as month `12`.
+	/// The number of days in each month indexed from `0` (Thoth) to `11` (Mesore), with the 5 epagomenal days treated
+	/// as month `12`.
 	static let monthLengths = [ 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 5 ]
 
 	/// Returns the number of days in the specified month in the Egyptian calendar.
 	///
-	/// - parameter M: A month number.
+	/// - Parameter M: A month number.
 	///
-	/// - returns: The number of days in the specified month.
+	/// - Returns: The number of days in the specified month.
 	public static func numberOfDays(inMonth M: Month) -> Int {
 		guard M > 0, M <= numberOfMonthsInYear else {
 			return 0

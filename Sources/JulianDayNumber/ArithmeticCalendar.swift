@@ -25,29 +25,29 @@ public protocol ArithmeticCalendar {
 
 	/// Converts a date to a Julian day number and returns the result.
 	///
-	/// - important: No validation checks are performed on the date values.
+	/// - Important: No validation checks are performed on the date values.
 	///
-	/// - parameter date: A date to convert.
+	/// - Parameter date: A date to convert.
 	///
-	/// - returns: The Julian day number corresponding to the specified date.
+	/// - Returns: The Julian day number corresponding to the specified date.
 	///
-	/// - seealso: ``date(fromJulianDayNumber:)``
+	/// - SeeAlso: ``date(fromJulianDayNumber:)``
 	static func julianDayNumber(from date: DateType) -> JulianDayNumber
 
 	/// Converts a Julian day number to a date and returns the result.
 	///
-	/// - parameter J: A Julian day number.
+	/// - Parameter J: A Julian day number.
 	///
-	/// - returns: The date corresponding to the specified Julian day number.
+	/// - Returns: The date corresponding to the specified Julian day number.
 	///
-	/// - seealso: ``julianDayNumber(from:)``
+	/// - SeeAlso: ``julianDayNumber(from:)``
 	static func date(fromJulianDayNumber J: JulianDayNumber) -> DateType
 
 	/// Returns `true` if the specified date is valid.
 	///
-	/// - parameter date: A date to check.
+	/// - Parameter date: A date to check.
 	///
-	/// - returns: `true` if the specified date is valid.
+	/// - Returns: `true` if the specified date is valid.
 	static func isValidDate(_ date: DateType) -> Bool
 }
 
@@ -64,10 +64,10 @@ extension ArithmeticCalendar {
 extension ArithmeticCalendar {
 	/// Converts the specified date to a date in another calendar.
 	///
-	/// - parameter date: A date to convert.
-	/// - parameter calendar: The calendar to use for conversion.
+	/// - Parameter date: A date to convert.
+	/// - Parameter calendar: The calendar to use for conversion.
 	///
-	/// - returns: The specified date converted to a date in the specified calendar.
+	/// - Returns: The specified date converted to a date in the specified calendar.
 	public static func convert<C>(_ date: DateType, to calendar: C.Type) -> C.DateType where C: ArithmeticCalendar {
 		C.date(fromJulianDayNumber: julianDayNumber(from: date))
 	}

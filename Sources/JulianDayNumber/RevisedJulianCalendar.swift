@@ -5,7 +5,8 @@
 // Part of https://github.com/sbooth/JulianDayNumber
 //
 
-/// The Revised Julian calendar, also known as the Milanković calendar, is a solar calendar with 365 days in the year plus an additional leap day in 218 of every 900 years.
+/// The Revised Julian calendar, also known as the Milanković calendar, is a solar calendar with 365 days in the year
+/// plus an additional leap day in 218 of every 900 years.
 ///
 /// The year consists of twelve months. The second month contains an additional day in leap years.
 ///
@@ -29,11 +30,11 @@
 ///
 /// Dates from March 1, 1600 to February 28, 2800 are the same as in the Gregorian calendar.
 ///
-/// - note: Most churches using the Revised Julian calendar determine the date of Easter using the Julian calendar.
+/// - Note: Most churches using the Revised Julian calendar determine the date of Easter using the Julian calendar.
 ///
 /// The Revised Julian calendar epoch in the Julian calendar is January 3, 1 CE.
 ///
-/// - seealso: [Revised Julian calendar](https://en.wikipedia.org/wiki/Revised_Julian_calendar)
+/// - SeeAlso: [Revised Julian calendar](https://en.wikipedia.org/wiki/Revised_Julian_calendar)
 public struct RevisedJulianCalendar: YearMonthDayCalendar {
 	/// The Julian day number of the epoch of the Revised Julian calendar.
 	///
@@ -50,7 +51,8 @@ public struct RevisedJulianCalendar: YearMonthDayCalendar {
 	/// This is the date corresponding to JDN `Int.max`.
 	public static let latestDate: DateType = date(fromJulianDayNumber: .max)
 
-	/// The leap year cycle of the Revised Julian calendar is 682 common years of 365 days and 218 leap years of 366 days.
+	/// The leap year cycle of the Revised Julian calendar is 682 common years of 365 days and 218 leap years of 366
+	/// days.
 	static let leapYearCycle = (years: 900, days: 328718)
 
 	/// The era arithmetic for the Revised Julian calendar.
@@ -60,9 +62,9 @@ public struct RevisedJulianCalendar: YearMonthDayCalendar {
 
 	/// Returns the number of days in an era preceding the specified year of the era.
 	///
-	/// - parameter yoe: A year of an era in the closed interval `[0, 900]`.
+	/// - Parameter yoe: A year of an era in the closed interval `[0, 900]`.
 	///
-	/// - returns: The number of days in the era preceding the year.
+	/// - Returns: The number of days in the era preceding the year.
 	private static func daysPreceding(yearOfEra yoe: Int) -> Int {
 		// The last two terms are the leap days in the centurial years 200 and 600
 		yoe * 365 + yoe / 4 - yoe / 100 + (yoe + 700) / 900 + (yoe + 300) / 900
@@ -92,9 +94,9 @@ public struct RevisedJulianCalendar: YearMonthDayCalendar {
 	/// A Revised Julian year is a leap (bissextile) year if its numerical designation is divisible by 4
 	/// excluding centurial years that do not leave a remainder of 200 or 600 when divided by 900.
 	///
-	/// - parameter Y: A year number.
+	/// - Parameter Y: A year number.
 	///
-	/// - returns: `true` if the specified year is a leap year in the Revised Julian calendar.
+	/// - Returns: `true` if the specified year is a leap year in the Revised Julian calendar.
 	public static func isLeapYear(_ Y: Year) -> Bool {
 		if Y % 100 == 0 {
 			let remainder = Y.flooredRemainder(dividingBy: leapYearCycle.years)
@@ -130,9 +132,9 @@ extension RevisedJulianCalendar {
 
 	/// Returns the day of the week for the specified Julian day number in the Revised Julian calendar.
 	///
-	/// - parameter J: A Julian day number.
+	/// - Parameter J: A Julian day number.
 	///
-	/// - returns: The day of the week for the specified Julian day number.
+	/// - Returns: The day of the week for the specified Julian day number.
 	public static func dayOfWeek(forJulianDayNumber J: JulianDayNumber) -> DayOfWeek {
 		JulianCalendar.dayOfWeek(forJulianDayNumber: J)
 	}
