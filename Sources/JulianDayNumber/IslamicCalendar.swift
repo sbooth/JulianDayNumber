@@ -1,12 +1,14 @@
 //
-// Copyright © 2021-2024 Stephen F. Booth <me@sbooth.org>
+// SPDX-FileCopyrightText: 2021 Stephen F. Booth <contact@sbooth.dev>
+// SPDX-License-Identifier: MIT
+//
 // Part of https://github.com/sbooth/JulianDayNumber
-// MIT license
 //
 
 /// The Islamic calendar is a lunar calendar with 354 days in the year plus an additional leap day in certain years.
 ///
-/// The year consists of twelve months having 29 or 30 days each. The twelfth month contains an additional day in leap years.
+/// The year consists of twelve months having 29 or 30 days each. The twelfth month contains an additional day in leap
+/// years.
 ///
 /// | Month | Name | | Days |
 /// | ---: | --- | --- | --- |
@@ -25,32 +27,46 @@
 ///
 /// The Islamic calendar epoch in the Julian calendar is July 16, 622 CE.
 ///
-/// - seealso: [Islamic calendar](https://en.wikipedia.org/wiki/Islamic_calendar)
-public struct IslamicCalendar {
+/// The true Islamic calendar is a purely lunar calendar in which months correspond to the lunar phases. This
+/// implementation is an arithmetic calendar, sometimes called the civil Islamic calendar, that approximates the lunar
+/// phases.
+///
+/// - Note: Other arithmetic Islamic calendars use a different set of leap years or an epoch of July 15, 622 CE, or
+///   both, and may differ from this calendar by one or two days.
+///
+/// - SeeAlso: [Islamic calendar](https://en.wikipedia.org/wiki/Islamic_calendar)
+public struct IslamicCalendar: YearMonthDayCalendar {
 	/// The Julian day number of the epoch of the Islamic calendar.
 	///
 	/// This JDN corresponds to July 16, 622 CE in the Julian calendar.
 	public static let epoch: JulianDayNumber = 1948440
 
-	/// A year in the Islamic calendar.
-	public typealias Year = Int
-
-	/// A month in the Islamic calendar numbered from `1` (Muharram) to `12` (Dhú’l-Hijjab).
-	public typealias Month = Int
-
-	/// A day in the Islamic calendar numbered starting from `1`.
-	public typealias Day = Int
-
-	/// Returns `true` if the specified year, month, and day form a valid date in the Islamic calendar.
+	/// The earliest date that can be converted to a Julian day number.
 	///
-	/// - parameter Y: A year number.
-	/// - parameter M: A month number.
-	/// - parameter D: A day number.
+	/// This is the date corresponding to JDN `Int.min`.
+	public static let earliestDate: DateType = date(fromJulianDayNumber: .min)
+
+	/// The latest date that can be converted to a Julian day number.
 	///
-	/// - returns: `true` if the specified year, month, and day form a valid date in the Islamic calendar.
-	public static func isDateValid(year Y: Year, month M: Month, day D: Day) -> Bool {
-		M > 0 && M <= 12 && D > 0 && D <= daysInMonth(year: Y, month: M)
+	/// This is the date corresponding to JDN `Int.max`.
+	public static let latestDate: DateType = date(fromJulianDayNumber: .max)
+
+	/// The converter for the Islamic calendar.
+	private static let converter = JDNConverter(y: 5519, j: 7664, m: 0, n: 12, r: 30, p: 10631, q: 14, v: 15, u: 100, s: 2951, t: 51, w: 10)
+
+	public static func julianDayNumber(from date: DateType) -> JulianDayNumber {
+		converter.julianDayNumber(from: date)
 	}
+
+	public static func date(fromJulianDayNumber J: JulianDayNumber) -> DateType {
+		converter.date(fromJulianDayNumber: J)
+	}
+
+	/// The number of months in one year.
+	public static let numberOfMonthsInYear = 12
+
+	/// The number of days in each month indexed from `0` (al-Muḥarram) to `11` (Ḏū al-Ḥijjah).
+	static let monthLengths = [ 30, 29, 30, 29, 30, 29, 30, 29, 30, 29, 30, 29 ]
 
 	/// Returns `true` if the specified year is a leap year in the Islamic calendar.
 	///
@@ -58,28 +74,24 @@ public struct IslamicCalendar {
 	/// These are years 2, 5, 7, 10, 13, 16, 18, 21, 24, 26, and 29 of the cycle.
 	/// The year 1 AH was the first of a cycle.
 	///
-	/// - parameter Y: A year number.
+	/// - Parameter Y: A year number.
 	///
-	/// - returns: `true` if `Y` is a leap year in the Islamic calendar.
+	/// - Returns: `true` if `Y` is a leap year in the Islamic calendar.
 	public static func isLeapYear(_ Y: Year) -> Bool {
-		let yearInCycle = (Y - 1) % 30 + (Y < 1 ? 31 : 1)
+		let yearInCycle = Y > 0 ? (Y - 1) % 30 + 1 : (Y % 30) + 30
 		return yearInCycle == 2 || yearInCycle == 5 || yearInCycle == 7 || yearInCycle == 10 || yearInCycle == 13 || yearInCycle == 16 || yearInCycle == 18 || yearInCycle == 21 || yearInCycle == 24 || yearInCycle == 26 || yearInCycle == 29
 	}
 
-	/// The number of months in one year.
-	public static let monthsInYear = 12
+	public static func numberOfMonths(inYear Y: Year) -> Int {
+		numberOfMonthsInYear
+	}
 
-	/// The number of days in each month indexed from `0` (Muharram) to `11` (Dhú’l-Hijjab).
-	static let monthLengths = [ 30, 29, 30, 29, 30, 29, 30, 29, 30, 29, 30, 29 ]
+	public static func numberOfDays(inYear Y: Year) -> Int {
+		isLeapYear(Y) ? 355 : 354
+	}
 
-	/// Returns the number of days in the specified month and year in the Islamic calendar.
-	///
-	/// - parameter Y: A year number.
-	/// - parameter M: A month number.
-	///
-	/// - returns: The number of days in the specified month and year.
-	public static func daysInMonth(year Y: Year, month M: Month) -> Int {
-		guard M > 0, M <= 12 else {
+	public static func numberOfDaysIn(month M: Month, year Y: Year) -> Int {
+		guard M > 0, M <= numberOfMonthsInYear else {
 			return 0
 		}
 
@@ -88,21 +100,5 @@ public struct IslamicCalendar {
 		} else {
 			return monthLengths[M - 1]
 		}
-	}
-}
-
-extension IslamicCalendar: JulianDayNumberConverting {
-	/// A date in the Islamic calendar consists of a year, month, and day.
-	public typealias DateType = (year: Year, month: Month, day: Day)
-
-	/// The converter for the Islamic calendar.
-	static let converter = JDNConverter(y: 5519, j: 7664, m: 0, n: 12, r: 30, p: 10631, q: 14, v: 15, u: 100, s: 2951, t: 51, w: 10)
-
-	public static func julianDayNumberFromDate(_ date: DateType) -> JulianDayNumber {
-		converter.julianDayNumberFromDate(date)
-	}
-
-	public static func dateFromJulianDayNumber(_ J: JulianDayNumber) -> DateType {
-		converter.dateFromJulianDayNumber(J)
 	}
 }

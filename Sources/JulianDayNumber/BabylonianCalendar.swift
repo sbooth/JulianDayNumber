@@ -1,7 +1,8 @@
 //
-// Copyright © 2021-2025 Stephen F. Booth <me@sbooth.org>
+// SPDX-FileCopyrightText: 2021 Stephen F. Booth <contact@sbooth.dev>
+// SPDX-License-Identifier: MIT
+//
 // Part of https://github.com/sbooth/JulianDayNumber
-// MIT license
 //
 
 import Foundation
@@ -13,35 +14,52 @@ import Foundation
 /// The Babylonian calendar epoch in the Julian calendar is April 3, 312 BCE.
 ///
 /// - seealso: [Babylonian calendar](https://en.wikipedia.org/wiki/Babylonian_calendar)
-public struct BabylonianCalendar {
+public struct BabylonianCalendar: YearMonthDayCalendar {
 	/// The Julian day number of the epoch of the Babylonian calendar.
 	///
 	/// This JDN corresponds to April 3, 312 BCE in the Julian calendar.
 	public static let epoch: JulianDayNumber = 1607558
 
-	/// A year in the Babylonian calendar.
-	public typealias Year = Int
+	/// The earliest date that can be converted to a Julian day number.
+	///
+	/// This is the date corresponding to JDN `Int.min`.
+	public static let earliestDate: DateType = date(fromJulianDayNumber: .min)
 
-	/// A month in the Babylonian calendar numbered from `1`.
-	public typealias Month = Int
+	/// The latest date that can be converted to a Julian day number.
+	///
+	/// This is the date corresponding to JDN `Int.max`.
+	public static let latestDate: DateType = date(fromJulianDayNumber: .max)
 
-	/// A day in the Babylonian calendar numbered starting from `1`.
-	public typealias Day = Int
-}
-
-extension BabylonianCalendar: JulianDayNumberConverting {
-	/// A date in the Babylonian calendar consists of a year, month, and day.
-	public typealias DateType = (year: Year, month: Month, day: Day)
-
-	public static func julianDayNumberFromDate(_ date: DateType) -> JulianDayNumber {
+	public static func julianDayNumber(from date: DateType) -> JulianDayNumber {
 		flooredQuotient(6940 * (flooredQuotient(235 * date.year + 13, dividedBy: 19) + date.month - 1), dividedBy: 235) + date.day + 1607174
 	}
 
-	public static func dateFromJulianDayNumber(_ J: JulianDayNumber) -> DateType {
+	public static func date(fromJulianDayNumber J: JulianDayNumber) -> DateType {
 		let (m1, ε1) = flooredQuotientAndRemainder(235 * J - 377685891, dividedBy: 6940)
 		let (a, ε2) = flooredQuotientAndRemainder(19 * m1 + 5, dividedBy: 235)
 		let m = flooredQuotient(ε2, dividedBy: 19) + 1
 		let d = flooredQuotient(ε1, dividedBy: 235) + 1
 		return (a, m, d)
+	}
+
+	/// The number of months in one year.
+	public static let numberOfMonthsInYear = 12
+
+	/// The number of days in one month.
+	public static let numberOfDaysInMonth = 30
+
+	/// The number of days in one year.
+	public static let numberOfDaysInYear = 360
+
+	public static func numberOfDaysIn(month M: Month, year Y: Year) -> Int {
+		numberOfDaysInMonth
+	}
+
+	public static func numberOfMonths(inYear Y: Year) -> Int {
+		numberOfMonthsInYear
+	}
+
+	public static func numberOfDays(inYear Y: Year) -> Int {
+		numberOfDaysInYear
 	}
 }

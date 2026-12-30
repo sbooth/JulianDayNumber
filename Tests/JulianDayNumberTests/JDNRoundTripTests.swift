@@ -1,13 +1,14 @@
 //
-// Copyright © 2021-2023 Stephen F. Booth <me@sbooth.org>
+// SPDX-FileCopyrightText: 2021 Stephen F. Booth <contact@sbooth.dev>
+// SPDX-License-Identifier: MIT
+//
 // Part of https://github.com/sbooth/JulianDayNumber
-// MIT license
 //
 
-import XCTest
+import Testing
 @testable import JulianDayNumber
 
-final class JDNRoundTripTests: XCTestCase {
+@Suite struct JDNRoundTripTests {
 #if LONG_ROUND_TRIP_TEST
 	let minYear = -999999
 	let maxYear = 999999
@@ -19,241 +20,117 @@ final class JDNRoundTripTests: XCTestCase {
 	let maxYear = 9999
 #endif
 
-	func testArmenian() {
+	// `#expect` is slow when evaluated for millions of dates so only mismatches are recorded
+	func testCalendar<C>(_ calendar: C.Type) where C: YearMonthDayCalendar {
 		for year in minYear...maxYear {
-			for month in 1...ArmenianCalendar.monthsInYear {
-				for day in 1...ArmenianCalendar.daysInMonth(month) {
-					let jdn = ArmenianCalendar.julianDayNumberFrom(year: year, month: month, day: day)
-					let (Y, M, D) = ArmenianCalendar.dateFromJulianDayNumber(jdn)
-					XCTAssertEqual(year, Y)
-					XCTAssertEqual(month, M)
-					XCTAssertEqual(day, D)
-				}
-			}
-		}
-	}
-
-	func testAstronomical() {
-		for year in minYear...maxYear {
-			for month in 1...AstronomicalCalendar.monthsInYear {
-				for day in 1...AstronomicalCalendar.daysInMonth(year: year, month: month) {
-					let jdn = AstronomicalCalendar.julianDayNumberFrom(year: year, month: month, day: day)
-					let (Y, M, D) = AstronomicalCalendar.dateFromJulianDayNumber(jdn)
-					XCTAssertEqual(year, Y)
-					XCTAssertEqual(month, M)
-					// Handle Julian to Gregorian calendar changeover by ignoring "nonexistent" dates
-					if Y == 1582 && M == 10 && (day > 4 && day < 15) {
-						continue
+			for month in 1...calendar.numberOfMonths(inYear: year) {
+				for day in 1...calendar.numberOfDaysIn(month: month, year: year) {
+					let jdn = calendar.julianDayNumberFrom(year: year, month: month, day: day)
+					let (Y, M, D) = calendar.date(fromJulianDayNumber: jdn)
+					if (year, month, day) != (Y, M, D) {
+						Issue.record("Expected \((year, month, day)) for JDN \(jdn), got \((Y, M, D))")
+						return
 					}
-					XCTAssertEqual(day, D)
 				}
 			}
 		}
 	}
 
-	func testBahai() {
+	@Test func armenian() {
+		testCalendar(ArmenianCalendar.self)
+	}
+
+	@Test func astronomical() {
 		for year in minYear...maxYear {
-			for month in 1...BahaiCalendar.monthsInYear {
-				for day in 1...BahaiCalendar.daysInMonth(year: year, month: month) {
-					let jdn = BahaiCalendar.julianDayNumberFrom(year: year, month: month, day: day)
-					let (Y, M, D) = BahaiCalendar.dateFromJulianDayNumber(jdn)
-					XCTAssertEqual(year, Y)
-					XCTAssertEqual(month, M)
-					XCTAssertEqual(day, D)
+			for month in 1...JulianGregorianCalendar.numberOfMonths(inYear: year) {
+				for day in 1...JulianGregorianCalendar.numberOfDaysIn(month: month, year: year) {
+					let jdn = JulianGregorianCalendar.julianDayNumberFrom(year: year, month: month, day: day)
+					let (Y, M, D) = JulianGregorianCalendar.date(fromJulianDayNumber: jdn)
+					// Handle Julian to Gregorian calendar changeover by ignoring the day of "nonexistent" dates
+					let isNonexistent = year == 1582 && month == 10 && day > 4 && day < 15
+					if year != Y || month != M || (day != D && !isNonexistent) {
+						Issue.record("Expected \((year, month, day)) for JDN \(jdn), got \((Y, M, D))")
+						return
+					}
 				}
 			}
 		}
 	}
 
-	func testCoptic() {
-		for year in minYear...maxYear {
-			for month in 1...CopticCalendar.monthsInYear {
-				for day in 1...CopticCalendar.daysInMonth(year: year, month: month) {
-					let jdn = CopticCalendar.julianDayNumberFrom(year: year, month: month, day: day)
-					let (Y, M, D) = CopticCalendar.dateFromJulianDayNumber(jdn)
-					XCTAssertEqual(year, Y)
-					XCTAssertEqual(month, M)
-					XCTAssertEqual(day, D)
-				}
-			}
-		}
+	@Test func bahai() {
+		testCalendar(BahaiCalendar.self)
 	}
 
-	func testEgyptian() {
-		for year in minYear...maxYear {
-			for month in 1...EgyptianCalendar.monthsInYear {
-				for day in 1...EgyptianCalendar.daysInMonth(month: month) {
-					let jdn = EgyptianCalendar.julianDayNumberFrom(year: year, month: month, day: day)
-					let (Y, M, D) = EgyptianCalendar.dateFromJulianDayNumber(jdn)
-					XCTAssertEqual(year, Y)
-					XCTAssertEqual(month, M)
-					XCTAssertEqual(day, D)
-				}
-			}
-		}
+	@Test func coptic() {
+		testCalendar(CopticCalendar.self)
 	}
 
-	func testEthiopian() {
-		for year in minYear...maxYear {
-			for month in 1...EthiopianCalendar.monthsInYear {
-				for day in 1...EthiopianCalendar.daysInMonth(year: year, month: month) {
-					let jdn = EthiopianCalendar.julianDayNumberFrom(year: year, month: month, day: day)
-					let (Y, M, D) = EthiopianCalendar.dateFromJulianDayNumber(jdn)
-					XCTAssertEqual(year, Y)
-					XCTAssertEqual(month, M)
-					XCTAssertEqual(day, D)
-				}
-			}
-		}
+	@Test func egyptian() {
+		testCalendar(EgyptianCalendar.self)
 	}
 
-	func testFrenchRepublican() {
-		for year in minYear...maxYear {
-			for month in 1...FrenchRepublicanCalendar.monthsInYear {
-				for day in 1...FrenchRepublicanCalendar.daysInMonth(year: year, month: month) {
-					let jdn = FrenchRepublicanCalendar.julianDayNumberFrom(year: year, month: month, day: day)
-					let (Y, M, D) = FrenchRepublicanCalendar.dateFromJulianDayNumber(jdn)
-					XCTAssertEqual(year, Y)
-					XCTAssertEqual(month, M)
-					XCTAssertEqual(day, D)
-				}
-			}
-		}
+	@Test func ethiopian() {
+		testCalendar(EthiopianCalendar.self)
 	}
 
-	func testGregorian() {
-		for year in minYear...maxYear {
-			for month in 1...GregorianCalendar.monthsInYear {
-				for day in 1...GregorianCalendar.daysInMonth(year: year, month: month) {
-					let jdn = GregorianCalendar.julianDayNumberFrom(year: year, month: month, day: day)
-					let (Y, M, D) = GregorianCalendar.dateFromJulianDayNumber(jdn)
-					XCTAssertEqual(year, Y)
-					XCTAssertEqual(month, M)
-					XCTAssertEqual(day, D)
-				}
-			}
-		}
+	@Test func frenchRepublican() {
+		testCalendar(FrenchRepublicanCalendar.self)
 	}
 
-	func testHebrew() {
-		for year in minYear...maxYear {
-			for month in 1...HebrewCalendar.monthsInYear(year) {
-				for day in 1...HebrewCalendar.daysInMonth(year: year, month: month) {
-					let jdn = HebrewCalendar.julianDayNumberFrom(year: year, month: month, day: day)
-					let (Y, M, D) = HebrewCalendar.dateFromJulianDayNumber(jdn)
-					XCTAssertEqual(year, Y)
-					XCTAssertEqual(month, M)
-					XCTAssertEqual(day, D)
-				}
-			}
-		}
+	@Test func gregorian() {
+		testCalendar(GregorianCalendar.self)
 	}
 
-	func testIslamic() {
-		for year in minYear...maxYear {
-			for month in 1...IslamicCalendar.monthsInYear {
-				for day in 1...IslamicCalendar.daysInMonth(year: year, month: month) {
-					let jdn = IslamicCalendar.julianDayNumberFrom(year: year, month: month, day: day)
-					let (Y, M, D) = IslamicCalendar.dateFromJulianDayNumber(jdn)
-					XCTAssertEqual(year, Y)
-					XCTAssertEqual(month, M)
-					XCTAssertEqual(day, D)
-				}
-			}
-		}
+	@Test func hebrew() {
+		testCalendar(HebrewCalendar.self)
 	}
 
-	func testJulian() {
-		for year in minYear...maxYear {
-			for month in 1...JulianCalendar.monthsInYear {
-				for day in 1...JulianCalendar.daysInMonth(year: year, month: month) {
-					let jdn = JulianCalendar.julianDayNumberFrom(year: year, month: month, day: day)
-					let (Y, M, D) = JulianCalendar.dateFromJulianDayNumber(jdn)
-					XCTAssertEqual(year, Y)
-					XCTAssertEqual(month, M)
-					XCTAssertEqual(day, D)
-				}
-			}
-		}
+	@Test func islamic() {
+		testCalendar(IslamicCalendar.self)
 	}
 
-	func testKhwarizmian() {
-		for year in minYear...maxYear {
-			for month in 1...KhwarizmianCalendar.monthsInYear {
-				for day in 1...KhwarizmianCalendar.daysInMonth(month) {
-					let jdn = KhwarizmianCalendar.julianDayNumberFrom(year: year, month: month, day: day)
-					let (Y, M, D) = KhwarizmianCalendar.dateFromJulianDayNumber(jdn)
-					XCTAssertEqual(year, Y)
-					XCTAssertEqual(month, M)
-					XCTAssertEqual(day, D)
-				}
-			}
-		}
+	@Test func julian() {
+		testCalendar(JulianCalendar.self)
 	}
 
-	func testMacedonian() {
-		for year in minYear...maxYear {
-			for month in 1...MacedonianCalendar.monthsInYear {
-				for day in 1...MacedonianCalendar.daysInMonth(year: year, month: month) {
-					let jdn = MacedonianCalendar.julianDayNumberFrom(year: year, month: month, day: day)
-					let (Y, M, D) = MacedonianCalendar.dateFromJulianDayNumber(jdn)
-					XCTAssertEqual(year, Y)
-					XCTAssertEqual(month, M)
-					XCTAssertEqual(day, D)
-				}
-			}
-		}
+	@Test func khwarizmian() {
+		testCalendar(KhwarizmianCalendar.self)
 	}
 
-	func testMaya() {
-		let minJ = MayaCalendar.longCountEpoch + minYear * 365
-		let maxJ = MayaCalendar.longCountEpoch + maxYear * 365
+	@Test func macedonian() {
+		testCalendar(MacedonianCalendar.self)
+	}
+
+	@Test func maya() {
+		let minJ = MayaLongCountCalendar.epoch + JulianDayNumber(minYear) * 365
+		let maxJ = MayaLongCountCalendar.epoch + JulianDayNumber(maxYear) * 365
 		for J in minJ...maxJ {
-			let (b, k, t, u, d) = MayaCalendar.longCountFromJulianDayNumber(J)
-			let jdn = MayaCalendar.julianDayNumberFromLongCount(baktun: b, katun: k, tun: t, uinal: u, kin: d)
-			XCTAssertEqual(J, jdn)
-		}
-	}
-
-	func testPersian() {
-		for year in minYear...maxYear {
-			for month in 1...PersianCalendar.monthsInYear {
-				for day in 1...PersianCalendar.daysInMonth(month) {
-					let jdn = PersianCalendar.julianDayNumberFrom(year: year, month: month, day: day)
-					let (Y, M, D) = PersianCalendar.dateFromJulianDayNumber(jdn)
-					XCTAssertEqual(year, Y)
-					XCTAssertEqual(month, M)
-					XCTAssertEqual(day, D)
-				}
+			let (b, k, t, u, d) = MayaLongCountCalendar.date(fromJulianDayNumber: J)
+			let jdn = MayaLongCountCalendar.julianDayNumber(from: (b, k, t, u, d))
+			if J != jdn {
+				Issue.record("Expected JDN \(J), got \(jdn)")
+				return
 			}
 		}
 	}
 
-	func testSaka() {
-		for year in minYear...maxYear {
-			for month in 1...SakaCalendar.monthsInYear {
-				for day in 1...SakaCalendar.daysInMonth(year: year, month: month) {
-					let jdn = SakaCalendar.julianDayNumberFrom(year: year, month: month, day: day)
-					let (Y, M, D) = SakaCalendar.dateFromJulianDayNumber(jdn)
-					XCTAssertEqual(year, Y)
-					XCTAssertEqual(month, M)
-					XCTAssertEqual(day, D)
-				}
-			}
-		}
+	@Test func persian() {
+		testCalendar(PersianCalendar.self)
 	}
 
-	func testSyrian() {
-		for year in minYear...maxYear {
-			for month in 1...SyrianCalendar.monthsInYear {
-				for day in 1...SyrianCalendar.daysInMonth(year: year, month: month) {
-					let jdn = SyrianCalendar.julianDayNumberFrom(year: year, month: month, day: day)
-					let (Y, M, D) = SyrianCalendar.dateFromJulianDayNumber(jdn)
-					XCTAssertEqual(year, Y)
-					XCTAssertEqual(month, M)
-					XCTAssertEqual(day, D)
-				}
-			}
-		}
+	@Test func revisedJulian() {
+		testCalendar(RevisedJulianCalendar.self)
+	}
+
+	@Test func saka() {
+		testCalendar(SakaCalendar.self)
+	}
+
+	@Test func solarHijri() {
+		testCalendar(SolarHijriCalendar.self)
+	}
+
+	@Test func syrian() {
+		testCalendar(SyrianCalendar.self)
 	}
 }

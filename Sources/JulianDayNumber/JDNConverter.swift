@@ -1,18 +1,28 @@
 //
-// Copyright © 2021-2024 Stephen F. Booth <me@sbooth.org>
+// SPDX-FileCopyrightText: 2021 Stephen F. Booth <contact@sbooth.dev>
+// SPDX-License-Identifier: MIT
+//
 // Part of https://github.com/sbooth/JulianDayNumber
-// MIT license
 //
 
-/// A converter implementing algorithms for interconverting a Julian day number and a year, month, and day for selected arithmetic calendars.
+/// Possible values for a temporal translation.
+enum TemporalTranslation {
+	/// The value was translated backward in time.
+	case negative
+	/// The value was not translated.
+	case none
+	/// The value was translated forward in time.
+	case positive
+}
+
+/// A converter implementing algorithms for interconverting a Julian day number and a year, month, and day for selected
+/// arithmetic calendars.
 ///
-/// The algorithms are adapted from Richards, E.G. 2012, "[Calendars](https://aa.usno.navy.mil/downloads/c15_usb_online.pdf),"
-/// from the *Explanatory Supplement to the Astronomical Almanac, 3rd edition*, S.E Urban and P.K. Seidelmann eds., (Mill Valley, CA: University Science Books),
+/// The algorithms are adapted from Richards, E.G. 2012,
+/// "[Calendars](https://aa.usno.navy.mil/downloads/c15_usb_online.pdf)," from the *Explanatory Supplement to the
+/// Astronomical Almanac, 3rd edition*, S.E Urban and P.K. Seidelmann eds., (Mill Valley, CA: University Science Books),
 /// Chapter 15, pp. 585-624.
 struct JDNConverter {
-	/// A date consisting of a year, month, and day.
-	typealias YearMonthDay = (year: Int, month: Int, day: Int)
-
 	/// The number of years in the computational calendar which precede the epoch.
 	let y: Int
 	/// The number of days the epoch of the computational calendar (0/0/0) precedes day zero.
@@ -34,18 +44,33 @@ struct JDNConverter {
 
 	/// Converts a date to a Julian day number and returns the result.
 	///
-	/// - important: No validation checks are performed on the date values.
+	/// - Important: No validation checks are performed on the date values.
 	///
-	/// - parameter date: A date to convert.
+	/// - Parameter date: A date to convert.
 	///
-	/// - returns: The Julian day number corresponding to the specified date.
-	func julianDayNumberFromDate(_ date: YearMonthDay) -> JulianDayNumber {
-		var Y = date.year
-		var ΔcalendarCycles = 0
+	/// - Returns: The Julian day number corresponding to the specified date.
+	func julianDayNumber(from date: YearMonthDayCalendar.YearMonthDay) -> JulianDayNumber {
+		// Arithmetic upper limit
+		// `Y` values larger than this cause overflow when `e` is computed
+		let maxY = (.max / p) - y + (n - (date.month - m)) / n
 
-		if Y <= -y {
-			ΔcalendarCycles = (-y - Y) / r + 1
-			Y += ΔcalendarCycles * r
+		// Algorithmic lower limit
+		let minY = 1 - y
+
+		var Y = date.year
+		var cycles = 0
+		var adjustment = TemporalTranslation.none
+
+		// Translate out-of-range years into the valid range using
+		// multiples of the intercalating period
+		if Y > maxY {
+			adjustment = .negative
+			cycles = (Y - maxY) / r
+			Y -= cycles * r + r
+		} else if Y < minY {
+			adjustment = .positive
+			cycles = (Y - minY) / -r
+			Y += cycles * r + r
 		}
 
 		let h = date.month - m
@@ -54,8 +79,10 @@ struct JDNConverter {
 		let e = (p * g + q) / r + date.day - 1 - j
 		var J = e + (s * f + t) / u
 
-		if ΔcalendarCycles > 0 {
-			J -= ΔcalendarCycles * p
+		if adjustment == .negative {
+			J = translate(J, byCycles: cycles + 1)
+		} else if adjustment == .positive {
+			J = translate(J, byCycles: -(cycles + 1))
 		}
 
 		return J
@@ -63,21 +90,26 @@ struct JDNConverter {
 
 	/// Converts a Julian day number to a date and returns the result.
 	///
-	/// - parameter J: A Julian day number.
+	/// - Parameter J: A Julian day number.
 	///
-	/// - returns: The date corresponding to the specified Julian day number.
-	func dateFromJulianDayNumber(_ J: JulianDayNumber) -> YearMonthDay {
+	/// - Returns: The date corresponding to the specified Julian day number.
+	func date(fromJulianDayNumber J: JulianDayNumber) -> YearMonthDayCalendar.YearMonthDay {
+		// Arithmetic upper limit
+		// `J` values larger than this cause overflow when `e` is computed
+		let maxJ = (.max - v) / r - j
+
+		// Algorithmic lower limit
+		// Richards' algorithm is only valid for JDNs ≥ 0.
+		let minJ = 0
+
 		var J = J
-		var ΔcalendarCycles = 0
+		var cycles = 0
 
-		// Richards' algorithm is only valid for positive JDNs.
-		if J < 0 {
-			ΔcalendarCycles = -(J / p) + 1
-			precondition(ΔcalendarCycles <= Int.max / p, "Julian day number too small")
-			J += ΔcalendarCycles * p
+		if J > maxJ || J < minJ {
+			let qr = J.quotientAndRemainder(dividingBy: -p)
+			cycles = qr.quotient + 1
+			J = p + qr.remainder
 		}
-
-		precondition(J <= (Int.max - v) / r - j, "Julian day number too large")
 
 		let f = J + j
 		let e = r * f + v
@@ -87,10 +119,24 @@ struct JDNConverter {
 		let M = ((h / s + m) % n) + 1
 		var Y = e / p - y + (n + m - M) / n
 
-		if ΔcalendarCycles > 0 {
-			Y -= ΔcalendarCycles * r
+		if cycles != 0 {
+			Y -= cycles * r
 		}
 
 		return (Y, M, D)
+	}
+
+	/// Translates a Julian day number by a number of intercalation cycles and returns the result.
+	///
+	/// Unlike `J + count * p`, this only overflows if the result itself isn't representable.
+	///
+	/// - Parameter J: A Julian day number.
+	/// - Parameter count: The number of intercalation cycles, which may be negative.
+	///
+	/// - Returns: The translated Julian day number.
+	private func translate(_ J: JulianDayNumber, byCycles count: Int) -> JulianDayNumber {
+		let (quotient, remainder) = J.flooredQuotientAndRemainder(dividingBy: p)
+		let cycles = quotient + count
+		return cycles < 0 ? (cycles + 1) * p + (remainder - p) : cycles * p + remainder
 	}
 }

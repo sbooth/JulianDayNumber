@@ -1,12 +1,14 @@
 //
-// Copyright © 2021-2024 Stephen F. Booth <me@sbooth.org>
+// SPDX-FileCopyrightText: 2021 Stephen F. Booth <contact@sbooth.dev>
+// SPDX-License-Identifier: MIT
+//
 // Part of https://github.com/sbooth/JulianDayNumber
-// MIT license
 //
 
 /// The Armenian calendar is a solar calendar with 365 days in the year.
 ///
-/// The year consists of twelve months having 30 days each. The twelfth month is followed by five epagomenal days (Aweleach).
+/// The year consists of twelve months having 30 days each. The twelfth month is followed by five epagomenal days
+/// (Aweleach).
 ///
 /// | Month | Name | | Days |
 /// | ---: | --- | --- | --- |
@@ -26,64 +28,65 @@
 ///
 /// The Armenian calendar epoch in the Julian calendar is July 11, 552 CE.
 ///
-/// - seealso: [Armenian calendar](https://en.wikipedia.org/wiki/Armenian_calendar)
-public struct ArmenianCalendar {
+/// - SeeAlso: [Armenian calendar](https://en.wikipedia.org/wiki/Armenian_calendar)
+public struct ArmenianCalendar: YearMonthDayCalendar {
 	/// The Julian day number of the epoch of the Armenian calendar.
 	///
 	/// This JDN corresponds to July 11, 552 CE in the Julian calendar.
 	public static let epoch: JulianDayNumber = 1922868
 
-	/// A year in the Armenian calendar.
-	public typealias Year = Int
-
-	/// A month in the Armenian calendar numbered from `1` (Nawasardi) to `12` (Hrotich) with the five epagomenal days (Aweleach) treated as month `13`.
-	public typealias Month = Int
-
-	/// A day in the Armenian calendar numbered starting from `1`.
-	public typealias Day = Int
-
-	/// Returns `true` if the specified year, month, and day form a valid date in the Armenian calendar.
+	/// The earliest date that can be converted to a Julian day number.
 	///
-	/// - parameter Y: A year number.
-	/// - parameter M: A month number.
-	/// - parameter D: A day number.
+	/// This is the date corresponding to JDN `Int.min`.
+	public static let earliestDate: DateType = date(fromJulianDayNumber: .min)
+
+	/// The latest date that can be converted to a Julian day number.
 	///
-	/// - returns: `true` if the specified year, month, and day form a valid date in the Armenian calendar.
-	public static func isDateValid(year Y: Year, month M: Month, day D: Day) -> Bool {
-		M > 0 && M <= 13 && D > 0 && D <= daysInMonth(M)
+	/// This is the date corresponding to JDN `Int.max`.
+	public static let latestDate: DateType = date(fromJulianDayNumber: .max)
+
+	/// The converter for the Armenian calendar.
+	private static let converter = JDNConverter(y: 5268, j: 317, m: 0, n: 13, r: 1, p: 365, q: 0, v: 0, u: 1, s: 30, t: 0, w: 0)
+
+	public static func julianDayNumber(from date: DateType) -> JulianDayNumber {
+		converter.julianDayNumber(from: date)
+	}
+
+	public static func date(fromJulianDayNumber J: JulianDayNumber) -> DateType {
+		converter.date(fromJulianDayNumber: J)
 	}
 
 	/// The number of months in one year.
-	public static let monthsInYear = 13
+	public static let numberOfMonthsInYear = 13
 
-	/// The number of days in each month indexed from `0` (Nawasardi) to `11` (Hrotich), with the epagomenal days (Aweleach) treated as month `12`.
+	/// The number of days in one year.
+	public static let numberOfDaysInYear = 365
+
+	/// The number of days in each month indexed from `0` (Nawasardi) to `11` (Hrotich), with the epagomenal days
+	/// (Aweleach) treated as month `12`.
 	static let monthLengths = [ 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 5 ]
 
 	/// Returns the number of days in the specified month in the Armenian calendar.
 	///
-	/// - parameter M: A month number.
+	/// - Parameter M: A month number.
 	///
-	/// - returns: The number of days in the specified month.
-	public static func daysInMonth(_ M: Month) -> Int {
-		guard M > 0, M <= 13 else {
+	/// - Returns: The number of days in the specified month.
+	public static func numberOfDays(inMonth M: Month) -> Int {
+		guard M > 0, M <= numberOfMonthsInYear else {
 			return 0
 		}
 		return monthLengths[M - 1]
 	}
-}
 
-extension ArmenianCalendar: JulianDayNumberConverting {
-	/// A date in the Armenian calendar consists of a year, month, and day.
-	public typealias DateType = (year: Year, month: Month, day: Day)
-
-	/// The converter for the Armenian calendar.
-	static let converter = JDNConverter(y: 5268, j: 317, m: 0, n: 13, r: 1, p: 365, q: 0, v: 0, u: 1, s: 30, t: 0, w: 0)
-
-	public static func julianDayNumberFromDate(_ date: DateType) -> JulianDayNumber {
-		converter.julianDayNumberFromDate(date)
+	public static func numberOfMonths(inYear Y: Year) -> Int {
+		numberOfMonthsInYear
 	}
 
-	public static func dateFromJulianDayNumber(_ J: JulianDayNumber) -> DateType {
-		converter.dateFromJulianDayNumber(J)
+	public static func numberOfDays(inYear Y: Year) -> Int {
+		numberOfDaysInYear
+	}
+
+	public static func numberOfDaysIn(month M: Month, year Y: Year) -> Int {
+		numberOfDays(inMonth: M)
 	}
 }

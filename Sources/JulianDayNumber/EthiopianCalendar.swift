@@ -1,12 +1,14 @@
 //
-// Copyright © 2021-2024 Stephen F. Booth <me@sbooth.org>
+// SPDX-FileCopyrightText: 2021 Stephen F. Booth <contact@sbooth.dev>
+// SPDX-License-Identifier: MIT
+//
 // Part of https://github.com/sbooth/JulianDayNumber
-// MIT license
 //
 
 /// The Ethiopian calendar is a solar calendar with 365 days in the year plus an additional leap day every fourth year.
 ///
-/// The year consists of twelve months having 30 days each. The twelfth month is followed by five epagomenal days (Ṗagume) with a sixth in leap years.
+/// The year consists of twelve months having 30 days each. The twelfth month is followed by five epagomenal days
+/// (Ṗagume) with a sixth in leap years.
 ///
 /// | Month | Name | | Days |
 /// | ---: | --- | --- | --- |
@@ -26,58 +28,61 @@
 ///
 /// The Ethiopian calendar epoch in the Julian calendar is August 29, 8 CE.
 ///
-/// - seealso: [Ethiopian calendar](https://en.wikipedia.org/wiki/Ethiopian_calendar)
-public struct EthiopianCalendar {
+/// - SeeAlso: [Ethiopian calendar](https://en.wikipedia.org/wiki/Ethiopian_calendar)
+public struct EthiopianCalendar: YearMonthDayCalendar {
 	/// The Julian day number of the epoch of the Ethiopian calendar.
 	///
 	/// This JDN corresponds to August 29, 8 CE in the Julian calendar.
 	public static let epoch: JulianDayNumber = 1724221
 
-	/// A year in the Ethiopian calendar.
-	public typealias Year = Int
-
-	/// A month in the Ethiopian calendar numbered from `1` (Mäskäräm) to `13` (Ṗagume).
-	public typealias Month = Int
-
-	/// A day in the Ethiopian calendar numbered starting from `1`.
-	public typealias Day = Int
-
-	/// Returns `true` if the specified year, month, and day form a valid date in the Ethiopian calendar.
+	/// The earliest date that can be converted to a Julian day number.
 	///
-	/// - parameter Y: A year number.
-	/// - parameter M: A month number.
-	/// - parameter D: A day number.
+	/// This is the date corresponding to JDN `Int.min`.
+	public static let earliestDate: DateType = date(fromJulianDayNumber: .min)
+
+	/// The latest date that can be converted to a Julian day number.
 	///
-	/// - returns: `true` if the specified year, month, and day form a valid date in the Ethiopian calendar.
-	public static func isDateValid(year Y: Year, month M: Month, day D: Day) -> Bool {
-		M > 0 && M <= 13 && D > 0 && D <= daysInMonth(year: Y, month: M)
+	/// This is the date corresponding to JDN `Int.max`.
+	public static let latestDate: DateType = date(fromJulianDayNumber: .max)
+
+	/// The converter for the Ethiopian calendar.
+	private static let converter = JDNConverter(y: 4720, j: 124, m: 0, n: 13, r: 4, p: 1461, q: 0, v: 3, u: 1, s: 30, t: 0, w: 0)
+
+	public static func julianDayNumber(from date: DateType) -> JulianDayNumber {
+		converter.julianDayNumber(from: date)
 	}
+
+	public static func date(fromJulianDayNumber J: JulianDayNumber) -> DateType {
+		converter.date(fromJulianDayNumber: J)
+	}
+
+	/// The number of months in one year.
+	public static let numberOfMonthsInYear = 13
+
+	/// The number of days in each month indexed from `0` (Mäskäräm) to `12` (Ṗagume).
+	static let monthLengths = [ 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 5 ]
 
 	/// Returns `true` if the specified year is a leap year in the Ethiopian calendar.
 	///
 	/// An Ethiopian leap year occurs every four years and the first leap year was year 3.
 	///
-	/// - parameter Y: A year number.
+	/// - Parameter Y: A year number.
 	///
-	/// - returns: `true` if the specified year is a leap year in the Ethiopian calendar.
+	/// - Returns: `true` if the specified year is a leap year in the Ethiopian calendar.
 	public static func isLeapYear(_ Y: Year) -> Bool {
 		Y > 0 ? Y % 4 == 3 : Y % 4 == -1
 	}
 
-	/// The number of months in one year.
-	public static let monthsInYear = 13
+	public static func numberOfMonths(inYear Y: Year) -> Int {
+		numberOfMonthsInYear
+	}
 
-	/// The number of days in each month indexed from `0` (Mäskäräm) to `12` (Ṗagume).
-	static let monthLengths = [ 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 5 ]
+	public static func numberOfDays(inYear Y: Year) -> Int {
+		isLeapYear(Y) ? 366 : 365
+	}
 
-	/// Returns the number of days in the specified month and year in the Ethiopian calendar.
-	///
-	/// - parameter Y: A year number.
-	/// - parameter M: A month number.
-	///
-	/// - returns: The number of days in the specified month and year.
-	public static func daysInMonth(year Y: Year, month M: Month) -> Int {
-		guard M > 0, M <= 13 else {
+	public static func numberOfDaysIn(month M: Month, year Y: Year) -> Int {
+		guard M > 0, M <= numberOfMonthsInYear else {
 			return 0
 		}
 
@@ -86,21 +91,5 @@ public struct EthiopianCalendar {
 		} else {
 			return monthLengths[M - 1]
 		}
-	}
-}
-
-extension EthiopianCalendar: JulianDayNumberConverting {
-	/// A date in the Ethiopian calendar consists of a year, month, and day.
-	public typealias DateType = (year: Year, month: Month, day: Day)
-
-	/// The converter for the Ethiopian calendar.
-	static let converter = JDNConverter(y: 4720, j: 124, m: 0, n: 13, r: 4, p: 1461, q: 0, v: 3, u: 1, s: 30, t: 0, w: 0)
-
-	public static func julianDayNumberFromDate(_ date: DateType) -> JulianDayNumber {
-		converter.julianDayNumberFromDate(date)
-	}
-
-	public static func dateFromJulianDayNumber(_ J: JulianDayNumber) -> DateType {
-		converter.dateFromJulianDayNumber(J)
 	}
 }

@@ -1,18 +1,18 @@
 //
-// Copyright © 2021-2024 Stephen F. Booth <me@sbooth.org>
+// SPDX-FileCopyrightText: 2021 Stephen F. Booth <contact@sbooth.dev>
+// SPDX-License-Identifier: MIT
+//
 // Part of https://github.com/sbooth/JulianDayNumber
-// MIT license
 //
 
-/// A converter implementing algorithms for interconverting a Julian day number and a year, month, and day in the Śaka calendar.
+/// A converter implementing algorithms for interconverting a Julian day number and a year, month, and day in the Śaka
+/// calendar.
 ///
-/// The algorithms are adapted from Richards, E.G. 2012, "[Calendars](https://aa.usno.navy.mil/downloads/c15_usb_online.pdf),"
-/// from the *Explanatory Supplement to the Astronomical Almanac, 3rd edition*, S.E Urban and P.K. Seidelmann eds., (Mill Valley, CA: University Science Books), 
+/// The algorithms are adapted from Richards, E.G. 2012,
+/// "[Calendars](https://aa.usno.navy.mil/downloads/c15_usb_online.pdf)," from the *Explanatory Supplement to the
+/// Astronomical Almanac, 3rd edition*, S.E Urban and P.K. Seidelmann eds., (Mill Valley, CA: University Science Books),
 /// Chapter 15, pp. 585-624.
 struct JDNSakaConverter {
-	/// A date consisting of a year, month, and day.
-	typealias YearMonthDay = (year: Int, month: Int, day: Int)
-
 	/// The number of years in the computational calendar which precede the epoch.
 	let y = 4794
 	/// The number of days the epoch of the computational calendar (0/0/0) precedes day zero.
@@ -38,18 +38,35 @@ struct JDNSakaConverter {
 
 	/// Converts a date in the Śaka calendar to a Julian day number and returns the result.
 	///
-	/// - important: No validation checks are performed on the date values.
+	/// - Important: No validation checks are performed on the date values.
 	///
-	/// - parameter date: A date to convert.
+	/// - Parameter date: A date to convert.
 	///
-	/// - returns: The Julian day number corresponding to the specified date.
-	func julianDayNumberFromDate(_ date: YearMonthDay) -> JulianDayNumber {
-		var Y = date.year
-		var ΔcalendarCycles = 0
+	/// - Returns: The Julian day number corresponding to the specified date.
+	func julianDayNumber(from date: YearMonthDayCalendar.YearMonthDay) -> JulianDayNumber {
+		// Arithmetic upper limit
+		// `Y` values larger than this cause overflow when `e` is computed
+		let maxY = (.max / p) - y + (n - (date.month - m)) / n
 
-		if Y <= -y {
-			ΔcalendarCycles = (-y - Y) / gregorianIntercalatingCycle.years + 1
-			Y += ΔcalendarCycles * gregorianIntercalatingCycle.years
+		// Algorithmic lower limit
+		let minY = 1 - y
+
+		var Y = date.year
+		var cycles = 0
+		var adjustment = TemporalTranslation.none
+
+		// Translate out-of-range years into the valid range using
+		// multiples of the recurrence cycle
+		if Y > maxY {
+			adjustment = .negative
+			cycles = (Y - maxY) / GregorianCalendar.recurrenceCycle.years
+			Y -= cycles * GregorianCalendar.recurrenceCycle.years
+			Y -= GregorianCalendar.recurrenceCycle.years
+		} else if Y < minY {
+			adjustment = .positive
+			cycles = (Y - minY) / -GregorianCalendar.recurrenceCycle.years
+			Y += cycles * GregorianCalendar.recurrenceCycle.years
+			Y += GregorianCalendar.recurrenceCycle.years
 		}
 
 		let h = date.month - m
@@ -60,8 +77,12 @@ struct JDNSakaConverter {
 		var J = e + ((31 - Z) * f + 5 * Z) / u
 		J = J - (3 * ((g + A) / 100)) / 4 - C
 
-		if ΔcalendarCycles > 0 {
-			J -= ΔcalendarCycles * gregorianIntercalatingCycle.days
+		if adjustment == .negative {
+			J += cycles * GregorianCalendar.recurrenceCycle.days
+			J += GregorianCalendar.recurrenceCycle.days
+		} else if adjustment == .positive {
+			J -= cycles * GregorianCalendar.recurrenceCycle.days
+			J -= GregorianCalendar.recurrenceCycle.days
 		}
 
 		return J
@@ -69,21 +90,26 @@ struct JDNSakaConverter {
 
 	/// Converts a Julian day number to a date in the Śaka calendar and returns the result.
 	///
-	/// - parameter J: A Julian day number.
+	/// - Parameter J: A Julian day number.
 	///
-	/// - returns: The date corresponding to the specified Julian day number.
-	func dateFromJulianDayNumber(_ J: JulianDayNumber) -> YearMonthDay {
+	/// - Returns: The date corresponding to the specified Julian day number.
+	func date(fromJulianDayNumber J: JulianDayNumber) -> YearMonthDayCalendar.YearMonthDay {
+		// Approximate arithmetic upper limit (the true upper limit is very difficult to calculate)
+		// Most `J` values larger than this cause overflow when `e` is computed
+		let maxJ = .max / 5
+
+		// Algorithmic lower limit
+		// Richards' algorithm is only valid for JDNs ≥ 0.
+		let minJ = 0
+
 		var J = J
-		var ΔcalendarCycles = 0
+		var cycles = 0
 
-		// Richards' algorithm is only valid for positive JDNs.
-		if J < 0 {
-			ΔcalendarCycles = -(J / gregorianIntercalatingCycle.days) + 1
-			precondition(ΔcalendarCycles <= Int.max / gregorianIntercalatingCycle.days, "Julian day number too small")
-			J += ΔcalendarCycles * gregorianIntercalatingCycle.days
+		if J < minJ || J > maxJ {
+			let qr = J.quotientAndRemainder(dividingBy: -GregorianCalendar.recurrenceCycle.days)
+			cycles = qr.quotient + 1
+			J = GregorianCalendar.recurrenceCycle.days + qr.remainder
 		}
-
-		precondition(J <= Int.max - j, "Julian day number too large")
 
 		var f = J + j
 		f = f + (((4 * J + B) / 146097) * 3) / 4 + C
@@ -99,8 +125,8 @@ struct JDNSakaConverter {
 		let M = ((h / s + m) % n) + 1
 		var Y = e / p - y + (n + m - M) / n
 
-		if ΔcalendarCycles > 0 {
-			Y -= ΔcalendarCycles * gregorianIntercalatingCycle.years
+		if cycles != 0 {
+			Y -= cycles * GregorianCalendar.recurrenceCycle.years
 		}
 
 		return (Y, M, D)
