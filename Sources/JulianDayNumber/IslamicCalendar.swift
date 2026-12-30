@@ -47,7 +47,7 @@ public struct IslamicCalendar: YearMonthDayCalendar {
 	public static let latestDate: DateType = date(fromJulianDayNumber: .max)
 
 	/// The converter for the Islamic calendar.
-	static let converter = JDNConverter(y: 5519, j: 7664, m: 0, n: 12, r: 30, p: 10631, q: 14, v: 15, u: 100, s: 2951, t: 51, w: 10)
+	private static let converter = JDNConverter(y: 5519, j: 7664, m: 0, n: 12, r: 30, p: 10631, q: 14, v: 15, u: 100, s: 2951, t: 51, w: 10)
 
 	public static func julianDayNumber(from date: DateType) -> JulianDayNumber {
 		converter.julianDayNumber(from: date)

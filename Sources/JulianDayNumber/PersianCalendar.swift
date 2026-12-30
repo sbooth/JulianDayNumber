@@ -48,7 +48,7 @@ public struct PersianCalendar: YearMonthDayCalendar {
 	public static let latestDate: DateType = date(fromJulianDayNumber: .max)
 
 	/// The converter for the Persian calendar.
-	static let converter = JDNConverter(y: 5348, j: 77, m: 9, n: 13, r: 1, p: 365, q: 0, v: 0, u: 1, s: 30, t: 0, w: 0)
+	private static let converter = JDNConverter(y: 5348, j: 77, m: 9, n: 13, r: 1, p: 365, q: 0, v: 0, u: 1, s: 30, t: 0, w: 0)
 
 	public static func julianDayNumber(from date: DateType) -> JulianDayNumber {
 		converter.julianDayNumber(from: date)

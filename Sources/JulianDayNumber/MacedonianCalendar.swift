@@ -44,7 +44,7 @@ public struct MacedonianCalendar: YearMonthDayCalendar {
 	public static let latestDate: DateType = date(fromJulianDayNumber: .max)
 
 	/// The converter for the Macedonian calendar.
-	static let converter = JDNConverter(y: 4405, j: 1401, m: 6, n: 12, r: 4, p: 1461, q: 0, v: 3, u: 5, s: 153, t: 2, w: 2)
+	private static let converter = JDNConverter(y: 4405, j: 1401, m: 6, n: 12, r: 4, p: 1461, q: 0, v: 3, u: 5, s: 153, t: 2, w: 2)
 
 	public static func julianDayNumber(from date: DateType) -> JulianDayNumber {
 		converter.julianDayNumber(from: date)
