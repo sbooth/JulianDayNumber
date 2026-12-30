@@ -44,6 +44,37 @@ import Testing
 		}
 	}
 
+	@Test func correctedNewYears() {
+		// The first day of Farvardin in the Gregorian calendar from persiantools 6.3.0 (https://github.com/majiidd/persiantools)
+		// for years with a late or early new year and the years before and after
+		let newYears = [
+			// Late
+			(1, (622, 3, 22)), (2, (623, 3, 22)),
+			(21, (642, 3, 21)), (22, (643, 3, 22)), (23, (644, 3, 21)),
+			(132, (753, 3, 21)), (133, (754, 3, 22)), (134, (755, 3, 22)),
+			(293, (914, 3, 21)), (294, (915, 3, 22)), (295, (916, 3, 21)),
+			(487, (1108, 3, 21)), (488, (1109, 3, 22)), (489, (1110, 3, 22)),
+			(648, (1269, 3, 20)), (649, (1270, 3, 21)), (650, (1271, 3, 21)),
+			(813, (1434, 3, 21)), (814, (1435, 3, 22)), (815, (1436, 3, 21)),
+			(945, (1566, 3, 21)), (946, (1567, 3, 22)), (947, (1568, 3, 21)),
+			// Early
+			(1502, (2123, 3, 21)), (1503, (2124, 3, 20)), (1504, (2125, 3, 21)),
+			(1601, (2222, 3, 21)), (1602, (2223, 3, 21)), (1603, (2224, 3, 21)),
+			(1931, (2552, 3, 20)), (1932, (2553, 3, 20)), (1933, (2554, 3, 21)),
+			(2059, (2680, 3, 20)), (2060, (2681, 3, 20)), (2061, (2682, 3, 21)),
+			(2422, (3043, 3, 21)), (2423, (3044, 3, 20)), (2424, (3045, 3, 21)),
+			(2756, (3377, 3, 20)), (2757, (3378, 3, 20)), (2758, (3379, 3, 21)),
+			(2987, (3608, 3, 20)), (2988, (3609, 3, 20)), (2989, (3610, 3, 21)),
+		]
+		for (year, date) in newYears {
+			#expect(SolarHijriCalendar.convert(year: year, month: 1, day: 1, to: GregorianCalendar.self) == date)
+			#expect(GregorianCalendar.convert(year: date.0, month: date.1, day: date.2, to: SolarHijriCalendar.self) == (year, 1, 1))
+		}
+		// A missing correction changes only the dates in one year, so check that none are missing
+		#expect(SolarHijriCalendar.lateNewYears.count == 71)
+		#expect(SolarHijriCalendar.earlyNewYears.count == 78)
+	}
+
 	@Test func consecutiveDates() {
 		// Compare dates from the arithmetic with dates from counting days
 		var J = SolarHijriCalendar.julianDayNumberFrom(year: -100, month: 1, day: 1)
