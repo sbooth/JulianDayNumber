@@ -126,6 +126,10 @@ import Testing
 		testCalendar(SakaCalendar.self)
 	}
 
+	@Test func solarHijri() {
+		testCalendar(SolarHijriCalendar.self)
+	}
+
 	@Test func syrian() {
 		testCalendar(SyrianCalendar.self)
 	}
