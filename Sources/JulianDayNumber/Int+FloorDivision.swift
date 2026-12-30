@@ -22,18 +22,6 @@ extension Int {
 		return remainder < 0 ? (quotient - 1, remainder + divisor) : (quotient, remainder)
 	}
 
-	/// Returns the quotient, rounded toward negative infinity, of this value divided by a positive divisor.
-	///
-	/// - Precondition: `divisor` is greater than one.
-	///
-	/// - Parameter divisor: The value to divide this value by.
-	///
-	/// - Returns: The quotient.
-	@inline(__always)
-	func flooredQuotient(dividingBy divisor: Int) -> Int {
-		flooredQuotientAndRemainder(dividingBy: divisor).quotient
-	}
-
 	/// Returns the nonnegative remainder of this value divided by a positive divisor.
 	///
 	/// - Precondition: `divisor` is greater than one.

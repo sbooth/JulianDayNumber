@@ -37,6 +37,7 @@ import Testing
 	@Test func limits() {
 		testLimits(ArmenianCalendar.self)
 		testLimits(JulianGregorianCalendar.self)
+		testLimits(BabylonianCalendar.self)
 		testLimits(BahaiCalendar.self)
 		testLimits(CopticCalendar.self)
 		testLimits(EgyptianCalendar.self)

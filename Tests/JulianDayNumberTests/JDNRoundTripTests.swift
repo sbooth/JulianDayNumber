@@ -57,6 +57,10 @@ import Testing
 		}
 	}
 
+	@Test func babylonian() {
+		testCalendar(BabylonianCalendar.self)
+	}
+
 	@Test func bahai() {
 		testCalendar(BahaiCalendar.self)
 	}
