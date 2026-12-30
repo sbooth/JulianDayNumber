@@ -27,13 +27,14 @@
 /// The months and length of months in the Gregorian calendar are the same as for the Julian calendar.
 /// The only difference is that the Gregorian reform omitted a leap day in three centurial years every 400 years.
 ///
-/// The Gregorian calendar took effect on October 15, 1582. Julian Thursday, October 4 was followed by Gregorian Friday, October 15.
+/// The Gregorian calendar took effect on October 15, 1582. Julian Thursday, October 4 was followed by Gregorian Friday,
+/// October 15.
 ///
 /// The Gregorian calendar epoch in the Julian calendar is January 3, 1 CE.
 ///
-/// - note: The actual adoption date of the Gregorian calendar varies by country.
+/// - Note: The actual adoption date of the Gregorian calendar varies by country.
 ///
-/// - seealso: [Gregorian calendar](https://en.wikipedia.org/wiki/Gregorian_calendar)
+/// - SeeAlso: [Gregorian calendar](https://en.wikipedia.org/wiki/Gregorian_calendar)
 public struct GregorianCalendar: YearMonthDayCalendar {
 	/// The Julian day number of the epoch of the Gregorian calendar.
 	///
@@ -50,7 +51,8 @@ public struct GregorianCalendar: YearMonthDayCalendar {
 	/// This is the date corresponding to JDN `Int.max`.
 	public static let latestDate: DateType = date(fromJulianDayNumber: .max)
 
-	/// The recurrence (solar) cycle of the Gregorian calendar is 303 common years of 365 days and 97 leap years of 366 days.
+	/// The recurrence (solar) cycle of the Gregorian calendar is 303 common years of 365 days and 97 leap years of 366
+	/// days.
 	///
 	/// This is also the leap year cycle because 146097 days is a whole number of weeks.
 	static let recurrenceCycle = (years: 400, days: 146097)
@@ -85,9 +87,9 @@ public struct GregorianCalendar: YearMonthDayCalendar {
 	///
 	/// The Gregorian calendar took effect on JDN 2299161.
 	///
-	/// - parameter julianDayNumber: A Julian day number.
+	/// - Parameter julianDayNumber: A Julian day number.
 	///
-	/// - returns: `true` if the specified specified Julian day number occurred before the Gregorian calendar took effect.
+	/// - Returns: `true` if the specified Julian day number occurred before the Gregorian calendar took effect.
 	public static func isProleptic(julianDayNumber: JulianDayNumber) -> Bool {
 		julianDayNumber < effectiveJulianDayNumber
 	}
@@ -97,9 +99,9 @@ public struct GregorianCalendar: YearMonthDayCalendar {
 	/// A Gregorian year is a leap (bissextile) year if its numerical designation is divisible by 4
 	/// excluding centurial years *not* divisible by 400.
 	///
-	/// - parameter Y: A year number.
+	/// - Parameter Y: A year number.
 	///
-	/// - returns: `true` if the specified year is a leap year in the Gregorian calendar.
+	/// - Returns: `true` if the specified year is a leap year in the Gregorian calendar.
 	public static func isLeapYear(_ Y: Year) -> Bool {
 		Y % 100 == 0 ? Y % 400 == 0 : Y % 4 == 0
 	}
@@ -131,22 +133,22 @@ extension GregorianCalendar {
 
 	/// Returns the day of the week for the specified Julian day number in the Gregorian calendar.
 	///
-	/// - parameter J: A Julian day number.
+	/// - Parameter J: A Julian day number.
 	///
-	/// - returns: The day of the week for the specified Julian day number.
+	/// - Returns: The day of the week for the specified Julian day number.
 	public static func dayOfWeek(forJulianDayNumber J: JulianDayNumber) -> DayOfWeek {
 		JulianCalendar.dayOfWeek(forJulianDayNumber: J)
 	}
 
 	/// Returns the day of the week for the specified year, month, and day in the Gregorian calendar.
 	///
-	/// - important: No validation checks are performed on the date values.
+	/// - Important: No validation checks are performed on the date values.
 	///
-	/// - parameter Y: A year number.
-	/// - parameter M: A month number.
-	/// - parameter D: A day number.
+	/// - Parameter Y: A year number.
+	/// - Parameter M: A month number.
+	/// - Parameter D: A day number.
 	///
-	/// - returns: The day of the week for the specified year, month, and day.
+	/// - Returns: The day of the week for the specified year, month, and day.
 	public static func dayOfWeekFrom(year Y: Year, month M: Month, day D: Day) -> DayOfWeek {
 		var Y = Y
 
@@ -162,9 +164,9 @@ extension GregorianCalendar {
 
 	/// Returns the month and day of Easter in the specified year in the Gregorian calendar.
 	///
-	/// - parameter Y: A year number.
+	/// - Parameter Y: A year number.
 	///
-	/// - returns: The month and day of Easter in the specified year.
+	/// - Returns: The month and day of Easter in the specified year.
 	public static func easter(year Y: Year) -> (month: Month, day: Day) {
 		// Algorithm from the Explanatory Supplement to the Astronomical Almanac, 3rd edition, S.E Urban and P.K. Seidelmann eds., (Mill Valley, CA: University Science Books), Chapter 15, pp. 585-624.
 		// The dates of Easter repeat every 5,700,000 years

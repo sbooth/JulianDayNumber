@@ -23,9 +23,9 @@
 ///
 /// The epoch in the Julian calendar is September 6, 3114 BCE.
 ///
-/// - seealso: ``MayaCalendarRound``
-/// - seealso: [Maya calendar](https://en.wikipedia.org/wiki/Maya_calendar)
-/// - seealso: [Mesoamerican Long Count calendar](https://en.wikipedia.org/wiki/Mesoamerican_Long_Count_calendar)
+/// - SeeAlso: ``MayaCalendarRound``
+/// - SeeAlso: [Maya calendar](https://en.wikipedia.org/wiki/Maya_calendar)
+/// - SeeAlso: [Mesoamerican Long Count calendar](https://en.wikipedia.org/wiki/Mesoamerican_Long_Count_calendar)
 public struct MayaLongCountCalendar: ArithmeticCalendar {
 	/// The Julian day number of the Goodman-Martinez-Thompson correlation constant for the Long Count.
 	///
@@ -148,10 +148,10 @@ extension MayaLongCountCalendar {
 	///
 	/// The Lord of the Night at the long count epoch was G9.
 	///
-	/// - parameter uinal: A uinal number.
-	/// - parameter kin: A kin number.
+	/// - Parameter uinal: A uinal number.
+	/// - Parameter kin: A kin number.
 	///
-	/// - returns: The Lord of the Night corresponding to the specified uinal and kin.
+	/// - Returns: The Lord of the Night corresponding to the specified uinal and kin.
 	public static func lordOfTheNightFrom(uinal: Uinal, kin: Kin) -> Int {
 		(20 * uinal + kin + 8) % 9 + 1
 	}

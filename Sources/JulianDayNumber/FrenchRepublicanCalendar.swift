@@ -5,11 +5,13 @@
 // Part of https://github.com/sbooth/JulianDayNumber
 //
 
-/// The modified French Republican calendar is an arithmetic calendar with 365 days in the year plus an additional leap day in certain years.
+/// The modified French Republican calendar is an arithmetic calendar with 365 days in the year plus an additional leap
+/// day in certain years.
 ///
 /// The year began on the day of the autumnal equinox as observed in Paris.
 ///
-/// The year consists of twelve months having 30 days each. The twelfth month is followed by five epagomenal days (Sansculottides) with a sixth in leap years.
+/// The year consists of twelve months having 30 days each. The twelfth month is followed by five epagomenal days
+/// (Sansculottides) with a sixth in leap years.
 ///
 /// | Month | Name | Days |
 /// | ---: | --- | --- |
@@ -32,7 +34,7 @@
 ///
 /// The French Republican calendar epoch in the Gregorian calendar is September 22, 1792.
 ///
-/// - seealso: [French Republican calendar](https://en.wikipedia.org/wiki/French_Republican_calendar)
+/// - SeeAlso: [French Republican calendar](https://en.wikipedia.org/wiki/French_Republican_calendar)
 public struct FrenchRepublicanCalendar: YearMonthDayCalendar {
 	/// The Julian day number of the epoch of the French Republican calendar.
 	///
@@ -63,16 +65,18 @@ public struct FrenchRepublicanCalendar: YearMonthDayCalendar {
 	/// The number of months in one year.
 	public static let numberOfMonthsInYear = 13
 
-	/// The number of days in each month indexed from `0` (Vendémiaire) to `11` (Fructidor), with the epagomenal days (Sansculottides) treated as month `12`.
+	/// The number of days in each month indexed from `0` (Vendémiaire) to `11` (Fructidor), with the epagomenal days
+	/// (Sansculottides) treated as month `12`.
 	static let monthLengths = [ 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 5 ]
 
 	/// Returns `true` if the specified year is a leap year in the French Republican calendar.
 	///
-	/// A French Republican year is a leap year if its numerical designation plus one would be a leap year in the Gregorian calendar.
+	/// A French Republican year is a leap year if its numerical designation plus one would be a leap year in the
+	/// Gregorian calendar.
 	///
-	/// - parameter Y: A year number.
+	/// - Parameter Y: A year number.
 	///
-	/// - returns: `true` if the specified year is a leap year in the French Republican calendar.
+	/// - Returns: `true` if the specified year is a leap year in the French Republican calendar.
 	public static func isLeapYear(_ Y: Year) -> Bool {
 		Y < .max ? GregorianCalendar.isLeapYear(Y + 1) : GregorianCalendar.isLeapYear(Y + (1 - 400))
 	}

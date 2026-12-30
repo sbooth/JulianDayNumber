@@ -7,7 +7,8 @@
 
 /// The Armenian calendar is a solar calendar with 365 days in the year.
 ///
-/// The year consists of twelve months having 30 days each. The twelfth month is followed by five epagomenal days (Aweleach).
+/// The year consists of twelve months having 30 days each. The twelfth month is followed by five epagomenal days
+/// (Aweleach).
 ///
 /// | Month | Name | | Days |
 /// | ---: | --- | --- | --- |
@@ -27,7 +28,7 @@
 ///
 /// The Armenian calendar epoch in the Julian calendar is July 11, 552 CE.
 ///
-/// - seealso: [Armenian calendar](https://en.wikipedia.org/wiki/Armenian_calendar)
+/// - SeeAlso: [Armenian calendar](https://en.wikipedia.org/wiki/Armenian_calendar)
 public struct ArmenianCalendar: YearMonthDayCalendar {
 	/// The Julian day number of the epoch of the Armenian calendar.
 	///
@@ -61,14 +62,15 @@ public struct ArmenianCalendar: YearMonthDayCalendar {
 	/// The number of days in one year.
 	public static let numberOfDaysInYear = 365
 
-	/// The number of days in each month indexed from `0` (Nawasardi) to `11` (Hrotich), with the epagomenal days (Aweleach) treated as month `12`.
+	/// The number of days in each month indexed from `0` (Nawasardi) to `11` (Hrotich), with the epagomenal days
+	/// (Aweleach) treated as month `12`.
 	static let monthLengths = [ 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 5 ]
 
 	/// Returns the number of days in the specified month in the Armenian calendar.
 	///
-	/// - parameter M: A month number.
+	/// - Parameter M: A month number.
 	///
-	/// - returns: The number of days in the specified month.
+	/// - Returns: The number of days in the specified month.
 	public static func numberOfDays(inMonth M: Month) -> Int {
 		guard M > 0, M <= numberOfMonthsInYear else {
 			return 0

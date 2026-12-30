@@ -7,7 +7,8 @@
 
 /// The Ethiopian calendar is a solar calendar with 365 days in the year plus an additional leap day every fourth year.
 ///
-/// The year consists of twelve months having 30 days each. The twelfth month is followed by five epagomenal days (Ṗagume) with a sixth in leap years.
+/// The year consists of twelve months having 30 days each. The twelfth month is followed by five epagomenal days
+/// (Ṗagume) with a sixth in leap years.
 ///
 /// | Month | Name | | Days |
 /// | ---: | --- | --- | --- |
@@ -27,7 +28,7 @@
 ///
 /// The Ethiopian calendar epoch in the Julian calendar is August 29, 8 CE.
 ///
-/// - seealso: [Ethiopian calendar](https://en.wikipedia.org/wiki/Ethiopian_calendar)
+/// - SeeAlso: [Ethiopian calendar](https://en.wikipedia.org/wiki/Ethiopian_calendar)
 public struct EthiopianCalendar: YearMonthDayCalendar {
 	/// The Julian day number of the epoch of the Ethiopian calendar.
 	///
@@ -65,9 +66,9 @@ public struct EthiopianCalendar: YearMonthDayCalendar {
 	///
 	/// An Ethiopian leap year occurs every four years and the first leap year was year 3.
 	///
-	/// - parameter Y: A year number.
+	/// - Parameter Y: A year number.
 	///
-	/// - returns: `true` if the specified year is a leap year in the Ethiopian calendar.
+	/// - Returns: `true` if the specified year is a leap year in the Ethiopian calendar.
 	public static func isLeapYear(_ Y: Year) -> Bool {
 		Y > 0 ? Y % 4 == 3 : Y % 4 == -1
 	}

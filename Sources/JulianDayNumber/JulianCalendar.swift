@@ -28,7 +28,7 @@
 ///
 /// The Julian calendar epoch in the Julian calendar is January 1, 1 CE.
 ///
-/// - seealso: [Julian calendar](https://en.wikipedia.org/wiki/Julian_calendar)
+/// - SeeAlso: [Julian calendar](https://en.wikipedia.org/wiki/Julian_calendar)
 public struct JulianCalendar: YearMonthDayCalendar {
 	/// The Julian day number of the epoch of the Julian calendar.
 	///
@@ -70,10 +70,10 @@ public struct JulianCalendar: YearMonthDayCalendar {
 	///
 	/// This JDN corresponds to January 1, 45 BCE in the Julian calendar.
 	///
-	/// - note: This date is computed using the regular four-year leap year rule. Because leap years were
-	/// observed irregularly following Caesar's reform, the day the Romans called January 1, 45 BCE may differ slightly.
+	/// - Note: This date is computed using the regular four-year leap year rule. Because leap years were observed
+	///   irregularly following Caesar's reform, the day the Romans called January 1, 45 BCE may differ slightly.
 	///
-	/// - seealso: ``stabilizationJulianDayNumber``
+	/// - SeeAlso: ``stabilizationJulianDayNumber``
 	public static let effectiveJulianDayNumber: JulianDayNumber = 1704987
 
 	/// The Julian day number from which the Julian calendar's four-year leap year rule matches the dates used in Rome.
@@ -97,12 +97,12 @@ public struct JulianCalendar: YearMonthDayCalendar {
 	///
 	/// The Julian calendar took effect on JDN 1704987.
 	///
-	/// - note: Dates on or after JDN 1704987 but before ``stabilizationJulianDayNumber`` are not considered proleptic,
-	/// although they may not match the dates actually used in Rome.
+	/// - Note: Dates on or after JDN 1704987 but before ``stabilizationJulianDayNumber`` are not considered proleptic,
+	///   although they may not match the dates actually used in Rome.
 	///
-	/// - parameter julianDayNumber: A Julian day number.
+	/// - Parameter julianDayNumber: A Julian day number.
 	///
-	/// - returns: `true` if the specified specified Julian day number occurred before the Julian calendar took effect.
+	/// - Returns: `true` if the specified Julian day number occurred before the Julian calendar took effect.
 	public static func isProleptic(julianDayNumber: JulianDayNumber) -> Bool {
 		julianDayNumber < effectiveJulianDayNumber
 	}
@@ -111,9 +111,9 @@ public struct JulianCalendar: YearMonthDayCalendar {
 	///
 	/// A Julian year is a leap (bissextile) year if its numerical designation is divisible by 4.
 	///
-	/// - parameter Y: A year number.
+	/// - Parameter Y: A year number.
 	///
-	/// - returns: `true` if the specified year is a leap year in the Julian calendar.
+	/// - Returns: `true` if the specified year is a leap year in the Julian calendar.
 	public static func isLeapYear(_ Y: Year) -> Bool {
 		Y % 4 == 0
 	}
@@ -145,18 +145,18 @@ extension JulianCalendar {
 
 	/// Returns the day of the week for the specified Julian day number in the Julian calendar.
 	///
-	/// - parameter J: A Julian day number.
+	/// - Parameter J: A Julian day number.
 	///
-	/// - returns: The day of the week for the specified Julian day number.
+	/// - Returns: The day of the week for the specified Julian day number.
 	public static func dayOfWeek(forJulianDayNumber J: JulianDayNumber) -> DayOfWeek {
 		DayOfWeek(1 + ((J % 7) + 8) % 7)
 	}
 
 	/// Returns the month and day of Easter in the specified year in the Julian calendar.
 	///
-	/// - parameter Y: A year number.
+	/// - Parameter Y: A year number.
 	///
-	/// - returns: The month and day of Easter in the specified year.
+	/// - Returns: The month and day of Easter in the specified year.
 	public static func easter(year Y: Year) -> (month: Month, day: Day) {
 		// Algorithm from the Explanatory Supplement to the Astronomical Almanac, 3rd edition, S.E Urban and P.K. Seidelmann eds., (Mill Valley, CA: University Science Books), Chapter 15, pp. 585-624.
 		// The dates of Easter repeat every 532 years

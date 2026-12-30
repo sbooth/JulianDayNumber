@@ -21,7 +21,13 @@ struct EraArithmetic {
 	/// The day in block `zeroBlock` on which era 0 begins.
 	let zeroDayOfBlock: Int
 
-	/// Returns the March-based month in `0..<12`, the era, and the year of era for a year and month.
+	/// Returns the era, the year of the era, and the March-based month for a year and month.
+	///
+	/// - Parameter Y: A year number.
+	/// - Parameter M: A month number.
+	///
+	/// - Returns: The era, the year of the era in the half-open interval `[0, years)`, and the month in the half-open
+	///   interval `[0, 12)`, where `0` is March.
 	@inline(__always)
 	func eraFrom(year Y: Int, month M: Int) -> (era: Int, yearOfEra: Int, month: Int) {
 		// Add the era of the month's year carry separately so the year can't overflow
@@ -31,7 +37,13 @@ struct EraArithmetic {
 		return (era + carryEra, y, m)
 	}
 
-	/// Returns the Julian day number for a day of the month whose first day is day `doe` of an era.
+	/// Returns the Julian day number for a day of a month in an era.
+	///
+	/// - Parameter era: An era.
+	/// - Parameter doe: The day of the era of the first day of the month, where `0` is the first day of the era.
+	/// - Parameter D: A day number.
+	///
+	/// - Returns: The Julian day number of the day.
 	@inline(__always)
 	func julianDayNumberFrom(era: Int, dayOfEra doe: Int, day D: Int) -> JulianDayNumber {
 		let (dayBlocks, d) = D.flooredQuotientAndRemainder(dividingBy: days)
@@ -41,14 +53,24 @@ struct EraArithmetic {
 		return q < 0 ? (q + 1) * days + (r - days) : q * days + r
 	}
 
-	/// Returns the era and day of era for a Julian day number.
+	/// Returns the era and the day of the era for a Julian day number.
+	///
+	/// - Parameter J: A Julian day number.
+	///
+	/// - Returns: The era and the day of the era in the half-open interval `[0, days)`.
 	@inline(__always)
 	func eraFrom(julianDayNumber J: JulianDayNumber) -> (era: Int, dayOfEra: Int) {
 		let (q, r) = J.flooredQuotientAndRemainder(dividingBy: days)
 		return r >= zeroDayOfBlock ? (q - zeroBlock, r - zeroDayOfBlock) : (q - zeroBlock - 1, r - zeroDayOfBlock + days)
 	}
 
-	/// Returns the date for a day of a year of an era, where day `0` is March 1.
+	/// Returns the date for a day of a year of an era.
+	///
+	/// - Parameter era: An era.
+	/// - Parameter yoe: A year of the era in the half-open interval `[0, years)`.
+	/// - Parameter doy: A day of the year in the closed interval `[0, 365]`, where `0` is March 1.
+	///
+	/// - Returns: The year, month, and day of the date.
 	@inline(__always)
 	func dateFrom(era: Int, yearOfEra yoe: Int, dayOfYear doy: Int) -> YearMonthDayCalendar.YearMonthDay {
 		let m = (5 * doy + 2) / 153

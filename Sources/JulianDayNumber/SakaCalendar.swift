@@ -28,7 +28,7 @@
 ///
 /// The Śaka calendar epoch in the Julian calendar is March 24, 79 CE.
 ///
-/// - seealso: [Indian national calendar](https://en.wikipedia.org/wiki/Indian_national_calendar)
+/// - SeeAlso: [Indian national calendar](https://en.wikipedia.org/wiki/Indian_national_calendar)
 public struct SakaCalendar: YearMonthDayCalendar {
 	/// The Julian day number of the epoch of the Śaka calendar.
 	///
@@ -71,9 +71,9 @@ public struct SakaCalendar: YearMonthDayCalendar {
 	///
 	/// The Śaka calendar took effect on JDN 2435920.
 	///
-	/// - parameter julianDayNumber: A Julian day number.
+	/// - Parameter julianDayNumber: A Julian day number.
 	///
-	/// - returns: `true` if the specified specified Julian day number occurred before the Śaka calendar took effect.
+	/// - Returns: `true` if the specified Julian day number occurred before the Śaka calendar took effect.
 	public static func isProleptic(julianDayNumber: JulianDayNumber) -> Bool {
 		julianDayNumber < effectiveJulianDayNumber
 	}
@@ -82,9 +82,9 @@ public struct SakaCalendar: YearMonthDayCalendar {
 	///
 	/// A Śaka year is a leap year if its numerical designation plus 78 would be a leap year in the Gregorian calendar.
 	///
-	/// - parameter Y: A year number.
+	/// - Parameter Y: A year number.
 	///
-	/// - returns: `true` if the specified year is a leap year in the Śaka calendar.
+	/// - Returns: `true` if the specified year is a leap year in the Śaka calendar.
 	public static func isLeapYear(_ Y: Year) -> Bool {
 		let maxY = .max - 78
 		if Y > maxY {

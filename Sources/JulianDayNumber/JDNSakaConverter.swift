@@ -5,10 +5,12 @@
 // Part of https://github.com/sbooth/JulianDayNumber
 //
 
-/// A converter implementing algorithms for interconverting a Julian day number and a year, month, and day in the Śaka calendar.
+/// A converter implementing algorithms for interconverting a Julian day number and a year, month, and day in the Śaka
+/// calendar.
 ///
-/// The algorithms are adapted from Richards, E.G. 2012, "[Calendars](https://aa.usno.navy.mil/downloads/c15_usb_online.pdf),"
-/// from the *Explanatory Supplement to the Astronomical Almanac, 3rd edition*, S.E Urban and P.K. Seidelmann eds., (Mill Valley, CA: University Science Books), 
+/// The algorithms are adapted from Richards, E.G. 2012,
+/// "[Calendars](https://aa.usno.navy.mil/downloads/c15_usb_online.pdf)," from the *Explanatory Supplement to the
+/// Astronomical Almanac, 3rd edition*, S.E Urban and P.K. Seidelmann eds., (Mill Valley, CA: University Science Books),
 /// Chapter 15, pp. 585-624.
 struct JDNSakaConverter {
 	/// The number of years in the computational calendar which precede the epoch.
@@ -36,11 +38,11 @@ struct JDNSakaConverter {
 
 	/// Converts a date in the Śaka calendar to a Julian day number and returns the result.
 	///
-	/// - important: No validation checks are performed on the date values.
+	/// - Important: No validation checks are performed on the date values.
 	///
-	/// - parameter date: A date to convert.
+	/// - Parameter date: A date to convert.
 	///
-	/// - returns: The Julian day number corresponding to the specified date.
+	/// - Returns: The Julian day number corresponding to the specified date.
 	func julianDayNumber(from date: YearMonthDayCalendar.YearMonthDay) -> JulianDayNumber {
 		// Arithmetic upper limit
 		// `Y` values larger than this cause overflow when `e` is computed
@@ -88,9 +90,9 @@ struct JDNSakaConverter {
 
 	/// Converts a Julian day number to a date in the Śaka calendar and returns the result.
 	///
-	/// - parameter J: A Julian day number.
+	/// - Parameter J: A Julian day number.
 	///
-	/// - returns: The date corresponding to the specified Julian day number.
+	/// - Returns: The date corresponding to the specified Julian day number.
 	func date(fromJulianDayNumber J: JulianDayNumber) -> YearMonthDayCalendar.YearMonthDay {
 		// Approximate arithmetic upper limit (the true upper limit is very difficult to calculate)
 		// Most `J` values larger than this cause overflow when `e` is computed

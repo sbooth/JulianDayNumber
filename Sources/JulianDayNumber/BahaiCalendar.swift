@@ -7,7 +7,8 @@
 
 /// The Baháʼí calendar is a solar calendar with 365 days in the year plus an additional leap day in certain years.
 ///
-/// The year consists of nineteen months having 19 days each. The eighteenth month is followed by four epagomenal days (Ayyám-i-Há) with a fifth in leap years.
+/// The year consists of nineteen months having 19 days each. The eighteenth month is followed by four epagomenal days
+/// (Ayyám-i-Há) with a fifth in leap years.
 ///
 /// | Month | Name | | Days |
 /// | ---: | --- | --- | --- |
@@ -34,7 +35,7 @@
 ///
 /// The Baháʼí calendar epoch in the Gregorian calendar is March 21, 1844.
 ///
-/// - seealso: [Baháʼí calendar](https://en.wikipedia.org/wiki/Baháʼí_calendar)
+/// - SeeAlso: [Baháʼí calendar](https://en.wikipedia.org/wiki/Baháʼí_calendar)
 public struct BahaiCalendar: YearMonthDayCalendar {
 	/// The Julian day number of the epoch of the Baháʼí calendar.
 	///
@@ -65,16 +66,18 @@ public struct BahaiCalendar: YearMonthDayCalendar {
 	/// The number of months in one year.
 	public static let numberOfMonthsInYear = 20
 
-	/// The number of days in each month indexed from `0` (Bahá) to `19` (ʻAláʼ), with the epagomenal days (Ayyám-i-Há) treated as month `18`.
+	/// The number of days in each month indexed from `0` (Bahá) to `19` (ʻAláʼ), with the epagomenal days (Ayyám-i-Há)
+	/// treated as month `18`.
 	static let monthLengths = [ 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 4, 19 ]
 
 	/// Returns `true` if the specified year is a leap year in the Baháʼí calendar.
 	///
-	/// A Baháʼí year is a leap year if its numerical designation plus 1844 would be a leap year in the Gregorian calendar.
+	/// A Baháʼí year is a leap year if its numerical designation plus 1844 would be a leap year in the Gregorian
+	/// calendar.
 	///
-	/// - parameter Y: A year number.
+	/// - Parameter Y: A year number.
 	///
-	/// - returns: `true` if the specified year is a leap year in the Baháʼí calendar.
+	/// - Returns: `true` if the specified year is a leap year in the Baháʼí calendar.
 	public static func isLeapYear(_ Y: Year) -> Bool {
 		let maxY = .max - 1844
 		if Y > maxY {

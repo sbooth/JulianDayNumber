@@ -26,7 +26,7 @@
 ///
 /// The Macedonian calendar epoch in the Julian calendar is September 1, 312 BCE.
 ///
-/// - seealso: [Macedonian calendar](https://en.wikipedia.org/wiki/Ancient_Macedonian_calendar)
+/// - SeeAlso: [Macedonian calendar](https://en.wikipedia.org/wiki/Ancient_Macedonian_calendar)
 public struct MacedonianCalendar: YearMonthDayCalendar {
 	/// The Julian day number of the epoch of the Macedonian calendar.
 	///
@@ -64,9 +64,9 @@ public struct MacedonianCalendar: YearMonthDayCalendar {
 	///
 	/// A Macedonian leap year occurs every four years and the first leap year was year 3.
 	///
-	/// - parameter Y: A year number.
+	/// - Parameter Y: A year number.
 	///
-	/// - returns: `true` if the specified year is a leap year in the Macedonian calendar.
+	/// - Returns: `true` if the specified year is a leap year in the Macedonian calendar.
 	public static func isLeapYear(_ Y: Year) -> Bool {
 		Y > 0 ? Y % 4 == 3 : Y % 4 == -1
 	}

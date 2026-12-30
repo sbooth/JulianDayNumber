@@ -59,14 +59,15 @@ public struct KhwarizmianCalendar: YearMonthDayCalendar {
 	/// The number of days in one year.
 	public static let numberOfDaysInYear = 365
 
-	/// The number of days in each month indexed from `0` (?) to `11` (?), with the epagomenal days (?) treated as month `12`.
+	/// The number of days in each month indexed from `0` (?) to `11` (?), with the epagomenal days (?) treated as month
+	/// `12`.
 	static let monthLengths = [ 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 5 ]
 
 	/// Returns the number of days in the specified month in the Khwarizmian calendar.
 	///
-	/// - parameter M: A month number.
+	/// - Parameter M: A month number.
 	///
-	/// - returns: The number of days in the specified month.
+	/// - Returns: The number of days in the specified month.
 	public static func numberOfDays(inMonth M: Month) -> Int {
 		guard M > 0, M <= numberOfMonthsInYear else {
 			return 0
