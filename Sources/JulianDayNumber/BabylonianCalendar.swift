@@ -31,14 +31,14 @@ public struct BabylonianCalendar: YearMonthDayCalendar {
 	public static let latestDate: DateType = date(fromJulianDayNumber: .max)
 
 	public static func julianDayNumber(from date: DateType) -> JulianDayNumber {
-		flooredQuotient(6940 * (flooredQuotient(235 * date.year + 13, dividedBy: 19) + date.month - 1), dividedBy: 235) + date.day + 1607174
+		(6940 * ((235 * date.year + 13).flooredQuotient(dividingBy: 19) + date.month - 1)).flooredQuotient(dividingBy: 235) + date.day + 1607174
 	}
 
 	public static func date(fromJulianDayNumber J: JulianDayNumber) -> DateType {
-		let (m1, ε1) = flooredQuotientAndRemainder(235 * J - 377685891, dividedBy: 6940)
-		let (a, ε2) = flooredQuotientAndRemainder(19 * m1 + 5, dividedBy: 235)
-		let m = flooredQuotient(ε2, dividedBy: 19) + 1
-		let d = flooredQuotient(ε1, dividedBy: 235) + 1
+		let (m1, ε1) = (235 * J - 377685891).flooredQuotientAndRemainder(dividingBy: 6940)
+		let (a, ε2) = (19 * m1 + 5).flooredQuotientAndRemainder(dividingBy: 235)
+		let m = ε2.flooredQuotient(dividingBy: 19) + 1
+		let d = ε1.flooredQuotient(dividingBy: 235) + 1
 		return (a, m, d)
 	}
 
