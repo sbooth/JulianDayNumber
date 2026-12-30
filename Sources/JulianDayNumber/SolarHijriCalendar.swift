@@ -69,7 +69,8 @@ public struct SolarHijriCalendar: YearMonthDayCalendar {
 	/// [Astronomia](https://github.com/sbooth/Astronomia) and comparing it to apparent solar noon at 52.5° E, using the
 	/// expression for ΔT by Stephenson, Morrison, and Hohenkerk.
 	///
-	/// - note: The equinox in 1078 AP is within one minute of noon, which is less than the uncertainty of the calculation.
+	/// - note: The equinoxes in 1078 and 1177 AP are within one minute of noon, which is less than the uncertainty of the
+	/// calculation.
 	static let lateNewYears = [
 		1, 22, 26, 30, 34, 55, 59, 63, 67, 88, 92, 96, 100, 121,
 		125, 129, 133, 154, 158, 162, 187, 191, 195, 220, 224, 228, 253, 257,
@@ -82,7 +83,7 @@ public struct SolarHijriCalendar: YearMonthDayCalendar {
 	/// The years that begin one day earlier than in the 33-year cycle.
 	///
 	/// The values were determined by calculating the time of the March equinox in each year from 1178 to 3000 AP and comparing
-	/// it to apparent solar noon at 52.5°E, using the expressions for ΔT by Espenak and Meeus.
+	/// it to apparent solar noon at 52.5° E, using the expressions for ΔT by Espenak and Meeus.
 	static let earlyNewYears = [
 		1503, 1602, 1635, 1668, 1701, 1734, 1767, 1800, 1833, 1866, 1899, 1932, 1965, 1998,
 		2031, 2060, 2064, 2097, 2130, 2159, 2163, 2192, 2196, 2225, 2229, 2258, 2262, 2291,
