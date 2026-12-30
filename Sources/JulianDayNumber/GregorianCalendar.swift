@@ -58,7 +58,7 @@ public struct GregorianCalendar: YearMonthDayCalendar {
 	/// The era arithmetic for the Gregorian calendar.
 	///
 	/// Era 0 begins on March 1, 1 BCE in the Gregorian calendar, which is JDN 1721120 = 11 × 146097 + 114053.
-	static let era = EraArithmetic(years: recurrenceCycle.years, days: recurrenceCycle.days, zeroBlock: 11, zeroDayOfBlock: 114053)
+	private static let era = EraArithmetic(years: recurrenceCycle.years, days: recurrenceCycle.days, zeroBlock: 11, zeroDayOfBlock: 114053)
 
 	public static func julianDayNumber(from date: DateType) -> JulianDayNumber {
 		let (e, yoe, m) = era.eraFrom(year: date.year, month: date.month)
