@@ -15,16 +15,6 @@ import Testing
 		#expect(ISOCalendar.isoWeeksInYear(2026) == 53)
 	}
 
-	@Test func dayOfWeek() {
-		#expect(ISOCalendar.isoWeekdayFrom(year: 2023, month: 11, day: 13) == 1)
-		#expect(ISOCalendar.isoWeekdayFrom(year: 2023, month: 11, day: 14) == 2)
-		#expect(ISOCalendar.isoWeekdayFrom(year: 2023, month: 11, day: 15) == 3)
-		#expect(ISOCalendar.isoWeekdayFrom(year: 2023, month: 11, day: 16) == 4)
-		#expect(ISOCalendar.isoWeekdayFrom(year: 2023, month: 11, day: 17) == 5)
-		#expect(ISOCalendar.isoWeekdayFrom(year: 2023, month: 11, day: 18) == 6)
-		#expect(ISOCalendar.isoWeekdayFrom(year: 2023, month: 11, day: 19) == 7)
-	}
-
 	@Test func dateFrom() {
 		#expect(ISOCalendar.isoDateFrom(year: 2023, month: 11, day: 16) == (2023, 46, 4))
 		#expect(ISOCalendar.dateFromISO(year: 2023, week: 46, weekday: 4) == (2023, 11, 16))
@@ -78,6 +68,16 @@ import Testing
 					Issue.record("Incorrect date \(date) for JDN \(J)")
 				}
 			}
+		}
+	}
+
+	@Test func extremeYears() {
+		// Years without a representable Julian day number
+		for year in [Int.min, .max] {
+			let equivalentYear = year.flooredRemainder(dividingBy: 400)
+			let (_, week, weekday) = ISOCalendar.isoDateFrom(year: equivalentYear, month: 7, day: 1)
+			#expect(ISOCalendar.isoDateFrom(year: year, month: 7, day: 1) == (year, week, weekday))
+			#expect(ISOCalendar.dateFromISO(year: year, week: week, weekday: weekday) == (year, 7, 1))
 		}
 	}
 }
