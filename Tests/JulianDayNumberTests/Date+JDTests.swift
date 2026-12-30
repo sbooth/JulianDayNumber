@@ -20,7 +20,7 @@ import Foundation
 		#expect(Date.j2000.timeIntervalSinceJ2000 == 0)
 		#expect(Date(timeIntervalSinceReferenceDate: 0).timeIntervalSinceJ2000 == 31579264.184)
 		#expect(Date(timeIntervalSinceJ2000: 31579264.184) == Date(timeIntervalSinceReferenceDate: 0))
-		
+
 		#expect(Date.j2000.julianDate == 2451544.9992571296)
 		#expect(Date.j2000.daysSinceJ2000 == 0)
 		#expect(Date(daysSinceJ2000: 0) == Date.j2000)
