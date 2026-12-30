@@ -19,6 +19,27 @@ import Testing
 		#expect(leapYears == [1370, 1375, 1379, 1383, 1387, 1391, 1395, 1399, 1403, 1408, 1412])
 	}
 
+	@Test func dateValidation() {
+		#expect(SolarHijriCalendar.isValidDate(year: 1400, month: 1, day: 1))
+		#expect(!SolarHijriCalendar.isValidDate(year: 1400, month: 0, day: 1))
+		#expect(!SolarHijriCalendar.isValidDate(year: 1400, month: 13, day: 1))
+		#expect(!SolarHijriCalendar.isValidDate(year: 1400, month: 1, day: 0))
+		#expect(SolarHijriCalendar.isValidDate(year: 1400, month: 6, day: 31))
+		#expect(!SolarHijriCalendar.isValidDate(year: 1400, month: 6, day: 32))
+		#expect(SolarHijriCalendar.isValidDate(year: 1400, month: 7, day: 30))
+		#expect(!SolarHijriCalendar.isValidDate(year: 1400, month: 7, day: 31))
+		// 1399 is a leap year and 1400 is a common year
+		#expect(SolarHijriCalendar.isValidDate(year: 1399, month: 12, day: 30))
+		#expect(!SolarHijriCalendar.isValidDate(year: 1399, month: 12, day: 31))
+		#expect(SolarHijriCalendar.isValidDate(year: 1400, month: 12, day: 29))
+		#expect(!SolarHijriCalendar.isValidDate(year: 1400, month: 12, day: 30))
+	}
+
+	@Test func yearLength() {
+		#expect(SolarHijriCalendar.numberOfDays(inYear: 1399) == 366)
+		#expect(SolarHijriCalendar.numberOfDays(inYear: 1400) == 365)
+	}
+
 	@Test func newYear() {
 		// The first day of Farvardin in the Gregorian calendar
 		for (year, date) in [(1304, (1925, 3, 21)), (1357, (1978, 3, 21)), (1399, (2020, 3, 20)), (1400, (2021, 3, 21)), (1403, (2024, 3, 20)), (1404, (2025, 3, 21)), (1405, (2026, 3, 21))] {
