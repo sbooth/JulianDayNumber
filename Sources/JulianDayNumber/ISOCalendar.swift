@@ -108,7 +108,10 @@ public struct ISOCalendar: ArithmeticCalendar {
 	///
 	/// - returns: The ISO week date corresponding to the specified year, month, and day.
 	public static func isoDateFrom(year Y: Int, month M: Int, day D: Int) -> (year: Year, week: WeekNumber, weekday: WeekdayNumber) {
-		GregorianCalendar.convert((Y, M, D), to: ISOCalendar.self)
+		// Use the equivalent year in the 400-year cycle since the Julian day number may not be representable
+		let y = Y.flooredRemainder(dividingBy: recurrenceCycle.years)
+		let date = GregorianCalendar.convert((y, M, D), to: ISOCalendar.self)
+		return (Y + (date.year - y), date.week, date.weekday)
 	}
 
 	/// Returns the date for the specified year, ISO week number, and ISO weekday number.
@@ -119,6 +122,9 @@ public struct ISOCalendar: ArithmeticCalendar {
 	///
 	/// - returns: The date corresponding to the specified Gregorian year, ISO week number, and ISO weekday number.
 	public static func dateFromISO(year Y: Year, week: WeekNumber, weekday: WeekdayNumber) -> (year: Int, month: Int, day: Int) {
-		convert((Y, week, weekday), to: GregorianCalendar.self)
+		// Use the equivalent year in the 400-year cycle since the Julian day number may not be representable
+		let y = Y.flooredRemainder(dividingBy: recurrenceCycle.years)
+		let date = convert((y, week, weekday), to: GregorianCalendar.self)
+		return (Y + (date.year - y), date.month, date.day)
 	}
 }
