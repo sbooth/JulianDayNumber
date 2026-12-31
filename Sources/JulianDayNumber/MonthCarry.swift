@@ -13,7 +13,7 @@
 ///
 /// - Returns: The equivalent year and month, with the month in the closed interval `[1, n]`.
 @inline(__always)
-func yearAndMonthFrom(year Y: Int, month M: Int, monthsPerYear n: Int) -> (year: Int, month: Int) {
+func normalizedYearAndMonth(year Y: Int, month M: Int, monthsPerYear n: Int) -> (year: Int, month: Int) {
 	if M >= 1 && M <= n {
 		return (Y, M)
 	}

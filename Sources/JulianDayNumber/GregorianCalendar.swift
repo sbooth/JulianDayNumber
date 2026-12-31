@@ -150,7 +150,7 @@ extension GregorianCalendar {
 	///
 	/// - Returns: The day of the week for the specified year, month, and day.
 	public static func dayOfWeekFrom(year Y: Year, month M: Month, day D: Day) -> DayOfWeek {
-		var (Y, M) = yearAndMonthFrom(year: Y, month: M, monthsPerYear: numberOfMonthsInYear)
+		var (Y, M) = normalizedYearAndMonth(year: Y, month: M, monthsPerYear: numberOfMonthsInYear)
 
 		// Richards' algorithm is only valid for positive years.
 		if Y < 1 {

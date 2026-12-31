@@ -44,7 +44,7 @@ struct JDNSakaConverter {
 	///
 	/// - Returns: The Julian day number corresponding to the specified date.
 	func julianDayNumber(from date: YearMonthDayCalendar.YearMonthDay) -> JulianDayNumber {
-		var (Y, M) = yearAndMonthFrom(year: date.year, month: date.month, monthsPerYear: n)
+		var (Y, M) = normalizedYearAndMonth(year: date.year, month: date.month, monthsPerYear: n)
 
 		// Arithmetic upper limit
 		// `Y` values larger than this cause overflow when `e` is computed

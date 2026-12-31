@@ -140,7 +140,7 @@ public struct SolarHijriCalendar: YearMonthDayCalendar {
 	}
 
 	public static func julianDayNumber(from date: DateType) -> JulianDayNumber {
-		let (Y, M) = yearAndMonthFrom(year: date.year, month: date.month, monthsPerYear: numberOfMonthsInYear)
+		let (Y, M) = normalizedYearAndMonth(year: date.year, month: date.month, monthsPerYear: numberOfMonthsInYear)
 
 		// The first year of cycle 0 is year 1
 		let (quotient, remainder) = Y.flooredQuotientAndRemainder(dividingBy: leapYearCycle.years)

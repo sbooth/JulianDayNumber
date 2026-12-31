@@ -39,7 +39,7 @@ public struct JulianGregorianCalendar: YearMonthDayCalendar {
 
 	public static func julianDayNumber(from date: DateType) -> JulianDayNumber {
 		// Carry the month first since the year determines which calendar applies
-		let (Y, M) = yearAndMonthFrom(year: date.year, month: date.month, monthsPerYear: numberOfMonthsInYear)
+		let (Y, M) = normalizedYearAndMonth(year: date.year, month: date.month, monthsPerYear: numberOfMonthsInYear)
 		let date = (Y, M, date.day)
 		return date < firstGregorianCalendarDate ? JulianCalendar.julianDayNumber(from: date) : GregorianCalendar.julianDayNumber(from: date)
 	}
