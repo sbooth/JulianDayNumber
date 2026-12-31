@@ -58,7 +58,7 @@ public struct MacedonianCalendar: YearMonthDayCalendar {
 	public static let numberOfMonthsInYear = 12
 
 	/// The number of days in each month indexed from `0` (September) to `11` (August).
-	static let monthLengths = [ 30, 31, 30, 31, 31, 28, 31, 30, 31, 30, 31, 31 ]
+	private static let monthLengths = [ 30, 31, 30, 31, 31, 28, 31, 30, 31, 30, 31, 31 ]
 
 	/// Returns `true` if the specified year is a leap year in the Macedonian calendar.
 	///
@@ -84,10 +84,7 @@ public struct MacedonianCalendar: YearMonthDayCalendar {
 			return 0
 		}
 
-		if M == 6 {
-			return isLeapYear(Y) ? 29 : 28
-		} else {
-			return monthLengths[M - 1]
-		}
+		let days = monthLengths[M - 1]
+		return M == 6 && isLeapYear(Y) ? days + 1 : days
 	}
 }

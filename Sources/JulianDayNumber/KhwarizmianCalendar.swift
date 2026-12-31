@@ -61,7 +61,7 @@ public struct KhwarizmianCalendar: YearMonthDayCalendar {
 
 	/// The number of days in each month indexed from `0` (?) to `11` (?), with the epagomenal days (?) treated as month
 	/// `12`.
-	static let monthLengths = [ 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 5 ]
+	private static let monthLengths = [ 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 5 ]
 
 	/// Returns the number of days in the specified month in the Khwarizmian calendar.
 	///

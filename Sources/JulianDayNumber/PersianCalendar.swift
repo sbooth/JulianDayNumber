@@ -66,7 +66,7 @@ public struct PersianCalendar: YearMonthDayCalendar {
 
 	/// The number of days in each month indexed from `0` (?) to `12` (?), with the epagomenal days (?) treated as month
 	/// `8`.
-	static let monthLengths = [ 30, 30, 30, 30, 30, 30, 30, 30, 5, 30, 30, 30, 30 ]
+	private static let monthLengths = [ 30, 30, 30, 30, 30, 30, 30, 30, 5, 30, 30, 30, 30 ]
 
 	/// Returns the number of days in the specified month in the Persian calendar.
 	///

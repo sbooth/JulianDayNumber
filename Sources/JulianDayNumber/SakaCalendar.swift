@@ -65,7 +65,7 @@ public struct SakaCalendar: YearMonthDayCalendar {
 	public static let numberOfMonthsInYear = 12
 
 	/// The number of days in each month indexed from `0` (Chaitra) to `11` (Phālguna).
-	static let monthLengths = [ 30, 31, 31, 31, 31, 31, 30, 30, 30, 30, 30, 30 ]
+	private static let monthLengths = [ 30, 31, 31, 31, 31, 31, 30, 30, 30, 30, 30, 30 ]
 
 	/// Returns `true` if the specified Julian day number occurred before the Śaka calendar took effect.
 	///
@@ -107,10 +107,7 @@ public struct SakaCalendar: YearMonthDayCalendar {
 			return 0
 		}
 
-		if M == 1 {
-			return isLeapYear(Y) ? 31 : 30
-		} else {
-			return monthLengths[M - 1]
-		}
+		let days = monthLengths[M - 1]
+		return M == 1 && isLeapYear(Y) ? days + 1 : days
 	}
 }

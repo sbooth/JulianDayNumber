@@ -68,7 +68,7 @@ public struct BahaiCalendar: YearMonthDayCalendar {
 
 	/// The number of days in each month indexed from `0` (Bahá) to `19` (ʻAláʼ), with the epagomenal days (Ayyám-i-Há)
 	/// treated as month `18`.
-	static let monthLengths = [ 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 4, 19 ]
+	private static let monthLengths = [ 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 4, 19 ]
 
 	/// Returns `true` if the specified year is a leap year in the Baháʼí calendar.
 	///
@@ -100,10 +100,7 @@ public struct BahaiCalendar: YearMonthDayCalendar {
 			return 0
 		}
 
-		if M == 19 {
-			return isLeapYear(Y) ? 5 : 4
-		} else {
-			return monthLengths[M - 1]
-		}
+		let days = monthLengths[M - 1]
+		return M == 19 && isLeapYear(Y) ? days + 1 : days
 	}
 }

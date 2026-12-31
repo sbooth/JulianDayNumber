@@ -66,7 +66,7 @@ public struct IslamicCalendar: YearMonthDayCalendar {
 	public static let numberOfMonthsInYear = 12
 
 	/// The number of days in each month indexed from `0` (al-Muḥarram) to `11` (Ḏū al-Ḥijjah).
-	static let monthLengths = [ 30, 29, 30, 29, 30, 29, 30, 29, 30, 29, 30, 29 ]
+	private static let monthLengths = [ 30, 29, 30, 29, 30, 29, 30, 29, 30, 29, 30, 29 ]
 
 	/// Returns `true` if the specified year is a leap year in the Islamic calendar.
 	///
@@ -95,10 +95,7 @@ public struct IslamicCalendar: YearMonthDayCalendar {
 			return 0
 		}
 
-		if M == 12 {
-			return isLeapYear(Y) ? 30 : 29
-		} else {
-			return monthLengths[M - 1]
-		}
+		let days = monthLengths[M - 1]
+		return M == 12 && isLeapYear(Y) ? days + 1 : days
 	}
 }

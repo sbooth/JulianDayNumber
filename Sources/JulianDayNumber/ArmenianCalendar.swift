@@ -64,7 +64,7 @@ public struct ArmenianCalendar: YearMonthDayCalendar {
 
 	/// The number of days in each month indexed from `0` (Nawasardi) to `11` (Hrotich), with the epagomenal days
 	/// (Aweleach) treated as month `12`.
-	static let monthLengths = [ 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 5 ]
+	private static let monthLengths = [ 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 5 ]
 
 	/// Returns the number of days in the specified month in the Armenian calendar.
 	///
