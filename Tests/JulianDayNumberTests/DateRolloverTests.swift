@@ -153,6 +153,11 @@ import Testing
 		#expect(JulianGregorianCalendar.julianDayNumber(from: (1583, -3, 1)) == JulianCalendar.julianDayNumber(from: (1582, 9, 1)))
 	}
 
+	@Test func gregorian() {
+		#expect(GregorianCalendar.dayOfWeekFrom(year: 1990, month: 13, day: 1) == GregorianCalendar.dayOfWeekFrom(year: 1991, month: 1, day: 1))
+		#expect(GregorianCalendar.dayOfWeekFrom(year: 1990, month: 0, day: 1) == GregorianCalendar.dayOfWeekFrom(year: 1989, month: 12, day: 1))
+	}
+
 	@Test func iso() {
 		#expect(ISOCalendar.julianDayNumber(from: (2026, 54, 1)) == ISOCalendar.julianDayNumber(from: (2027, 1, 1)))
 		#expect(ISOCalendar.julianDayNumber(from: (2026, 0, 7)) == ISOCalendar.julianDayNumber(from: (2025, 52, 7)))
