@@ -5,7 +5,7 @@
 
 Julian day number and Julian date calculations supporting the following calendars:
 
-| Calendar | Epoch ¹ | Era |
+| Calendar | Epoch <sup>1</sup> | Era |
 | --- | --- | --- |
 | [Armenian](https://swiftpackageindex.com/sbooth/juliandaynumber/main/documentation/juliandaynumber/armeniancalendar) | 0552-07-11 CE | Armenian |
 | [Babylonian](https://swiftpackageindex.com/sbooth/juliandaynumber/main/documentation/juliandaynumber/babyloniancalendar) | 0311-04-03 BCE | Seleucid |
@@ -30,7 +30,7 @@ Julian day number and Julian date calculations supporting the following calendar
 | [Solar Hijri](https://swiftpackageindex.com/sbooth/juliandaynumber/main/documentation/juliandaynumber/solarhijricalendar) | 0622-03-19 CE | AP |
 | [Syrian](https://swiftpackageindex.com/sbooth/juliandaynumber/main/documentation/juliandaynumber/syriancalendar) | 0312-10-01 BCE | Alexander |
 
-¹ Epoch in Julian calendar
+<sup>1</sup> Epoch in Julian calendar
 
 The Julian day number interconverting algorithms use integer math to avoid rounding errors and the implementations have been round-trip tested for all valid Julian day numbers in the years -999,999 to +999,999.
 
@@ -55,7 +55,7 @@ let jd = JulianGregorianCalendar.julianDateFrom(year: 1919, month: 5, day: 29)
 ```
 
 > [!NOTE]
-> The Julian/Gregorian calendar is a hybrid calendar commonly used in astronomy. It uses the Julian calendar for dates on or before October 4, 1582 and the Gregorian calendar for dates on or after October 15, 1582.
+> The Julian/Gregorian calendar is a hybrid calendar commonly used in astronomy. It uses the Julian calendar for dates on or before October 4, 1582 and the Gregorian calendar for dates on or after October 15, 1582 (JDN 2299161).
 
 2. Convert the Julian date 2422107.5 to a `Date` instance.
 
@@ -71,6 +71,17 @@ let julianYMD = GregorianCalendar.convert(year: 2013, month: 10, day:31, to: Jul
 // (year: 2013, month: 10, day: 18)
 ```
 
+## Invalid and Out-of-Range Dates
+
+Conversions to Julian day numbers don't validate dates. Out-of-range components are carried over, so converting February 30 gives the same result as March 1 or 2. Use `isValidDate(_:)` to check whether a date is valid.
+
+```swift
+GregorianCalendar.isValidDate((2026, 2, 30))
+// false
+GregorianCalendar.julianDayNumber(from: (2026, 2, 30))
+// 2461102, the same as March 2
+```
+
 ## Documentation
 
 The [latest documentation](https://swiftpackageindex.com/sbooth/JulianDayNumber/main/documentation/juliandaynumber) is hosted by [Swift Package Index](https://swiftpackageindex.com).
@@ -79,7 +90,7 @@ All public classes, structs, and functions should be documented. If you notice a
 
 ## Limits
 
-Calendars in this package conforming to `ArithmeticCalendar` support every Julian day number from `Int.min` to `Int.max`. On platforms where `Int` is 64 bits this is about 25 quadrillion years in either direction. The exact limits for these calendars are available as `earliestDate` and `latestDate`.
+Calendars in this package conforming to `ArithmeticCalendar` support every Julian day number from `Int.min` to `Int.max`. On platforms where `Int` is 64 bits this is about 2.5 × 10<sup>16</sup> years in either direction. The exact limits for these calendars are available as `earliestDate` and `latestDate`.
 
 ## License
 

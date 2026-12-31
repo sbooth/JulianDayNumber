@@ -55,9 +55,6 @@
 ///
 /// The Hebrew calendar epoch in the Julian calendar is October 7, 3761 BCE.
 ///
-/// - Important: Converting a date to a Julian day number is a runtime error if the month doesn't exist in the year,
-///   for example month `13` in a common year. Use ``isValidDate(_:)`` to check dates from untrusted sources.
-///
 /// - SeeAlso: [Hebrew calendar](https://en.wikipedia.org/wiki/Hebrew_calendar)
 public struct HebrewCalendar: YearMonthDayCalendar {
 	/// The Julian day number of the epoch of the Hebrew calendar.
@@ -77,7 +74,7 @@ public struct HebrewCalendar: YearMonthDayCalendar {
 
 	/// The recurrence cycle of the Hebrew calendar is 689,472 years, 8,527,680 months, 35,975,351 weeks, or 251,827,457
 	/// days.
-	static let recurrenceCycle = (years: 689472, days: 251827457)
+	static let recurrenceCycle = (years: 689472, months: 8527680, days: 251827457)
 
 	/// Translates a year into the first recurrence cycle.
 	///
@@ -90,13 +87,44 @@ public struct HebrewCalendar: YearMonthDayCalendar {
 		return year == 0 ? (cycle - 1, recurrenceCycle.years) : (cycle, year)
 	}
 
+	/// Translates a year and month into the first recurrence cycle, carrying an out-of-range month into the year.
+	///
+	/// - Parameter Y: A year number.
+	/// - Parameter M: A month number.
+	///
+	/// - Returns: The number of cycles from the first recurrence cycle, the equivalent year from `1` to
+	///   `recurrenceCycle.years`, and the month.
+	private static func cycleYearAndMonth(year Y: Year, month M: Month) -> (cycle: Int, year: Year, month: Month) {
+		let (cycle, Y) = cycleAndYear(Y)
+
+		// Every year has at least twelve months
+		if M >= 1 && M <= 12 {
+			return (cycle, Y, M)
+		}
+
+		// Years have twelve or thirteen months so count the months from the start of the cycle
+		let (monthCycles, m) = M.flooredQuotientAndRemainder(dividingBy: recurrenceCycle.months)
+		let (carry, months) = (monthsPreceding(year: Y) + m - 1).flooredQuotientAndRemainder(dividingBy: recurrenceCycle.months)
+		let year = (19 * months + 252) / 235
+		return (cycle + monthCycles + carry, year, months - monthsPreceding(year: year) + 1)
+	}
+
+	/// Returns the number of months in the first recurrence cycle preceding the specified year.
+	///
+	/// - Parameter Y: A year number from `1` to `recurrenceCycle.years`.
+	///
+	/// - Returns: The number of months preceding the year.
+	private static func monthsPreceding(year Y: Year) -> Int {
+		(235 * Y - 234) / 19
+	}
+
 	public static func julianDayNumber(from date: DateType) -> JulianDayNumber {
-		var (cycle, Y) = cycleAndYear(date.year)
+		var (cycle, Y, M) = cycleYearAndMonth(year: date.year, month: date.month)
 
 		let a = firstDayOfTishrei(year: Y)
 		let b = firstDayOfTishrei(year: Y + 1)
 		let K = b - a - 352 - 27 * (((7 * Y + 13) % 19) / 12)
-		let J = a + A[K - 1][date.month - 1] + date.day - 1
+		let J = a + A[K - 1][M - 1] + date.day - 1
 
 		let (carry, day) = J.flooredQuotientAndRemainder(dividingBy: recurrenceCycle.days)
 		cycle += carry

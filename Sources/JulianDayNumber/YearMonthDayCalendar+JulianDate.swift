@@ -33,7 +33,7 @@ extension YearMonthDayCalendar {
 
 	/// Converts the specified year, month, day, hour, minute, and second to a Julian date and returns the result.
 	///
-	/// - Important: No validation checks are performed on the date values.
+	/// - Important: The date is not validated. Out-of-range months and days are carried over.
 	///
 	/// - Parameter Y: A year number.
 	/// - Parameter M: A month number.
@@ -49,7 +49,9 @@ extension YearMonthDayCalendar {
 
 	/// Converts the specified year, month, and decimal fractional day to a Julian date and returns the result.
 	///
-	/// - Important: No validation checks are performed on the date values.
+	/// - Important: The date is not validated. Out-of-range months and days are carried over.
+	///
+	/// - Precondition: `D` is finite and its integer part is representable as `Int`.
 	///
 	/// - Parameter Y: A year number.
 	/// - Parameter M: A month number.
@@ -66,6 +68,8 @@ extension YearMonthDayCalendar {
 	/// - Note: The time is not rounded and may be slightly earlier or later than the time used to create the Julian
 	///   date. For example, 10:20:00 may be returned as 10:19:59.99999. Round to the desired precision before
 	///   displaying the time.
+	///
+	/// - Precondition: `(julianDate + 0.5).rounded(.down)` is representable as `Int`.
 	///
 	/// - Parameter julianDate: A Julian date.
 	///

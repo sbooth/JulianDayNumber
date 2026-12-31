@@ -25,7 +25,13 @@ public protocol ArithmeticCalendar {
 
 	/// Converts a date to a Julian day number and returns the result.
 	///
-	/// - Important: No validation checks are performed on the date values.
+	/// - Important: The date is not validated. Out-of-range components are carried over, for example February 30 is
+	///   converted as March 1 or 2. Converting a date before ``earliestDate`` or after ``latestDate`` is a
+	///   runtime error.
+	///
+	///   For the calendars in this package a conversion always succeeds if the date is valid according to
+	///   ``isValidDate(_:)`` and within the limits, or if every component is in the closed interval `[-1e12, 1e12]`
+	///   on platforms where `Int` is 64 bits. Other conversions may fail at runtime.
 	///
 	/// - Parameter date: A date to convert.
 	///

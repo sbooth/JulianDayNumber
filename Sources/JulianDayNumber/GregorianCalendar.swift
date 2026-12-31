@@ -142,7 +142,7 @@ extension GregorianCalendar {
 
 	/// Returns the day of the week for the specified year, month, and day in the Gregorian calendar.
 	///
-	/// - Important: No validation checks are performed on the date values.
+	/// - Important: The date is not validated. Out-of-range months and days are carried over.
 	///
 	/// - Parameter Y: A year number.
 	/// - Parameter M: A month number.
@@ -150,7 +150,7 @@ extension GregorianCalendar {
 	///
 	/// - Returns: The day of the week for the specified year, month, and day.
 	public static func dayOfWeekFrom(year Y: Year, month M: Month, day D: Day) -> DayOfWeek {
-		var Y = Y
+		var (Y, M) = normalizedYearAndMonth(year: Y, month: M, monthsPerYear: numberOfMonthsInYear)
 
 		// Richards' algorithm is only valid for positive years.
 		if Y < 1 {
@@ -159,7 +159,7 @@ extension GregorianCalendar {
 
 		let a = (9 + M) % 12
 		let b = Y - a / 10
-		return 1 + (2 + D + (13 * a + 2) / 5 + b + b / 4 - b / 100 + b / 400) % 7
+		return 1 + (2 + D + (13 * a + 2) / 5 + b + b / 4 - b / 100 + b / 400).flooredRemainder(dividingBy: 7)
 	}
 
 	/// Returns the month and day of Easter in the specified year in the Gregorian calendar.

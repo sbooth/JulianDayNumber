@@ -78,12 +78,15 @@ public struct BabylonianCalendar: YearMonthDayCalendar {
 
 	/// Returns the number of days in the recurrence cycle preceding the specified month.
 	///
-	/// - Parameter n: A month of the cycle in the closed interval `[0, 39950]`, where `0` is the first month.
+	/// - Parameter n: A month relative to the start of the cycle, where `0` is the first month. Months outside the
+	///   cycle are carried over.
 	///
 	/// - Returns: The number of days in the cycle preceding the month.
 	private static func daysPreceding(monthOfCycle n: Int) -> Int {
 		// 850 months contain 25101 days, for a mean month of 29.530588 days
-		(25101 * n + 60) / 850
+		let days = 25101 * n + 60
+		// Round toward negative infinity for months before the start of the cycle
+		return (days < 0 ? days - 849 : days) / 850
 	}
 
 	/// Translates a year into the first recurrence cycle.
