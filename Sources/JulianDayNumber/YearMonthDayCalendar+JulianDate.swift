@@ -69,7 +69,7 @@ extension YearMonthDayCalendar {
 	///   date. For example, 10:20:00 may be returned as 10:19:59.99999. Round to the desired precision before
 	///   displaying the time.
 	///
-	/// - Precondition: `julianDate` is finite and its integer part is representable as `Int`.
+	/// - Precondition: `(julianDate + 0.5).rounded(.down)` is representable as `Int`.
 	///
 	/// - Parameter julianDate: A Julian date.
 	///
