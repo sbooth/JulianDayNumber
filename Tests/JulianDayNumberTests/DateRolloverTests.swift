@@ -156,6 +156,7 @@ import Testing
 	@Test func gregorian() {
 		#expect(GregorianCalendar.dayOfWeekFrom(year: 1990, month: 13, day: 1) == GregorianCalendar.dayOfWeekFrom(year: 1991, month: 1, day: 1))
 		#expect(GregorianCalendar.dayOfWeekFrom(year: 1990, month: 0, day: 1) == GregorianCalendar.dayOfWeekFrom(year: 1989, month: 12, day: 1))
+		#expect(GregorianCalendar.dayOfWeekFrom(year: 1, month: 1, day: -1000) == 2)
 	}
 
 	@Test func iso() {

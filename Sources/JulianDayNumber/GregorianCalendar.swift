@@ -159,7 +159,7 @@ extension GregorianCalendar {
 
 		let a = (9 + M) % 12
 		let b = Y - a / 10
-		return 1 + (2 + D + (13 * a + 2) / 5 + b + b / 4 - b / 100 + b / 400) % 7
+		return 1 + (2 + D + (13 * a + 2) / 5 + b + b / 4 - b / 100 + b / 400).flooredRemainder(dividingBy: 7)
 	}
 
 	/// Returns the month and day of Easter in the specified year in the Gregorian calendar.
