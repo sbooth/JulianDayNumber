@@ -118,11 +118,8 @@ public struct RevisedJulianCalendar: YearMonthDayCalendar {
 			return 0
 		}
 
-		if M == 2 {
-			return isLeapYear(Y) ? 29 : 28
-		} else {
-			return JulianCalendar.monthLengths[M - 1]
-		}
+		let days = JulianCalendar.monthLengths[M - 1]
+		return M == 2 && isLeapYear(Y) ? days + 1 : days
 	}
 }
 

@@ -63,7 +63,7 @@ public struct EgyptianCalendar: YearMonthDayCalendar {
 
 	/// The number of days in each month indexed from `0` (Thoth) to `11` (Mesore), with the 5 epagomenal days treated
 	/// as month `12`.
-	static let monthLengths = [ 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 5 ]
+	private static let monthLengths = [ 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 5 ]
 
 	/// Returns the number of days in the specified month in the Egyptian calendar.
 	///

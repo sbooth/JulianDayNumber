@@ -60,7 +60,7 @@ public struct EthiopianCalendar: YearMonthDayCalendar {
 	public static let numberOfMonthsInYear = 13
 
 	/// The number of days in each month indexed from `0` (Mäskäräm) to `12` (Ṗagume).
-	static let monthLengths = [ 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 5 ]
+	private static let monthLengths = [ 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 5 ]
 
 	/// Returns `true` if the specified year is a leap year in the Ethiopian calendar.
 	///
@@ -86,10 +86,7 @@ public struct EthiopianCalendar: YearMonthDayCalendar {
 			return 0
 		}
 
-		if M == 13 {
-			return isLeapYear(Y) ? 6 : 5
-		} else {
-			return monthLengths[M - 1]
-		}
+		let days = monthLengths[M - 1]
+		return M == 13 && isLeapYear(Y) ? days + 1 : days
 	}
 }

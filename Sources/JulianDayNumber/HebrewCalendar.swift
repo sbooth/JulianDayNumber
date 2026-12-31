@@ -177,7 +177,7 @@ public struct HebrewCalendar: YearMonthDayCalendar {
 	/// The number of days in each month for a year with characterization K.
 	///
 	/// The array is indexed first by `K - 1` and the resultant array by `M - 1`.
-	static let monthLengths = [
+	private static let monthLengths = [
 		// A deficient common year.
 		[ 30, 29, 29, 29, 30, 29, 30, 29, 30, 29, 30, 29 ],
 		// A regular common year.

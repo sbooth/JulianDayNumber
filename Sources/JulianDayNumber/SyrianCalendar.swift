@@ -58,7 +58,7 @@ public struct SyrianCalendar: YearMonthDayCalendar {
 	public static let numberOfMonthsInYear = 12
 
 	/// The number of days in each month indexed from `0` (October) to `11` (September).
-	static let monthLengths = [ 31, 30, 31, 31, 28, 31, 30, 31, 30, 31, 31, 30 ]
+	private static let monthLengths = [ 31, 30, 31, 31, 28, 31, 30, 31, 30, 31, 31, 30 ]
 
 	/// Returns `true` if the specified year is a leap year in the Syrian calendar.
 	///
@@ -84,10 +84,7 @@ public struct SyrianCalendar: YearMonthDayCalendar {
 			return 0
 		}
 
-		if M == 5 {
-			return isLeapYear(Y) ? 29 : 28
-		} else {
-			return monthLengths[M - 1]
-		}
+		let days = monthLengths[M - 1]
+		return M == 5 && isLeapYear(Y) ? days + 1 : days
 	}
 }
