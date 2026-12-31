@@ -6,9 +6,12 @@
 //
 
 /// A hybrid calendar that uses the Julian calendar for dates on or before October 4, 1582 and the Gregorian calendar
-/// for dates on or after October 15, 1582.
+/// for dates on or after October 15, 1582 (JDN 2299161).
 ///
 /// This calendar is commonly used in astronomy.
+///
+/// The dates from October 5 through October 14, 1582 do not exist in this calendar and are not valid. If converted to a
+/// Julian day number they are treated as dates in the Julian calendar.
 ///
 /// - Note: Many countries adopted the Gregorian calendar after 1582. Dates in the intervening years may not match the
 ///   dates used locally.
@@ -34,28 +37,13 @@ public struct JulianGregorianCalendar: YearMonthDayCalendar {
 	/// The year, month, and day of the first valid Gregorian calendar date in the Julian/Gregorian calendar.
 	public static let firstGregorianCalendarDate: DateType = (year: 1582, month: 10, day: 15)
 
-	/// Converts a date in the Julian/Gregorian calendar to a Julian day number.
-	///
-	/// Dates before October 15, 1582 are treated as dates in the Julian calendar while later dates are treated as dates
-	/// in the Gregorian calendar.
-	///
-	/// - Important: No validation checks are performed on the date values.
-	///
-	/// - Parameter date: A date to convert.
-	///
-	/// - Returns: The Julian day number corresponding to the specified date.
 	public static func julianDayNumber(from date: DateType) -> JulianDayNumber {
-		date < firstGregorianCalendarDate ? JulianCalendar.julianDayNumber(from: date) : GregorianCalendar.julianDayNumber(from: date)
+		// Carry the month first since the year determines which calendar applies
+		let (Y, M) = yearAndMonthFrom(year: date.year, month: date.month, monthsPerYear: numberOfMonthsInYear)
+		let date = (Y, M, date.day)
+		return date < firstGregorianCalendarDate ? JulianCalendar.julianDayNumber(from: date) : GregorianCalendar.julianDayNumber(from: date)
 	}
 
-	/// Converts a Julian day number to a date in the Julian/Gregorian calendar.
-	///
-	/// Julian day numbers less than 2299161 are treated as dates in the Julian calendar while equal or larger Julian
-	/// day numbers are treated as dates in the Gregorian calendar.
-	///
-	/// - Parameter J: A Julian day number.
-	///
-	/// - Returns: The date corresponding to the specified Julian day number.
 	public static func date(fromJulianDayNumber J: JulianDayNumber) -> DateType {
 		J < GregorianCalendar.effectiveJulianDayNumber ? JulianCalendar.date(fromJulianDayNumber: J): GregorianCalendar.date(fromJulianDayNumber: J)
 	}

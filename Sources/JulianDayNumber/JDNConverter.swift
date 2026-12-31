@@ -44,20 +44,21 @@ struct JDNConverter {
 
 	/// Converts a date to a Julian day number and returns the result.
 	///
-	/// - Important: No validation checks are performed on the date values.
+	/// Out-of-range months and days are carried over.
 	///
 	/// - Parameter date: A date to convert.
 	///
 	/// - Returns: The Julian day number corresponding to the specified date.
 	func julianDayNumber(from date: YearMonthDayCalendar.YearMonthDay) -> JulianDayNumber {
+		var (Y, M) = yearAndMonthFrom(year: date.year, month: date.month, monthsPerYear: n)
+
 		// Arithmetic upper limit
 		// `Y` values larger than this cause overflow when `e` is computed
-		let maxY = (.max / p) - y + (n - (date.month - m)) / n
+		let maxY = (.max / p) - y + (n - (M - m)) / n
 
 		// Algorithmic lower limit
 		let minY = 1 - y
 
-		var Y = date.year
 		var cycles = 0
 		var adjustment = TemporalTranslation.none
 
@@ -73,7 +74,7 @@ struct JDNConverter {
 			Y += cycles * r + r
 		}
 
-		let h = date.month - m
+		let h = M - m
 		let g = Y + y - (n - h) / n
 		let f = (h - 1 + n) % n
 		let e = (p * g + q) / r + date.day - 1 - j
