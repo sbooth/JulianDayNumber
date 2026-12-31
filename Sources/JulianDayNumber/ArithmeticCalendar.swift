@@ -31,7 +31,7 @@ public protocol ArithmeticCalendar {
 	///
 	///   For the calendars in this package a conversion always succeeds if the date is valid according to
 	///   ``isValidDate(_:)`` and within the limits, or if every component is in the closed interval `[-1e12, 1e12]`
-	///   on platforms where `Int` is 64 bits. Conversions outside this interval may fail at runtime.
+	///   on platforms where `Int` is 64 bits. Other conversions may fail at runtime.
 	///
 	/// - Parameter date: A date to convert.
 	///
