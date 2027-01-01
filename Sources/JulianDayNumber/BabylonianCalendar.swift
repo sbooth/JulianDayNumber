@@ -47,7 +47,8 @@
 /// | 12 | Addāru |
 /// | 13 | Addāru II |
 ///
-/// In year 18 of the cycle the additional month is a second Ulūlu.
+/// In year 18 of the cycle the additional month is a second Ulūlu. The first cycle begins with year 1, so these are years
+/// 18, 37, 56, and so on.
 ///
 /// | Month | Name |
 /// | ---: | --- |
