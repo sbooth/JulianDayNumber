@@ -5,10 +5,13 @@
 // Part of https://github.com/sbooth/JulianDayNumber
 //
 
-/// The Babylonian calendar is a lunisolar calendar with 12 months in the year plus an additional month in certain
-/// years.
+/// The Babylonian calendar is a lunisolar calendar with either 354, 355, 383, or 384 days in the year.
 ///
-/// The year consists of twelve or thirteen months having 29 or 30 days each.
+/// A common year has 354 or 355 days. A leap year has 383 or 384 days.
+///
+/// The number of days in a month follows the lunar phases. Any month may have 29 or 30 days depending on the year.
+///
+/// Common years consist of twelve months.
 ///
 /// | Month | Name |
 /// | ---: | --- |
@@ -25,8 +28,43 @@
 /// | 11 | Šabāṭu |
 /// | 12 | Addāru |
 ///
-/// In leap years month `13` is a second Addāru, except in year 18 of the cycle of 19 years when month `7` is a second
-/// Ulūlu and the following months are numbered from `8` to `13`.
+/// Leap years consist of thirteen months. The additional month is a second Addāru in six of the seven leap years in the
+/// cycle of 19 years.
+///
+/// | Month | Name |
+/// | ---: | --- |
+/// | 1 | Nīsannu |
+/// | 2 | Ayyāru |
+/// | 3 | Sīmannu |
+/// | 4 | Duʾūzu |
+/// | 5 | Abu |
+/// | 6 | Ulūlu |
+/// | 7 | Tašrītu |
+/// | 8 | Araḫsamna |
+/// | 9 | Kislīmu |
+/// | 10 | Ṭebētu |
+/// | 11 | Šabāṭu |
+/// | 12 | Addāru |
+/// | 13 | Addāru II |
+///
+/// In year 18 of the cycle the additional month is a second Ulūlu. The first cycle begins with year 1, so these are years
+/// 18, 37, 56, and so on.
+///
+/// | Month | Name |
+/// | ---: | --- |
+/// | 1 | Nīsannu |
+/// | 2 | Ayyāru |
+/// | 3 | Sīmannu |
+/// | 4 | Duʾūzu |
+/// | 5 | Abu |
+/// | 6 | Ulūlu |
+/// | 7 | Ulūlu II |
+/// | 8 | Tašrītu |
+/// | 9 | Araḫsamna |
+/// | 10 | Kislīmu |
+/// | 11 | Ṭebētu |
+/// | 12 | Šabāṭu |
+/// | 13 | Addāru |
 ///
 /// The true Babylonian calendar has no arithmetic rule for the length of a month. A month begins on the evening when
 /// the new crescent Moon is first visible. This implementation is an arithmetic calendar that approximates the lunar
