@@ -89,8 +89,9 @@ public struct HebrewCalendar: YearMonthDayCalendar {
 
 	/// Translates a year and month into the first recurrence cycle, carrying an out-of-range month into the year.
 	///
-	/// - Parameter Y: A year number.
-	/// - Parameter M: A month number.
+	/// - Parameters:
+	///   - Y: A year number.
+	///   - M: A month number.
 	///
 	/// - Returns: The number of cycles from the first recurrence cycle, the equivalent year from `1` to
 	///   `recurrenceCycle.years`, and the month.

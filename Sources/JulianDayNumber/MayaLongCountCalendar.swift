@@ -148,8 +148,9 @@ extension MayaLongCountCalendar {
 	///
 	/// The Lord of the Night at the long count epoch was G9.
 	///
-	/// - Parameter uinal: A uinal number.
-	/// - Parameter kin: A kin number.
+	/// - Parameters:
+	///   - uinal: A uinal number.
+	///   - kin: A kin number.
 	///
 	/// - Returns: The Lord of the Night corresponding to the specified uinal and kin.
 	public static func lordOfTheNightFrom(uinal: Uinal, kin: Kin) -> Int {

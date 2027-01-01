@@ -103,9 +103,10 @@ public struct ISOCalendar: ArithmeticCalendar {
 
 	/// Returns the ISO week date for the specified year, month, and day.
 	///
-	/// - Parameter Y: A Gregorian year number.
-	/// - Parameter M: A month number.
-	/// - Parameter D: A day number.
+	/// - Parameters:
+	///   - Y: A Gregorian year number.
+	///   - M: A month number.
+	///   - D: A day number.
 	///
 	/// - Returns: The ISO week date corresponding to the specified year, month, and day.
 	public static func isoDateFrom(year Y: Int, month M: Int, day D: Int) -> (year: Year, week: WeekNumber, weekday: WeekdayNumber) {
@@ -117,9 +118,10 @@ public struct ISOCalendar: ArithmeticCalendar {
 
 	/// Returns the date for the specified year, ISO week number, and ISO weekday number.
 	///
-	/// - Parameter Y: A Gregorian year number.
-	/// - Parameter week: An ISO week number.
-	/// - Parameter weekday: An ISO weekday number.
+	/// - Parameters:
+	///   - Y: A Gregorian year number.
+	///   - week: An ISO week number.
+	///   - weekday: An ISO weekday number.
 	///
 	/// - Returns: The date corresponding to the specified Gregorian year, ISO week number, and ISO weekday number.
 	public static func dateFromISO(year Y: Year, week: WeekNumber, weekday: WeekdayNumber) -> (year: Int, month: Int, day: Int) {

@@ -70,8 +70,9 @@ extension ArithmeticCalendar {
 extension ArithmeticCalendar {
 	/// Converts the specified date to a date in another calendar.
 	///
-	/// - Parameter date: A date to convert.
-	/// - Parameter calendar: The calendar to use for conversion.
+	/// - Parameters:
+	///   - date: A date to convert.
+	///   - calendar: The calendar to use for conversion.
 	///
 	/// - Returns: The specified date converted to a date in the specified calendar.
 	public static func convert<C>(_ date: DateType, to calendar: C.Type) -> C.DateType where C: ArithmeticCalendar {

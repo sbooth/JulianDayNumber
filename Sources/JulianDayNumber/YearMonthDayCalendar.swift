@@ -42,8 +42,9 @@ public protocol YearMonthDayCalendar: ArithmeticCalendar where DateType == YearM
 	/// Returns the number of days in the specified month and year or zero if the month number
 	/// or year number is invalid or they form an invalid combination.
 	///
-	/// - Parameter M: A month number.
-	/// - Parameter Y: A year number.
+	/// - Parameters:
+	///   - M: A month number.
+	///   - Y: A year number.
 	///
 	/// - Returns: The number of days in the specified month and year.
 	static func numberOfDaysIn(month M: Month, year Y: Year) -> Int
@@ -58,9 +59,10 @@ extension YearMonthDayCalendar {
 
 	/// Returns `true` if the specified year, month, and day form a valid date.
 	///
-	/// - Parameter Y: A year number.
-	/// - Parameter M: A month number.
-	/// - Parameter D: A day number.
+	/// - Parameters:
+	///   - Y: A year number.
+	///   - M: A month number.
+	///   - D: A day number.
 	///
 	/// - Returns: `true` if the specified date is valid.
 	public static func isValidDate(year Y: Year, month M: Month, day D: Day) -> Bool {
@@ -71,9 +73,10 @@ extension YearMonthDayCalendar {
 extension YearMonthDayCalendar {
 	/// Converts a year, month, and day to a Julian day number and returns the result.
 	///
-	/// - Parameter Y: A year number.
-	/// - Parameter M: A month number.
-	/// - Parameter D: A day number.
+	/// - Parameters:
+	///   - Y: A year number.
+	///   - M: A month number.
+	///   - D: A day number.
 	///
 	/// - Returns: The Julian day number corresponding to the specified year, month, and day.
 	public static func julianDayNumberFrom(year Y: Year, month M: Month, day D: Day) -> JulianDayNumber {
@@ -85,9 +88,10 @@ extension YearMonthDayCalendar {
 
 	/// Converts a year, month, and day to an ordinal day and returns the result.
 	///
-	/// - Parameter Y: A year number.
-	/// - Parameter M: A month number.
-	/// - Parameter D: A day number.
+	/// - Parameters:
+	///   - Y: A year number.
+	///   - M: A month number.
+	///   - D: A day number.
 	///
 	/// - Returns: The ordinal day corresponding to the specified year, month, and day.
 	public static func ordinalDayFrom(year Y: Year, month M: Month, day D: Day) -> OrdinalDay {
@@ -96,8 +100,9 @@ extension YearMonthDayCalendar {
 
 	/// Converts a year and ordinal day to a year, month, and day and returns the result.
 	///
-	/// - Parameter Y: A year number.
-	/// - Parameter N: An ordinal day number.
+	/// - Parameters:
+	///   - Y: A year number.
+	///   - N: An ordinal day number.
 	///
 	/// - Returns: The year, month, and day corresponding to the specified year and ordinal day.
 	public static func dateFrom(year Y: Year, ordinalDay N: OrdinalDay) -> DateType {
@@ -108,10 +113,11 @@ extension YearMonthDayCalendar {
 extension YearMonthDayCalendar {
 	/// Converts the specified date to a date in another calendar.
 	///
-	/// - Parameter Y: A year number.
-	/// - Parameter M: A month number.
-	/// - Parameter D: A day number.
-	/// - Parameter calendar: The calendar to use for conversion.
+	/// - Parameters:
+	///   - Y: A year number.
+	///   - M: A month number.
+	///   - D: A day number.
+	///   - calendar: The calendar to use for conversion.
 	///
 	/// - Returns: The specified date converted to a date in the specified calendar.
 	public static func convert<C>(year Y: Year, month M: Month, day D: Day, to calendar: C.Type) -> C.DateType where C: ArithmeticCalendar {
@@ -123,9 +129,10 @@ extension YearMonthDayCalendar {
 
 /// Carries an out-of-range month number into the year and returns the result.
 ///
-/// - Parameter Y: A year number.
-/// - Parameter M: A month number.
-/// - Parameter n: The number of months in every year.
+/// - Parameters:
+///   - Y: A year number.
+///   - M: A month number.
+///   - n: The number of months in every year.
 ///
 /// - Returns: The equivalent year and month, with the month in the closed interval `[1, n]`.
 @inline(__always)

@@ -131,8 +131,9 @@ struct JDNConverter {
 	///
 	/// Unlike `J + count * p`, this only overflows if the result itself isn't representable.
 	///
-	/// - Parameter J: A Julian day number.
-	/// - Parameter count: The number of intercalation cycles, which may be negative.
+	/// - Parameters:
+	///   - J: A Julian day number.
+	///   - count: The number of intercalation cycles, which may be negative.
 	///
 	/// - Returns: The translated Julian day number.
 	private func translate(_ J: JulianDayNumber, byCycles count: Int) -> JulianDayNumber {

@@ -141,9 +141,10 @@ extension GregorianCalendar {
 	///
 	/// - Important: The date is not validated. Out-of-range months and days are carried over.
 	///
-	/// - Parameter Y: A year number.
-	/// - Parameter M: A month number.
-	/// - Parameter D: A day number.
+	/// - Parameters:
+	///   - Y: A year number.
+	///   - M: A month number.
+	///   - D: A day number.
 	///
 	/// - Returns: The day of the week for the specified year, month, and day.
 	public static func dayOfWeekFrom(year Y: Year, month M: Month, day D: Day) -> DayOfWeek {
