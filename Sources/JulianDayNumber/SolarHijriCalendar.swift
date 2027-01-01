@@ -111,8 +111,9 @@ public struct SolarHijriCalendar: YearMonthDayCalendar {
 
 	/// Returns `true` if a sorted array contains the specified year.
 	///
-	/// - Parameter Y: A year number.
-	/// - Parameter years: An array of year numbers in ascending order.
+	/// - Parameters:
+	///   - Y: A year number.
+	///   - years: An array of year numbers in ascending order.
 	///
 	/// - Returns: `true` if `years` contains `Y`.
 	private static func contains(_ Y: Year, in years: [Year]) -> Bool {

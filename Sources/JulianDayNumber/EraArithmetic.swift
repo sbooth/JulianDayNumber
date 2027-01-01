@@ -23,8 +23,9 @@ struct EraArithmetic {
 
 	/// Returns the era, the year of the era, and the March-based month for a year and month.
 	///
-	/// - Parameter Y: A year number.
-	/// - Parameter M: A month number.
+	/// - Parameters:
+	///   - Y: A year number.
+	///   - M: A month number.
 	///
 	/// - Returns: The era, the year of the era in the half-open interval `[0, years)`, and the month in the half-open
 	///   interval `[0, 12)`, where `0` is March.
@@ -39,9 +40,10 @@ struct EraArithmetic {
 
 	/// Returns the Julian day number for a day of a month in an era.
 	///
-	/// - Parameter era: An era.
-	/// - Parameter doe: The day of the era of the first day of the month, where `0` is the first day of the era.
-	/// - Parameter D: A day number.
+	/// - Parameters:
+	///   - era: An era.
+	///   - doe: The day of the era of the first day of the month, where `0` is the first day of the era.
+	///   - D: A day number.
 	///
 	/// - Returns: The Julian day number of the day.
 	@inline(__always)
@@ -66,9 +68,10 @@ struct EraArithmetic {
 
 	/// Returns the date for a day of a year of an era.
 	///
-	/// - Parameter era: An era.
-	/// - Parameter yoe: A year of the era in the half-open interval `[0, years)`.
-	/// - Parameter doy: A day of the year in the closed interval `[0, 365]`, where `0` is March 1.
+	/// - Parameters:
+	///   - era: An era.
+	///   - yoe: A year of the era in the half-open interval `[0, years)`.
+	///   - doy: A day of the year in the closed interval `[0, 365]`, where `0` is March 1.
 	///
 	/// - Returns: The year, month, and day of the date.
 	@inline(__always)

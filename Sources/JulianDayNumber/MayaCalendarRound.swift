@@ -120,8 +120,9 @@ public struct MayaCalendarRound {
 
 	/// Returns the most recent Julian day number before the specified Julian day number having the specified date.
 	///
-	/// - Parameter date: A Calendar Round date.
-	/// - Parameter J0: A Julian day number to anchor the search.
+	/// - Parameters:
+	///   - date: A Calendar Round date.
+	///   - J0: A Julian day number to anchor the search.
 	///
 	/// - Returns: The most recent Julian day number before the specified Julian day number having the specified date or
 	///   `nil` if the date is invalid or the result is not representable.
@@ -138,8 +139,9 @@ public struct MayaCalendarRound {
 
 	/// Returns the first Julian day number on or after the specified Julian day number having the specified date.
 	///
-	/// - Parameter date: A Calendar Round date.
-	/// - Parameter J0: A Julian day number to anchor the search.
+	/// - Parameters:
+	///   - date: A Calendar Round date.
+	///   - J0: A Julian day number to anchor the search.
 	///
 	/// - Returns: The first Julian day number on or after the specified Julian day number having the specified date or
 	///   `nil` if the date is invalid or the result is not representable.

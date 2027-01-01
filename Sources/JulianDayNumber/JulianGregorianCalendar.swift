@@ -103,8 +103,9 @@ public struct JulianGregorianCalendar: YearMonthDayCalendar {
 
 	/// Returns the number of days in the specified month and year in the Julian/Gregorian calendar.
 	///
-	/// - Parameter M: A month number.
-	/// - Parameter Y: A year number.
+	/// - Parameters:
+	///   - M: A month number.
+	///   - Y: A year number.
 	///
 	/// - Note: This function accounts for the Julian to Gregorian calendar changeover.
 	///

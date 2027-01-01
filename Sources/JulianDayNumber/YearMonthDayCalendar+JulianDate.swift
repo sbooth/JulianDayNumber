@@ -35,12 +35,13 @@ extension YearMonthDayCalendar {
 	///
 	/// - Important: The date is not validated. Out-of-range months and days are carried over.
 	///
-	/// - Parameter Y: A year number.
-	/// - Parameter M: A month number.
-	/// - Parameter D: A day number.
-	/// - Parameter h: An hour number on the half-open interval `[0, 24)`.
-	/// - Parameter m: A minute number on the half-open interval `[0, 60)`.
-	/// - Parameter s: A second number on the half-open interval `[0, 60)`.
+	/// - Parameters:
+	///   - Y: A year number.
+	///   - M: A month number.
+	///   - D: A day number.
+	///   - h: An hour number on the half-open interval `[0, 24)`.
+	///   - m: A minute number on the half-open interval `[0, 60)`.
+	///   - s: A second number on the half-open interval `[0, 60)`.
 	///
 	/// - Returns: The Julian date corresponding to the specified year, month, day, hour, minute, and second.
 	public static func julianDateFrom(year Y: Year, month M: Month, day D: Day, hour h: Hour = 0, minute m: Minute = 0, second s: Second = 0) -> JulianDate {
@@ -53,9 +54,10 @@ extension YearMonthDayCalendar {
 	///
 	/// - Precondition: `D` is finite and its integer part is representable as `Int`.
 	///
-	/// - Parameter Y: A year number.
-	/// - Parameter M: A month number.
-	/// - Parameter D: A decimal fractional day number.
+	/// - Parameters:
+	///   - Y: A year number.
+	///   - M: A month number.
+	///   - D: A decimal fractional day number.
 	///
 	/// - Returns: The Julian date corresponding to the specified year, month, and decimal day.
 	public static func julianDateFrom(year Y: Year, month M: Month, day D: FractionalDay) -> JulianDate {
@@ -93,9 +95,10 @@ extension YearMonthDayCalendar {
 ///
 /// This function assumes a day is exactly 24 hours, an hour is exactly 60 minutes, and a minute is exactly 60 seconds.
 ///
-/// - Parameter h: An hour number on the half-open interval `[0, 24)`.
-/// - Parameter m: A minute number on the half-open interval `[0, 60)`.
-/// - Parameter s: A second number on the half-open interval `[0, 60)`.
+/// - Parameters:
+///   - h: An hour number on the half-open interval `[0, 24)`.
+///   - m: A minute number on the half-open interval `[0, 60)`.
+///   - s: A second number on the half-open interval `[0, 60)`.
 ///
 /// - Returns: The decimal fractional day for the specified hour, minute, and second.
 func fractionalDayFrom(hour h: YearMonthDayCalendar.Hour, minute m: YearMonthDayCalendar.Minute, second s: YearMonthDayCalendar.Second) -> YearMonthDayCalendar.FractionalDay {
