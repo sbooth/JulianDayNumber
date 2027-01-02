@@ -9,10 +9,10 @@ import Foundation
 
 /// The Julian date in UTC corresponding to Foundation's reference date.
 /// - Note: The reference date is 2001-01-01 00:00:00 UTC.
-let referenceJD_UTC: JulianDate = 2451910.5
+private let referenceJD_UTC: JulianDate = 2451910.5
 /// The number of seconds between the reference date and epoch J2000.
 /// - Note: The J2000 epoch is 2000-01-01 11:58:55.816 UTC.
-let j2000TimeIntervalSinceReferenceDate: TimeInterval = -31579264.184
+private let j2000TimeIntervalSinceReferenceDate: TimeInterval = -31579264.184
 
 extension Date {
 	/// The Julian date in UTC corresponding to the date value.

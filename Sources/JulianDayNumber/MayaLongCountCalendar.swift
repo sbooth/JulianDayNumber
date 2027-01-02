@@ -133,13 +133,13 @@ public struct MayaLongCountCalendar: ArithmeticCalendar {
 // Maya long count cycle lengths
 
 /// One uinal is composed of 20 kin.
-let kinPerUinal = 20
+private let kinPerUinal = 20
 /// One tun is composed of 18 uinal.
-let uinalPerTun = 18
+private let uinalPerTun = 18
 /// One katun is composed of 20 tun.
-let tunPerKatun = 20
+private let tunPerKatun = 20
 /// One baktun is composed of 20 katun.
-let katunPerBaktun = 20
+private let katunPerBaktun = 20
 
 extension MayaLongCountCalendar {
 	/// Returns the Lord of the Night for a given uinal and kin.
