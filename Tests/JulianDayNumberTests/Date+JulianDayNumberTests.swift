@@ -34,6 +34,26 @@ import Foundation
 		}
 	}
 
+	@Test func exactInterval() throws {
+		let beijing = try #require(TimeZone(secondsFromGMT: 8 * 3600))
+		let newYork = try #require(TimeZone(secondsFromGMT: -5 * 3600))
+
+		// Every Julian day number is in the interval on platforms where `Int` is 32 bits
+		let limit = Int(exactly: 1e11) ?? .max
+		for J in [-limit, 1 - limit, limit - 1, limit] {
+			let midnight = Date(julianDayNumber: J)
+			#expect(midnight.julianDayNumber == J)
+			#expect(midnight.addingTimeInterval(86399).julianDayNumber == J)
+			#expect(midnight.addingTimeInterval(-1).julianDayNumber == J - 1)
+
+			// Midnight and the preceding second in each time zone
+			#expect(midnight.addingTimeInterval(-8 * 3600).julianDayNumber(in: beijing) == J)
+			#expect(midnight.addingTimeInterval(-8 * 3600 - 1).julianDayNumber(in: beijing) == J - 1)
+			#expect(midnight.addingTimeInterval(5 * 3600).julianDayNumber(in: newYork) == J)
+			#expect(midnight.addingTimeInterval(5 * 3600 - 1).julianDayNumber(in: newYork) == J - 1)
+		}
+	}
+
 	@Test func lowerLimit() {
 		// The number of days from the reference date to these days is less than `Int.min`
 		#expect(Date(julianDayNumber: .min).julianDayNumber == .min)

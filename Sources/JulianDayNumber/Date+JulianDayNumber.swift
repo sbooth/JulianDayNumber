@@ -17,7 +17,9 @@ extension Date {
 	/// - Note: Days begin at midnight, as they do when converting calendar dates. This is not the integer part of
 	///   ``julianDate``, which increases at noon.
 	///
-	/// - Precondition: The day is representable as `Int`.
+	/// - Important: The result is exact for Julian day numbers in the closed interval `[-1e11, 1e11]`, which is about
+	///   274 million years in either direction. Outside this interval a date value can't represent every second and
+	///   the result may be a different day. A day that is not representable as `Int` is a runtime error.
 	///
 	/// - SeeAlso: ``julianDayNumber(in:)``
 	public var julianDayNumber: JulianDayNumber {
@@ -35,7 +37,9 @@ extension Date {
 	/// - Note: Days begin at midnight, including in calendars where they traditionally begin at another time such as
 	///   sunset.
 	///
-	/// - Precondition: The day is representable as `Int`.
+	/// - Important: The result is exact for Julian day numbers in the closed interval `[-1e11, 1e11]`, which is about
+	///   274 million years in either direction. Outside this interval a date value can't represent every second and
+	///   the result may be a different day. A day that is not representable as `Int` is a runtime error.
 	///
 	/// - Parameter timeZone: A time zone.
 	///
@@ -59,6 +63,9 @@ extension Date {
 	/// Creates a date value initialized to 00:00:00 UTC on the day with the specified Julian day number.
 	///
 	/// - Note: This is 12 hours before the date value created using the same number as a Julian date, which is noon.
+	///
+	/// - Important: The date value is exact for Julian day numbers in the closed interval `[-1e11, 1e11]`. Outside this
+	///   interval the date value may be on a different day.
 	///
 	/// - Parameter J: A Julian day number.
 	public init(julianDayNumber J: JulianDayNumber) {
