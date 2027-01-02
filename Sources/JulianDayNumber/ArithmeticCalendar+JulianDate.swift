@@ -19,7 +19,8 @@ extension ArithmeticCalendar {
 	///
 	/// - SeeAlso: ``dateAndDayFraction(fromJulianDate:)``
 	public static func julianDate(from date: DateType, dayFraction: Double = 0) -> JulianDate {
-		Double(julianDayNumber(from: date)) - 0.5 + dayFraction
+		// Combining the fractions first avoids rounding twice
+		Double(julianDayNumber(from: date)) + (dayFraction - 0.5)
 	}
 
 	/// Converts a Julian date to a date and a fraction of a day and returns the result.

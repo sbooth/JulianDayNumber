@@ -60,12 +60,18 @@ import Testing
 	}
 
 	@Test func largeJulianDates() {
-		// Julian dates this large are whole numbers, and adding 0.5 rounds to the next day when they are odd
+		// Julian dates this large are whole numbers, and adding or subtracting 0.5 rounds to another day when they are odd
 		for julianDate in [0x1p52 + 1, -0x1p52 - 1] {
 			guard let J = Int(exactly: julianDate) else { continue }
 			let (date, dayFraction) = GregorianCalendar.dateAndDayFraction(fromJulianDate: julianDate)
 			#expect(date == GregorianCalendar.date(fromJulianDayNumber: J))
 			#expect(dayFraction == 0.5)
+			#expect(GregorianCalendar.julianDate(from: date, dayFraction: dayFraction) == julianDate)
+
+			let (Y, M, D, h, m, s) = GregorianCalendar.dateAndTimeFromJulianDate(julianDate)
+			#expect((Y, M, D, h, m, s) == (date.year, date.month, date.day, 12, 0, 0))
+			#expect(GregorianCalendar.julianDateFrom(year: Y, month: M, day: D, hour: h, minute: m, second: s) == julianDate)
+			#expect(GregorianCalendar.julianDateFrom(year: Y, month: M, day: Double(D) + 0.5) == julianDate)
 		}
 	}
 

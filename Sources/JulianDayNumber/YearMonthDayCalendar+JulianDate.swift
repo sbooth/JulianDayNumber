@@ -62,7 +62,8 @@ extension YearMonthDayCalendar {
 	/// - Returns: The Julian date corresponding to the specified year, month, and decimal day.
 	public static func julianDateFrom(year Y: Year, month M: Month, day D: FractionalDay) -> JulianDate {
 		let (day, dayFraction) = modf(D)
-		return Double(julianDayNumberFrom(year: Y, month: M, day: Int(day))) - 0.5 + dayFraction
+		// Combining the fractions first avoids rounding twice
+		return Double(julianDayNumberFrom(year: Y, month: M, day: Int(day))) + (dayFraction - 0.5)
 	}
 
 	/// Converts the specified Julian date to a year, month, day, hour, minute, and second and returns the result.
