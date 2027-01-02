@@ -45,7 +45,7 @@ extension YearMonthDayCalendar {
 	///
 	/// - Returns: The Julian date corresponding to the specified year, month, day, hour, minute, and second.
 	public static func julianDateFrom(year Y: Year, month M: Month, day D: Day, hour h: Hour = 0, minute m: Minute = 0, second s: Second = 0) -> JulianDate {
-		julianDateFrom(year: Y, month: M, day: Double(D) + fractionalDayFrom(hour: h, minute: m, second: s))
+		julianDateFrom(year: Y, month: M, day: Double(D) + dayFractionFrom(hour: h, minute: m, second: s))
 	}
 
 	/// Converts the specified year, month, and decimal fractional day to a Julian date and returns the result.
@@ -79,14 +79,14 @@ extension YearMonthDayCalendar {
 	/// - Returns: The year, month, day, hour, minute, and second corresponding to the specified Julian date.
 	public static func dateAndTimeFromJulianDate(_ julianDate: JulianDate) -> (year: Year, month: Month, day: Day, hour: Hour, minute: Minute, second: Second) {
 		let ((Y, M, D), dayFraction) = dateAndDayFraction(fromJulianDate: julianDate)
-		let (h, m, s) = timeFromFractionalDay(dayFraction)
+		let (h, m, s) = timeFromDayFraction(dayFraction)
 		return (Y, M, D, h, m, s)
 	}
 }
 
 // MARK: - Internal Functions
 
-/// Converts an hour, minute, and second to a decimal fractional day and returns the result.
+/// Converts an hour, minute, and second to a day fraction in the half-open interval `[0, 1)` and returns the result.
 ///
 /// This function assumes a day is exactly 24 hours, an hour is exactly 60 minutes, and a minute is exactly 60 seconds.
 ///
@@ -95,20 +95,20 @@ extension YearMonthDayCalendar {
 ///   - m: A minute number on the half-open interval `[0, 60)`.
 ///   - s: A second number on the half-open interval `[0, 60)`.
 ///
-/// - Returns: The decimal fractional day for the specified hour, minute, and second.
-func fractionalDayFrom(hour h: YearMonthDayCalendar.Hour, minute m: YearMonthDayCalendar.Minute, second s: YearMonthDayCalendar.Second) -> YearMonthDayCalendar.FractionalDay {
+/// - Returns: The day fraction for the specified hour, minute, and second.
+func dayFractionFrom(hour h: YearMonthDayCalendar.Hour, minute m: YearMonthDayCalendar.Minute, second s: YearMonthDayCalendar.Second) -> Double {
 	(Double(h) / 24) + (Double(m) / 1440) + (s / 86400)
 }
 
-/// Converts a decimal fractional day to an hour, minute, and second and returns the result.
+/// Converts a day fraction to an hour, minute, and second and returns the result.
 ///
 /// This function assumes a day is exactly 24 hours, an hour is exactly 60 minutes, and a minute is exactly 60 seconds.
 ///
-/// - Parameter fractionalDay: A decimal fractional day in the half-open interval `[0,1)`.
+/// - Parameter dayFraction: A day fraction in the half-open interval `[0, 1)`.
 ///
-/// - Returns: The hour, minute, and second for the specified decimal fractional day.
-func timeFromFractionalDay(_ fractionalDay: YearMonthDayCalendar.FractionalDay) -> (hour: YearMonthDayCalendar.Hour, minute: YearMonthDayCalendar.Minute, second: YearMonthDayCalendar.Second) {
-	let (hour, hourFraction) = modf(fractionalDay * 24)
+/// - Returns: The hour, minute, and second for the specified day fraction.
+func timeFromDayFraction(_ dayFraction: Double) -> (hour: YearMonthDayCalendar.Hour, minute: YearMonthDayCalendar.Minute, second: YearMonthDayCalendar.Second) {
+	let (hour, hourFraction) = modf(dayFraction * 24)
 	let (minute, minuteFraction) = modf(hourFraction * 60)
 	let second = minuteFraction * 60
 	return (Int(hour), Int(minute), second)
