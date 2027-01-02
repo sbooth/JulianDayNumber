@@ -39,6 +39,7 @@ import Testing
 		testLimits(JulianGregorianCalendar.self)
 		testLimits(BabylonianCalendar.self)
 		testLimits(BahaiCalendar.self)
+		testLimits(ChineseCalendar.self)
 		testLimits(CopticCalendar.self)
 		testLimits(EgyptianCalendar.self)
 		testLimits(EthiopianCalendar.self)

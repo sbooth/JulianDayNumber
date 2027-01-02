@@ -65,6 +65,21 @@ import Testing
 		testCalendar(BahaiCalendar.self)
 	}
 
+	@Test func chinese() {
+		for year in minYear...maxYear {
+			for month in ChineseCalendarTests.months(inYear: year) {
+				for day in 1...ChineseCalendar.numberOfDaysIn(month: month, year: year) {
+					let jdn = ChineseCalendar.julianDayNumber(from: (year, month, day))
+					let date = ChineseCalendar.date(fromJulianDayNumber: jdn)
+					if date != (year, month, day) {
+						Issue.record("Expected \((year, month, day)), got \(date) for JDN \(jdn)")
+						return
+					}
+				}
+			}
+		}
+	}
+
 	@Test func coptic() {
 		testCalendar(CopticCalendar.self)
 	}
