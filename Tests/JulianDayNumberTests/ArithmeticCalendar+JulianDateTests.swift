@@ -53,7 +53,7 @@ import Testing
 		}
 
 		// Adding 0.5 to this Julian date rounds to 1
-		let (Y, M, D, h, m, s) = GregorianCalendar.dateAndTimeFromJulianDate(0.5.nextDown)
+		let (Y, M, D, h, m, s) = GregorianCalendar.dateAndTime(fromJulianDate: 0.5.nextDown)
 		#expect((Y, M, D) == GregorianCalendar.date(fromJulianDayNumber: 0))
 		#expect((h, m) == (23, 59))
 		#expect(s > 59.999 && s < 60)
@@ -68,7 +68,7 @@ import Testing
 			#expect(dayFraction == 0.5)
 			#expect(GregorianCalendar.julianDate(from: date, dayFraction: dayFraction) == julianDate)
 
-			let (Y, M, D, h, m, s) = GregorianCalendar.dateAndTimeFromJulianDate(julianDate)
+			let (Y, M, D, h, m, s) = GregorianCalendar.dateAndTime(fromJulianDate: julianDate)
 			#expect((Y, M, D, h, m, s) == (date.year, date.month, date.day, 12, 0, 0))
 			#expect(GregorianCalendar.julianDateFrom(year: Y, month: M, day: D, hour: h, minute: m, second: s) == julianDate)
 			#expect(GregorianCalendar.julianDateFrom(year: Y, month: M, day: Double(D) + 0.5) == julianDate)
@@ -78,7 +78,7 @@ import Testing
 	@Test func yearMonthDay() {
 		for julianDate in stride(from: -2_000_000.3, through: 4_000_000, by: 997.13) {
 			let (date, dayFraction) = GregorianCalendar.dateAndDayFraction(fromJulianDate: julianDate)
-			let (Y, M, D, h, m, s) = GregorianCalendar.dateAndTimeFromJulianDate(julianDate)
+			let (Y, M, D, h, m, s) = GregorianCalendar.dateAndTime(fromJulianDate: julianDate)
 			#expect(date == (Y, M, D))
 			#expect(abs(dayFraction * 86400 - (Double(h * 3600 + m * 60) + s)) < 1e-6)
 			#expect(GregorianCalendar.julianDate(from: date, dayFraction: dayFraction) == julianDate)

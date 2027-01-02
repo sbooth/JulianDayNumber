@@ -237,12 +237,12 @@ import Testing
 		#expect(HebrewCalendar.julianDateFrom(year: 99999, month: 12, day: 29) == 36872291.5)
 		#expect(HebrewCalendar.julianDateFrom(year: 999999, month: 12, day: 29) == 365594433.5)
 
-		#expect(HebrewCalendar.dateAndTimeFromJulianDate(-364898823.5) == (-999999, 1, 1, 0, 0, 0))
-		#expect(HebrewCalendar.dateAndTimeFromJulianDate(-36176711.5) == (-99999, 1, 1, 0, 0, 0))
-		#expect(HebrewCalendar.dateAndTimeFromJulianDate(-3304494.5) == (-9999, 1, 1, 0, 0, 0))
-		#expect(HebrewCalendar.dateAndTimeFromJulianDate(4000074.5) == (9999, 12, 29, 0, 0, 0))
-		#expect(HebrewCalendar.dateAndTimeFromJulianDate(36872291.5) == (99999, 12, 29, 0, 0, 0))
-		#expect(HebrewCalendar.dateAndTimeFromJulianDate(365594433.5) == (999999, 12, 29, 0, 0, 0))
+		#expect(HebrewCalendar.dateAndTime(fromJulianDate: -364898823.5) == (-999999, 1, 1, 0, 0, 0))
+		#expect(HebrewCalendar.dateAndTime(fromJulianDate: -36176711.5) == (-99999, 1, 1, 0, 0, 0))
+		#expect(HebrewCalendar.dateAndTime(fromJulianDate: -3304494.5) == (-9999, 1, 1, 0, 0, 0))
+		#expect(HebrewCalendar.dateAndTime(fromJulianDate: 4000074.5) == (9999, 12, 29, 0, 0, 0))
+		#expect(HebrewCalendar.dateAndTime(fromJulianDate: 36872291.5) == (99999, 12, 29, 0, 0, 0))
+		#expect(HebrewCalendar.dateAndTime(fromJulianDate: 365594433.5) == (999999, 12, 29, 0, 0, 0))
 	}
 
 	@Test func postponementThreshold() {

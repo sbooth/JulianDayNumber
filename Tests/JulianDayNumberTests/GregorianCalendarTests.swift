@@ -138,12 +138,12 @@ import Testing
 		#expect(GregorianCalendar.julianDateFrom(year: 99999, month: 12, day: 31) == 38245308.5)
 		#expect(GregorianCalendar.julianDateFrom(year: 999999, month: 12, day: 31) == 366963558.5)
 
-		#expect(GregorianCalendar.dateAndTimeFromJulianDate(-363521074.5) == (-999999, 1, 1, 0, 0, 0))
-		#expect(GregorianCalendar.dateAndTimeFromJulianDate(-34802824.5) == (-99999, 1, 1, 0, 0, 0))
-		#expect(GregorianCalendar.dateAndTimeFromJulianDate(-1930999.5) == (-9999, 1, 1, 0, 0, 0))
-		#expect(GregorianCalendar.dateAndTimeFromJulianDate(5373483.5) == (9999, 12, 31, 0, 0, 0))
-		#expect(GregorianCalendar.dateAndTimeFromJulianDate(38245308.5) == (99999, 12, 31, 0, 0, 0))
-		#expect(GregorianCalendar.dateAndTimeFromJulianDate(366963558.5) == (999999, 12, 31, 0, 0, 0))
+		#expect(GregorianCalendar.dateAndTime(fromJulianDate: -363521074.5) == (-999999, 1, 1, 0, 0, 0))
+		#expect(GregorianCalendar.dateAndTime(fromJulianDate: -34802824.5) == (-99999, 1, 1, 0, 0, 0))
+		#expect(GregorianCalendar.dateAndTime(fromJulianDate: -1930999.5) == (-9999, 1, 1, 0, 0, 0))
+		#expect(GregorianCalendar.dateAndTime(fromJulianDate: 5373483.5) == (9999, 12, 31, 0, 0, 0))
+		#expect(GregorianCalendar.dateAndTime(fromJulianDate: 38245308.5) == (99999, 12, 31, 0, 0, 0))
+		#expect(GregorianCalendar.dateAndTime(fromJulianDate: 366963558.5) == (999999, 12, 31, 0, 0, 0))
 	}
 
 	@Test func arithmeticLimits() {

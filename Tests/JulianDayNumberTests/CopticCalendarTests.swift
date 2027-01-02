@@ -70,12 +70,12 @@ import Testing
 		#expect(CopticCalendar.julianDateFrom(year: 99999, month: 13, day: 5) == 38349662.5)
 		#expect(CopticCalendar.julianDateFrom(year: 999999, month: 13, day: 5) == 367074662.5)
 
-		#expect(CopticCalendar.dateAndTimeFromJulianDate(-363424970.5) == (-999999, 1, 1, 0, 0, 0))
-		#expect(CopticCalendar.dateAndTimeFromJulianDate(-34699970.5) == (-99999, 1, 1, 0, 0, 0))
-		#expect(CopticCalendar.dateAndTimeFromJulianDate(-1827470.5) == (-9999, 1, 1, 0, 0, 0))
-		#expect(CopticCalendar.dateAndTimeFromJulianDate(5477162.5) == (9999, 13, 5, 0, 0, 0))
-		#expect(CopticCalendar.dateAndTimeFromJulianDate(38349662.5) == (99999, 13, 5, 0, 0, 0))
-		#expect(CopticCalendar.dateAndTimeFromJulianDate(367074662.5) == (999999, 13, 5, 0, 0, 0))
+		#expect(CopticCalendar.dateAndTime(fromJulianDate: -363424970.5) == (-999999, 1, 1, 0, 0, 0))
+		#expect(CopticCalendar.dateAndTime(fromJulianDate: -34699970.5) == (-99999, 1, 1, 0, 0, 0))
+		#expect(CopticCalendar.dateAndTime(fromJulianDate: -1827470.5) == (-9999, 1, 1, 0, 0, 0))
+		#expect(CopticCalendar.dateAndTime(fromJulianDate: 5477162.5) == (9999, 13, 5, 0, 0, 0))
+		#expect(CopticCalendar.dateAndTime(fromJulianDate: 38349662.5) == (99999, 13, 5, 0, 0, 0))
+		#expect(CopticCalendar.dateAndTime(fromJulianDate: 367074662.5) == (999999, 13, 5, 0, 0, 0))
 	}
 
 	@Test func arithmeticLimits() {

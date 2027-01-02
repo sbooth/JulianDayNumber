@@ -78,12 +78,12 @@ import Testing
 		#expect(SakaCalendar.julianDateFrom(year: 99999, month: 12, day: 30) == 38273878.5)
 		#expect(SakaCalendar.julianDateFrom(year: 999999, month: 12, day: 30) == 366992128.5)
 
-		#expect(SakaCalendar.dateAndTimeFromJulianDate(-363492505.5) == (-999999, 1, 1, 0, 0, 0))
-		#expect(SakaCalendar.dateAndTimeFromJulianDate(-34774255.5) == (-99999, 1, 1, 0, 0, 0))
-		#expect(SakaCalendar.dateAndTimeFromJulianDate(-1902430.5) == (-9999, 1, 1, 0, 0, 0))
-		#expect(SakaCalendar.dateAndTimeFromJulianDate(5402053.5) == (9999, 12, 30, 0, 0, 0))
-		#expect(SakaCalendar.dateAndTimeFromJulianDate(38273878.5) == (99999, 12, 30, 0, 0, 0))
-		#expect(SakaCalendar.dateAndTimeFromJulianDate(366992128.5) == (999999, 12, 30, 0, 0, 0))
+		#expect(SakaCalendar.dateAndTime(fromJulianDate: -363492505.5) == (-999999, 1, 1, 0, 0, 0))
+		#expect(SakaCalendar.dateAndTime(fromJulianDate: -34774255.5) == (-99999, 1, 1, 0, 0, 0))
+		#expect(SakaCalendar.dateAndTime(fromJulianDate: -1902430.5) == (-9999, 1, 1, 0, 0, 0))
+		#expect(SakaCalendar.dateAndTime(fromJulianDate: 5402053.5) == (9999, 12, 30, 0, 0, 0))
+		#expect(SakaCalendar.dateAndTime(fromJulianDate: 38273878.5) == (99999, 12, 30, 0, 0, 0))
+		#expect(SakaCalendar.dateAndTime(fromJulianDate: 366992128.5) == (999999, 12, 30, 0, 0, 0))
 	}
 
 	@Test func arithmeticLimits() {
