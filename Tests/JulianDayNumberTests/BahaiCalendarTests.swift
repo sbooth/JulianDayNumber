@@ -77,12 +77,12 @@ import Testing
 		#expect(BahaiCalendar.julianDateFrom(year: 99999, month: 20, day: 19) == 38918529.5)
 		#expect(BahaiCalendar.julianDateFrom(year: 999999, month: 20, day: 19) == 367636779.5)
 
-		#expect(BahaiCalendar.dateAndTimeFromJulianDate(-362847853.5) == (-999999, 1, 1, 0, 0, 0))
-		#expect(BahaiCalendar.dateAndTimeFromJulianDate(-34129603.5) == (-99999, 1, 1, 0, 0, 0))
-		#expect(BahaiCalendar.dateAndTimeFromJulianDate(-1257778.5) == (-9999, 1, 1, 0, 0, 0))
-		#expect(BahaiCalendar.dateAndTimeFromJulianDate(6046704.5) == (9999, 20, 19, 0, 0, 0))
-		#expect(BahaiCalendar.dateAndTimeFromJulianDate(38918529.5) == (99999, 20, 19, 0, 0, 0))
-		#expect(BahaiCalendar.dateAndTimeFromJulianDate(367636779.5) == (999999, 20, 19, 0, 0, 0))
+		#expect(BahaiCalendar.dateAndTime(fromJulianDate: -362847853.5) == (-999999, 1, 1, 0, 0, 0))
+		#expect(BahaiCalendar.dateAndTime(fromJulianDate: -34129603.5) == (-99999, 1, 1, 0, 0, 0))
+		#expect(BahaiCalendar.dateAndTime(fromJulianDate: -1257778.5) == (-9999, 1, 1, 0, 0, 0))
+		#expect(BahaiCalendar.dateAndTime(fromJulianDate: 6046704.5) == (9999, 20, 19, 0, 0, 0))
+		#expect(BahaiCalendar.dateAndTime(fromJulianDate: 38918529.5) == (99999, 20, 19, 0, 0, 0))
+		#expect(BahaiCalendar.dateAndTime(fromJulianDate: 367636779.5) == (999999, 20, 19, 0, 0, 0))
 	}
 
 	@Test func arithmeticLimits() {

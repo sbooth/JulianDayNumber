@@ -77,7 +77,7 @@ extension YearMonthDayCalendar {
 	/// - Parameter julianDate: A Julian date.
 	///
 	/// - Returns: The year, month, day, hour, minute, and second corresponding to the specified Julian date.
-	public static func dateAndTimeFromJulianDate(_ julianDate: JulianDate) -> (year: Year, month: Month, day: Day, hour: Hour, minute: Minute, second: Second) {
+	public static func dateAndTime(fromJulianDate julianDate: JulianDate) -> (year: Year, month: Month, day: Day, hour: Hour, minute: Minute, second: Second) {
 		let ((Y, M, D), dayFraction) = dateAndDayFraction(fromJulianDate: julianDate)
 		let (h, m, s) = timeFromDayFraction(dayFraction)
 		return (Y, M, D, h, m, s)

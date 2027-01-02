@@ -41,12 +41,12 @@ import Testing
 		#expect(PersianCalendar.julianDateFrom(year: 99999, month: 13, day: 30) == 38451696.5)
 		#expect(PersianCalendar.julianDateFrom(year: 999999, month: 13, day: 30) == 366951696.5)
 
-		#expect(PersianCalendar.dateAndTimeFromJulianDate(-363047937.5) == (-999999, 1, 1, 0, 0, 0))
-		#expect(PersianCalendar.dateAndTimeFromJulianDate(-34547937.5) == (-99999, 1, 1, 0, 0, 0))
-		#expect(PersianCalendar.dateAndTimeFromJulianDate(-1697937.5) == (-9999, 1, 1, 0, 0, 0))
-		#expect(PersianCalendar.dateAndTimeFromJulianDate(5601696.5) == (9999, 13, 30, 0, 0, 0))
-		#expect(PersianCalendar.dateAndTimeFromJulianDate(38451696.5) == (99999, 13, 30, 0, 0, 0))
-		#expect(PersianCalendar.dateAndTimeFromJulianDate(366951696.5) == (999999, 13, 30, 0, 0, 0))
+		#expect(PersianCalendar.dateAndTime(fromJulianDate: -363047937.5) == (-999999, 1, 1, 0, 0, 0))
+		#expect(PersianCalendar.dateAndTime(fromJulianDate: -34547937.5) == (-99999, 1, 1, 0, 0, 0))
+		#expect(PersianCalendar.dateAndTime(fromJulianDate: -1697937.5) == (-9999, 1, 1, 0, 0, 0))
+		#expect(PersianCalendar.dateAndTime(fromJulianDate: 5601696.5) == (9999, 13, 30, 0, 0, 0))
+		#expect(PersianCalendar.dateAndTime(fromJulianDate: 38451696.5) == (99999, 13, 30, 0, 0, 0))
+		#expect(PersianCalendar.dateAndTime(fromJulianDate: 366951696.5) == (999999, 13, 30, 0, 0, 0))
 	}
 
 	@Test func arithmeticLimits() {

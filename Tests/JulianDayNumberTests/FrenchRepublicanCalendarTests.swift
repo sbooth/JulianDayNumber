@@ -75,12 +75,12 @@ import Testing
 		#expect(FrenchRepublicanCalendar.julianDateFrom(year: 99999, month: 13, day: 6) == 38899723.5)
 		#expect(FrenchRepublicanCalendar.julianDateFrom(year: 999999, month: 13, day: 6) == 367617973.5)
 
-		#expect(FrenchRepublicanCalendar.dateAndTimeFromJulianDate(-362866660.5) == (-999999, 1, 1, 0, 0, 0))
-		#expect(FrenchRepublicanCalendar.dateAndTimeFromJulianDate(-34148410.5) == (-99999, 1, 1, 0, 0, 0))
-		#expect(FrenchRepublicanCalendar.dateAndTimeFromJulianDate(-1276585.5) == (-9999, 1, 1, 0, 0, 0))
-		#expect(FrenchRepublicanCalendar.dateAndTimeFromJulianDate(6027898.5) == (9999, 13, 6, 0, 0, 0))
-		#expect(FrenchRepublicanCalendar.dateAndTimeFromJulianDate(38899723.5) == (99999, 13, 6, 0, 0, 0))
-		#expect(FrenchRepublicanCalendar.dateAndTimeFromJulianDate(367617973.5) == (999999, 13, 6, 0, 0, 0))
+		#expect(FrenchRepublicanCalendar.dateAndTime(fromJulianDate: -362866660.5) == (-999999, 1, 1, 0, 0, 0))
+		#expect(FrenchRepublicanCalendar.dateAndTime(fromJulianDate: -34148410.5) == (-99999, 1, 1, 0, 0, 0))
+		#expect(FrenchRepublicanCalendar.dateAndTime(fromJulianDate: -1276585.5) == (-9999, 1, 1, 0, 0, 0))
+		#expect(FrenchRepublicanCalendar.dateAndTime(fromJulianDate: 6027898.5) == (9999, 13, 6, 0, 0, 0))
+		#expect(FrenchRepublicanCalendar.dateAndTime(fromJulianDate: 38899723.5) == (99999, 13, 6, 0, 0, 0))
+		#expect(FrenchRepublicanCalendar.dateAndTime(fromJulianDate: 367617973.5) == (999999, 13, 6, 0, 0, 0))
 	}
 
 	@Test func arithmeticLimits() {

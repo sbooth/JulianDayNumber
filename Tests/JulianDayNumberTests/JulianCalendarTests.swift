@@ -228,12 +228,12 @@ import Testing
 		#expect(JulianCalendar.julianDateFrom(year: 99999, month: 12, day: 31) == 38246056.5)
 		#expect(JulianCalendar.julianDateFrom(year: 999999, month: 12, day: 31) == 366971056.5)
 
-		#expect(JulianCalendar.dateAndTimeFromJulianDate(-363528576.5) == (-999999, 1, 1, 0, 0, 0))
-		#expect(JulianCalendar.dateAndTimeFromJulianDate(-34803576.5) == (-99999, 1, 1, 0, 0, 0))
-		#expect(JulianCalendar.dateAndTimeFromJulianDate(-1931076.5) == (-9999, 1, 1, 0, 0, 0))
-		#expect(JulianCalendar.dateAndTimeFromJulianDate(5373556.5) == (9999, 12, 31, 0, 0, 0))
-		#expect(JulianCalendar.dateAndTimeFromJulianDate(38246056.5) == (99999, 12, 31, 0, 0, 0))
-		#expect(JulianCalendar.dateAndTimeFromJulianDate(366971056.5) == (999999, 12, 31, 0, 0, 0))
+		#expect(JulianCalendar.dateAndTime(fromJulianDate: -363528576.5) == (-999999, 1, 1, 0, 0, 0))
+		#expect(JulianCalendar.dateAndTime(fromJulianDate: -34803576.5) == (-99999, 1, 1, 0, 0, 0))
+		#expect(JulianCalendar.dateAndTime(fromJulianDate: -1931076.5) == (-9999, 1, 1, 0, 0, 0))
+		#expect(JulianCalendar.dateAndTime(fromJulianDate: 5373556.5) == (9999, 12, 31, 0, 0, 0))
+		#expect(JulianCalendar.dateAndTime(fromJulianDate: 38246056.5) == (99999, 12, 31, 0, 0, 0))
+		#expect(JulianCalendar.dateAndTime(fromJulianDate: 366971056.5) == (999999, 12, 31, 0, 0, 0))
 	}
 
 	@Test func arithmeticLimits() {

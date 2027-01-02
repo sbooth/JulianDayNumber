@@ -156,12 +156,12 @@ import Testing
 		#expect(IslamicCalendar.julianDateFrom(year: 99999, month: 12, day: 29) == 37384750.5)
 		#expect(IslamicCalendar.julianDateFrom(year: 999999, month: 12, day: 29) == 356314750.5)
 
-		#expect(IslamicCalendar.dateAndTimeFromJulianDate(-352418227.5) == (-999999, 1, 1, 0, 0, 0))
-		#expect(IslamicCalendar.dateAndTimeFromJulianDate(-33488227.5) == (-99999, 1, 1, 0, 0, 0))
-		#expect(IslamicCalendar.dateAndTimeFromJulianDate(-1595227.5) == (-9999, 1, 1, 0, 0, 0))
-		#expect(IslamicCalendar.dateAndTimeFromJulianDate(5491750.5) == (9999, 12, 29, 0, 0, 0))
-		#expect(IslamicCalendar.dateAndTimeFromJulianDate(37384750.5) == (99999, 12, 29, 0, 0, 0))
-		#expect(IslamicCalendar.dateAndTimeFromJulianDate(356314750.5) == (999999, 12, 29, 0, 0, 0))
+		#expect(IslamicCalendar.dateAndTime(fromJulianDate: -352418227.5) == (-999999, 1, 1, 0, 0, 0))
+		#expect(IslamicCalendar.dateAndTime(fromJulianDate: -33488227.5) == (-99999, 1, 1, 0, 0, 0))
+		#expect(IslamicCalendar.dateAndTime(fromJulianDate: -1595227.5) == (-9999, 1, 1, 0, 0, 0))
+		#expect(IslamicCalendar.dateAndTime(fromJulianDate: 5491750.5) == (9999, 12, 29, 0, 0, 0))
+		#expect(IslamicCalendar.dateAndTime(fromJulianDate: 37384750.5) == (99999, 12, 29, 0, 0, 0))
+		#expect(IslamicCalendar.dateAndTime(fromJulianDate: 356314750.5) == (999999, 12, 29, 0, 0, 0))
 	}
 
 	@Test func arithmeticLimits() {
