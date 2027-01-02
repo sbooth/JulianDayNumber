@@ -34,6 +34,12 @@ import Foundation
 		}
 	}
 
+	@Test func lowerLimit() {
+		// The number of days from the reference date to these days is less than `Int.min`
+		#expect(Date(julianDayNumber: .min).julianDayNumber == .min)
+		#expect(Date(julianDayNumber: .min + 1_048_576).julianDayNumber == .min + 1_048_576)
+	}
+
 	@Test func julianDayNumberInTimeZone() throws {
 		// 2027-02-05 23:00:00 UTC is 2027-02-06 07:00:00 in Beijing
 		let date = Date(julianDayNumber: GregorianCalendar.julianDayNumberFrom(year: 2027, month: 2, day: 5)).addingTimeInterval(23 * 3600)

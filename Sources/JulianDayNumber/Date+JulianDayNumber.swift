@@ -8,6 +8,7 @@
 import Foundation
 
 /// The Julian day number of the day in UTC beginning at Foundation's reference date.
+/// - Note: The reference date is 2001-01-01 00:00:00 UTC.
 private let referenceJDN_UTC: JulianDayNumber = 2451911
 
 extension Date {
@@ -51,7 +52,8 @@ extension Date {
 	private func julianDayNumber(secondsFromUTC seconds: Int) -> JulianDayNumber {
 		// Without rounding to whole seconds a time just before midnight may be rounded to the next day by the division
 		let localSeconds = timeIntervalSinceReferenceDate.rounded(.down) + Double(seconds)
-		return JulianDayNumber((localSeconds / 86400).rounded(.down)) + referenceJDN_UTC
+		// Add the reference day before converting because the number of days from it may not be representable as `Int`
+		return JulianDayNumber((localSeconds / 86400).rounded(.down) + Double(referenceJDN_UTC))
 	}
 
 	/// Creates a date value initialized to 00:00:00 UTC on the day with the specified Julian day number.
