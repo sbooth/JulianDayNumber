@@ -74,12 +74,12 @@ import Testing
 		#expect(MacedonianCalendar.julianDateFrom(year: 99999, month: 12, day: 31) == 38132342.5)
 		#expect(MacedonianCalendar.julianDateFrom(year: 999999, month: 12, day: 31) == 366857342.5)
 
-		#expect(MacedonianCalendar.dateAndTimeFromJulianDate(-363642291.5) == (-999999, 1, 1, 0, 0, 0))
-		#expect(MacedonianCalendar.dateAndTimeFromJulianDate(-34917291.5) == (-99999, 1, 1, 0, 0, 0))
-		#expect(MacedonianCalendar.dateAndTimeFromJulianDate(-2044791.5) == (-9999, 1, 1, 0, 0, 0))
-		#expect(MacedonianCalendar.dateAndTimeFromJulianDate(5259842.5) == (9999, 12, 31, 0, 0, 0))
-		#expect(MacedonianCalendar.dateAndTimeFromJulianDate(38132342.5) == (99999, 12, 31, 0, 0, 0))
-		#expect(MacedonianCalendar.dateAndTimeFromJulianDate(366857342.5) == (999999, 12, 31, 0, 0, 0))
+		#expect(MacedonianCalendar.dateAndTime(fromJulianDate: -363642291.5) == (-999999, 1, 1, 0, 0, 0))
+		#expect(MacedonianCalendar.dateAndTime(fromJulianDate: -34917291.5) == (-99999, 1, 1, 0, 0, 0))
+		#expect(MacedonianCalendar.dateAndTime(fromJulianDate: -2044791.5) == (-9999, 1, 1, 0, 0, 0))
+		#expect(MacedonianCalendar.dateAndTime(fromJulianDate: 5259842.5) == (9999, 12, 31, 0, 0, 0))
+		#expect(MacedonianCalendar.dateAndTime(fromJulianDate: 38132342.5) == (99999, 12, 31, 0, 0, 0))
+		#expect(MacedonianCalendar.dateAndTime(fromJulianDate: 366857342.5) == (999999, 12, 31, 0, 0, 0))
 	}
 
 	@Test func arithmeticLimits() {

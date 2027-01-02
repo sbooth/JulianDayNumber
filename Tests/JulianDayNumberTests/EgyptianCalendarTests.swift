@@ -46,12 +46,12 @@ import Testing
 		#expect(EgyptianCalendar.julianDateFrom(year: 99999, month: 13, day: 5) == 37948271.5)
 		#expect(EgyptianCalendar.julianDateFrom(year: 999999, month: 13, day: 5) == 366448271.5)
 
-		#expect(EgyptianCalendar.dateAndTimeFromJulianDate(-363551362.5) == (-999999, 1, 1, 0, 0, 0))
-		#expect(EgyptianCalendar.dateAndTimeFromJulianDate(-35051362.5) == (-99999, 1, 1, 0, 0, 0))
-		#expect(EgyptianCalendar.dateAndTimeFromJulianDate(-2201362.5) == (-9999, 1, 1, 0, 0, 0))
-		#expect(EgyptianCalendar.dateAndTimeFromJulianDate(5098271.5) == (9999, 13, 5, 0, 0, 0))
-		#expect(EgyptianCalendar.dateAndTimeFromJulianDate(37948271.5) == (99999, 13, 5, 0, 0, 0))
-		#expect(EgyptianCalendar.dateAndTimeFromJulianDate(366448271.5) == (999999, 13, 5, 0, 0, 0))
+		#expect(EgyptianCalendar.dateAndTime(fromJulianDate: -363551362.5) == (-999999, 1, 1, 0, 0, 0))
+		#expect(EgyptianCalendar.dateAndTime(fromJulianDate: -35051362.5) == (-99999, 1, 1, 0, 0, 0))
+		#expect(EgyptianCalendar.dateAndTime(fromJulianDate: -2201362.5) == (-9999, 1, 1, 0, 0, 0))
+		#expect(EgyptianCalendar.dateAndTime(fromJulianDate: 5098271.5) == (9999, 13, 5, 0, 0, 0))
+		#expect(EgyptianCalendar.dateAndTime(fromJulianDate: 37948271.5) == (99999, 13, 5, 0, 0, 0))
+		#expect(EgyptianCalendar.dateAndTime(fromJulianDate: 366448271.5) == (999999, 13, 5, 0, 0, 0))
 	}
 
 	@Test func arithmeticLimits() {

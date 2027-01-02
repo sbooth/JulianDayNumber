@@ -73,12 +73,12 @@ import Testing
 		#expect(EthiopianCalendar.julianDateFrom(year: 99999, month: 13, day: 5) == 38248853.5)
 		#expect(EthiopianCalendar.julianDateFrom(year: 999999, month: 13, day: 5) == 366973853.5)
 
-		#expect(EthiopianCalendar.dateAndTimeFromJulianDate(-363525779.5) == (-999999, 1, 1, 0, 0, 0))
-		#expect(EthiopianCalendar.dateAndTimeFromJulianDate(-34800779.5) == (-99999, 1, 1, 0, 0, 0))
-		#expect(EthiopianCalendar.dateAndTimeFromJulianDate(-1928279.5) == (-9999, 1, 1, 0, 0, 0))
-		#expect(EthiopianCalendar.dateAndTimeFromJulianDate(5376353.5) == (9999, 13, 5, 0, 0, 0))
-		#expect(EthiopianCalendar.dateAndTimeFromJulianDate(38248853.5) == (99999, 13, 5, 0, 0, 0))
-		#expect(EthiopianCalendar.dateAndTimeFromJulianDate(366973853.5) == (999999, 13, 5, 0, 0, 0))
+		#expect(EthiopianCalendar.dateAndTime(fromJulianDate: -363525779.5) == (-999999, 1, 1, 0, 0, 0))
+		#expect(EthiopianCalendar.dateAndTime(fromJulianDate: -34800779.5) == (-99999, 1, 1, 0, 0, 0))
+		#expect(EthiopianCalendar.dateAndTime(fromJulianDate: -1928279.5) == (-9999, 1, 1, 0, 0, 0))
+		#expect(EthiopianCalendar.dateAndTime(fromJulianDate: 5376353.5) == (9999, 13, 5, 0, 0, 0))
+		#expect(EthiopianCalendar.dateAndTime(fromJulianDate: 38248853.5) == (99999, 13, 5, 0, 0, 0))
+		#expect(EthiopianCalendar.dateAndTime(fromJulianDate: 366973853.5) == (999999, 13, 5, 0, 0, 0))
 	}
 
 	@Test func arithmeticLimits() {

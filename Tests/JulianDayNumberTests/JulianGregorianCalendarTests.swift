@@ -159,32 +159,32 @@ import Testing
 		#expect(JulianGregorianCalendar.julianDateFrom(year: -1001, month: 8, day: 17.9) == 1355671.4)
 		#expect(JulianGregorianCalendar.julianDateFrom(year: -4712, month: 1, day: 1.5) == 0)
 
-		#expect(JulianGregorianCalendar.dateAndTimeFromJulianDate(2451545) == (2000, 1, 1, 12, 0, 0))
-		#expect(JulianGregorianCalendar.dateAndTimeFromJulianDate(2451179.5) == (1999, 1, 1, 0, 0, 0))
-		#expect(JulianGregorianCalendar.dateAndTimeFromJulianDate(2446822.5) == (1987, 1, 27, 0, 0, 0))
-		#expect(JulianGregorianCalendar.dateAndTimeFromJulianDate(2446966) == (1987, 6, 19, 12, 0, 0))
-		#expect(JulianGregorianCalendar.dateAndTimeFromJulianDate(2447187.5) == (1988, 1, 27, 0, 0, 0))
-		#expect(JulianGregorianCalendar.dateAndTimeFromJulianDate(2447332.0) == (1988, 6, 19, 12, 0, 0))
-		#expect(JulianGregorianCalendar.dateAndTimeFromJulianDate(2415020.5) == (1900, 1, 1, 0, 0, 0))
-		#expect(JulianGregorianCalendar.dateAndTimeFromJulianDate(2305447.5) == (1600, 1, 1, 0, 0, 0))
-		#expect(JulianGregorianCalendar.dateAndTimeFromJulianDate(2305812.5) == (1600, 12, 31, 0, 0, 0))
+		#expect(JulianGregorianCalendar.dateAndTime(fromJulianDate: 2451545) == (2000, 1, 1, 12, 0, 0))
+		#expect(JulianGregorianCalendar.dateAndTime(fromJulianDate: 2451179.5) == (1999, 1, 1, 0, 0, 0))
+		#expect(JulianGregorianCalendar.dateAndTime(fromJulianDate: 2446822.5) == (1987, 1, 27, 0, 0, 0))
+		#expect(JulianGregorianCalendar.dateAndTime(fromJulianDate: 2446966) == (1987, 6, 19, 12, 0, 0))
+		#expect(JulianGregorianCalendar.dateAndTime(fromJulianDate: 2447187.5) == (1988, 1, 27, 0, 0, 0))
+		#expect(JulianGregorianCalendar.dateAndTime(fromJulianDate: 2447332.0) == (1988, 6, 19, 12, 0, 0))
+		#expect(JulianGregorianCalendar.dateAndTime(fromJulianDate: 2415020.5) == (1900, 1, 1, 0, 0, 0))
+		#expect(JulianGregorianCalendar.dateAndTime(fromJulianDate: 2305447.5) == (1600, 1, 1, 0, 0, 0))
+		#expect(JulianGregorianCalendar.dateAndTime(fromJulianDate: 2305812.5) == (1600, 12, 31, 0, 0, 0))
 //		#expect(JulianGregorianCalendar.dateAndTimeFrom(2026871.8) == (837, 4, 10, 7, 12, 0))
 		// Account for floating-point error since 2026871.8 is not perfectly representable by a double (real value is 2026871.80000000005)
-		var calendarDate = JulianGregorianCalendar.dateAndTimeFromJulianDate(2026871.8)
+		var calendarDate = JulianGregorianCalendar.dateAndTime(fromJulianDate: 2026871.8)
 		#expect((calendarDate.year, calendarDate.month, calendarDate.day) == (837, 4, 10))
-		var fractionalDay = fractionalDayFrom(hour: calendarDate.hour, minute: calendarDate.minute, second: calendarDate.second)
-		#expect(abs(fractionalDay - 0.3) < 0.000005) // ≈1/2 second accuracy check
-		#expect(JulianGregorianCalendar.dateAndTimeFromJulianDate(1676496.5) == (-123, 12, 31, 0, 0, 0))
-		#expect(JulianGregorianCalendar.dateAndTimeFromJulianDate(1676497.5) == (-122, 1, 1, 0, 0, 0))
-		#expect(JulianGregorianCalendar.dateAndTimeFromJulianDate(1356001) == (-1000, 7, 12, 12, 0, 0))
-		#expect(JulianGregorianCalendar.dateAndTimeFromJulianDate(1355866.5) == (-1000, 2, 29, 0, 0, 0))
+		var secondOfDay = Double(calendarDate.hour * 3600 + calendarDate.minute * 60) + calendarDate.second
+		#expect(abs(secondOfDay - 25920) < 0.001) // 07:12:00
+		#expect(JulianGregorianCalendar.dateAndTime(fromJulianDate: 1676496.5) == (-123, 12, 31, 0, 0, 0))
+		#expect(JulianGregorianCalendar.dateAndTime(fromJulianDate: 1676497.5) == (-122, 1, 1, 0, 0, 0))
+		#expect(JulianGregorianCalendar.dateAndTime(fromJulianDate: 1356001) == (-1000, 7, 12, 12, 0, 0))
+		#expect(JulianGregorianCalendar.dateAndTime(fromJulianDate: 1355866.5) == (-1000, 2, 29, 0, 0, 0))
 //		#expect(JulianGregorianCalendar.dateAndTimeFrom(1355671.4) == (-1001, 8, 17, 21, 36, 0))
 		// Account for floating-point error since 1355671.4 is not perfectly representable by a double (real value is 1355671.39999999991)
-		calendarDate = JulianGregorianCalendar.dateAndTimeFromJulianDate(1355671.4)
+		calendarDate = JulianGregorianCalendar.dateAndTime(fromJulianDate: 1355671.4)
 		#expect((calendarDate.year, calendarDate.month, calendarDate.day) == (-1001, 8, 17))
-		fractionalDay = fractionalDayFrom(hour: calendarDate.hour, minute: calendarDate.minute, second: calendarDate.second)
-		#expect(abs(fractionalDay - 0.9) < 0.000005)  // ≈1/2 second accuracy check
-		#expect(JulianGregorianCalendar.dateAndTimeFromJulianDate(0) == (-4712, 1, 1, 12, 0, 0))
+		secondOfDay = Double(calendarDate.hour * 3600 + calendarDate.minute * 60) + calendarDate.second
+		#expect(abs(secondOfDay - 77760) < 0.001) // 21:36:00
+		#expect(JulianGregorianCalendar.dateAndTime(fromJulianDate: 0) == (-4712, 1, 1, 12, 0, 0))
 
 		#expect(JulianGregorianCalendar.julianDateFrom(year: -4713, month: 12, day: 31, hour: 12) == -1)
 		#expect(JulianGregorianCalendar.julianDateFrom(year: -4712, month: 1, day: 1) == -0.5)
@@ -192,14 +192,14 @@ import Testing
 		#expect(JulianGregorianCalendar.julianDateFrom(year: -4712, month: 1, day: 2) == 0.5)
 		#expect(JulianGregorianCalendar.julianDateFrom(year: -4712, month: 1, day: 2, hour: 12) == 1)
 
-		#expect(JulianGregorianCalendar.dateAndTimeFromJulianDate(-1) == (-4713, 12, 31, 12, 0, 0))
-		#expect(JulianGregorianCalendar.dateAndTimeFromJulianDate(-0.5) == (-4712, 1, 1, 0, 0, 0))
-		#expect(JulianGregorianCalendar.dateAndTimeFromJulianDate(0) == (-4712, 1, 1, 12, 0, 0))
-		#expect(JulianGregorianCalendar.dateAndTimeFromJulianDate(0.5) == (-4712, 1, 2, 0, 0, 0))
-		#expect(JulianGregorianCalendar.dateAndTimeFromJulianDate(1) == (-4712, 1, 2, 12, 0, 0))
+		#expect(JulianGregorianCalendar.dateAndTime(fromJulianDate: -1) == (-4713, 12, 31, 12, 0, 0))
+		#expect(JulianGregorianCalendar.dateAndTime(fromJulianDate: -0.5) == (-4712, 1, 1, 0, 0, 0))
+		#expect(JulianGregorianCalendar.dateAndTime(fromJulianDate: 0) == (-4712, 1, 1, 12, 0, 0))
+		#expect(JulianGregorianCalendar.dateAndTime(fromJulianDate: 0.5) == (-4712, 1, 2, 0, 0, 0))
+		#expect(JulianGregorianCalendar.dateAndTime(fromJulianDate: 1) == (-4712, 1, 2, 12, 0, 0))
 
-		#expect(JulianGregorianCalendar.dateAndTimeFromJulianDate(-1.75) == (-4713, 12, 30, 18, 0, 0))
-		#expect(JulianGregorianCalendar.dateAndTimeFromJulianDate(1.75) == (-4712, 1, 3, 6, 0, 0))
+		#expect(JulianGregorianCalendar.dateAndTime(fromJulianDate: -1.75) == (-4713, 12, 30, 18, 0, 0))
+		#expect(JulianGregorianCalendar.dateAndTime(fromJulianDate: 1.75) == (-4712, 1, 3, 6, 0, 0))
 	}
 
 	@Test func limits() {
@@ -210,12 +210,12 @@ import Testing
 		#expect(JulianGregorianCalendar.julianDateFrom(year: 99999, month: 12, day: 31) == 38245308.5)
 		#expect(JulianGregorianCalendar.julianDateFrom(year: 999999, month: 12, day: 31) == 366963558.5)
 
-		#expect(JulianGregorianCalendar.dateAndTimeFromJulianDate(-363528576.5) == (-999999, 1, 1, 0, 0, 0))
-		#expect(JulianGregorianCalendar.dateAndTimeFromJulianDate(-34803576.5) == (-99999, 1, 1, 0, 0, 0))
-		#expect(JulianGregorianCalendar.dateAndTimeFromJulianDate(-1931076.5) == (-9999, 1, 1, 0, 0, 0))
-		#expect(JulianGregorianCalendar.dateAndTimeFromJulianDate(5373483.5) == (9999, 12, 31, 0, 0, 0))
-		#expect(JulianGregorianCalendar.dateAndTimeFromJulianDate(38245308.5) == (99999, 12, 31, 0, 0, 0))
-		#expect(JulianGregorianCalendar.dateAndTimeFromJulianDate(366963558.5) == (999999, 12, 31, 0, 0, 0))
+		#expect(JulianGregorianCalendar.dateAndTime(fromJulianDate: -363528576.5) == (-999999, 1, 1, 0, 0, 0))
+		#expect(JulianGregorianCalendar.dateAndTime(fromJulianDate: -34803576.5) == (-99999, 1, 1, 0, 0, 0))
+		#expect(JulianGregorianCalendar.dateAndTime(fromJulianDate: -1931076.5) == (-9999, 1, 1, 0, 0, 0))
+		#expect(JulianGregorianCalendar.dateAndTime(fromJulianDate: 5373483.5) == (9999, 12, 31, 0, 0, 0))
+		#expect(JulianGregorianCalendar.dateAndTime(fromJulianDate: 38245308.5) == (99999, 12, 31, 0, 0, 0))
+		#expect(JulianGregorianCalendar.dateAndTime(fromJulianDate: 366963558.5) == (999999, 12, 31, 0, 0, 0))
 	}
 
 	@Test func arithmeticLimits() {

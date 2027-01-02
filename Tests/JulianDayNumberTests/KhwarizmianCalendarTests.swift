@@ -38,12 +38,12 @@ import Testing
 		#expect(KhwarizmianCalendar.julianDateFrom(year: 99999, month: 13, day: 5) == 38451701.5)
 		#expect(KhwarizmianCalendar.julianDateFrom(year: 999999, month: 13, day: 5) == 366951701.5)
 
-		#expect(KhwarizmianCalendar.dateAndTimeFromJulianDate(-363047932.5) == (-999999, 1, 1, 0, 0, 0))
-		#expect(KhwarizmianCalendar.dateAndTimeFromJulianDate(-34547932.5) == (-99999, 1, 1, 0, 0, 0))
-		#expect(KhwarizmianCalendar.dateAndTimeFromJulianDate(-1697932.5) == (-9999, 1, 1, 0, 0, 0))
-		#expect(KhwarizmianCalendar.dateAndTimeFromJulianDate(5601701.5) == (9999, 13, 5, 0, 0, 0))
-		#expect(KhwarizmianCalendar.dateAndTimeFromJulianDate(38451701.5) == (99999, 13, 5, 0, 0, 0))
-		#expect(KhwarizmianCalendar.dateAndTimeFromJulianDate(366951701.5) == (999999, 13, 5, 0, 0, 0))
+		#expect(KhwarizmianCalendar.dateAndTime(fromJulianDate: -363047932.5) == (-999999, 1, 1, 0, 0, 0))
+		#expect(KhwarizmianCalendar.dateAndTime(fromJulianDate: -34547932.5) == (-99999, 1, 1, 0, 0, 0))
+		#expect(KhwarizmianCalendar.dateAndTime(fromJulianDate: -1697932.5) == (-9999, 1, 1, 0, 0, 0))
+		#expect(KhwarizmianCalendar.dateAndTime(fromJulianDate: 5601701.5) == (9999, 13, 5, 0, 0, 0))
+		#expect(KhwarizmianCalendar.dateAndTime(fromJulianDate: 38451701.5) == (99999, 13, 5, 0, 0, 0))
+		#expect(KhwarizmianCalendar.dateAndTime(fromJulianDate: 366951701.5) == (999999, 13, 5, 0, 0, 0))
 	}
 
 	@Test func arithmeticLimits() {
