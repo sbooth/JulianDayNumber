@@ -172,8 +172,8 @@ import Testing
 		// Account for floating-point error since 2026871.8 is not perfectly representable by a double (real value is 2026871.80000000005)
 		var calendarDate = JulianGregorianCalendar.dateAndTimeFromJulianDate(2026871.8)
 		#expect((calendarDate.year, calendarDate.month, calendarDate.day) == (837, 4, 10))
-		var fractionalDay = dayFractionFrom(hour: calendarDate.hour, minute: calendarDate.minute, second: calendarDate.second)
-		#expect(abs(fractionalDay - 0.3) < 0.000005) // ≈1/2 second accuracy check
+		var dayFraction = dayFractionFrom(hour: calendarDate.hour, minute: calendarDate.minute, second: calendarDate.second)
+		#expect(abs(dayFraction - 0.3) < 0.000005) // ≈1/2 second accuracy check
 		#expect(JulianGregorianCalendar.dateAndTimeFromJulianDate(1676496.5) == (-123, 12, 31, 0, 0, 0))
 		#expect(JulianGregorianCalendar.dateAndTimeFromJulianDate(1676497.5) == (-122, 1, 1, 0, 0, 0))
 		#expect(JulianGregorianCalendar.dateAndTimeFromJulianDate(1356001) == (-1000, 7, 12, 12, 0, 0))
@@ -182,8 +182,8 @@ import Testing
 		// Account for floating-point error since 1355671.4 is not perfectly representable by a double (real value is 1355671.39999999991)
 		calendarDate = JulianGregorianCalendar.dateAndTimeFromJulianDate(1355671.4)
 		#expect((calendarDate.year, calendarDate.month, calendarDate.day) == (-1001, 8, 17))
-		fractionalDay = dayFractionFrom(hour: calendarDate.hour, minute: calendarDate.minute, second: calendarDate.second)
-		#expect(abs(fractionalDay - 0.9) < 0.000005)  // ≈1/2 second accuracy check
+		dayFraction = dayFractionFrom(hour: calendarDate.hour, minute: calendarDate.minute, second: calendarDate.second)
+		#expect(abs(dayFraction - 0.9) < 0.000005)  // ≈1/2 second accuracy check
 		#expect(JulianGregorianCalendar.dateAndTimeFromJulianDate(0) == (-4712, 1, 1, 12, 0, 0))
 
 		#expect(JulianGregorianCalendar.julianDateFrom(year: -4713, month: 12, day: 31, hour: 12) == -1)
