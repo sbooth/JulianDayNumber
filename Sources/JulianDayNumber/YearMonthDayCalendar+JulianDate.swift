@@ -84,9 +84,9 @@ extension YearMonthDayCalendar {
 	}
 }
 
-// MARK: - Internal Functions
+// MARK: - Private Functions
 
-/// Converts an hour, minute, and second to a day fraction in the half-open interval `[0, 1)` and returns the result.
+/// Converts an hour, minute, and second to a day fraction and returns the result.
 ///
 /// This function assumes a day is exactly 24 hours, an hour is exactly 60 minutes, and a minute is exactly 60 seconds.
 ///
@@ -95,8 +95,9 @@ extension YearMonthDayCalendar {
 ///   - m: A minute number on the half-open interval `[0, 60)`.
 ///   - s: A second number on the half-open interval `[0, 60)`.
 ///
-/// - Returns: The day fraction for the specified hour, minute, and second.
-func dayFractionFrom(hour h: YearMonthDayCalendar.Hour, minute m: YearMonthDayCalendar.Minute, second s: YearMonthDayCalendar.Second) -> Double {
+/// - Returns: The day fraction for the specified hour, minute, and second. A time immediately before midnight may be
+///   rounded to `1`.
+private func dayFractionFrom(hour h: YearMonthDayCalendar.Hour, minute m: YearMonthDayCalendar.Minute, second s: YearMonthDayCalendar.Second) -> Double {
 	(Double(h) / 24) + (Double(m) / 1440) + (s / 86400)
 }
 
@@ -107,7 +108,7 @@ func dayFractionFrom(hour h: YearMonthDayCalendar.Hour, minute m: YearMonthDayCa
 /// - Parameter dayFraction: A day fraction in the half-open interval `[0, 1)`.
 ///
 /// - Returns: The hour, minute, and second for the specified day fraction.
-func timeFromDayFraction(_ dayFraction: Double) -> (hour: YearMonthDayCalendar.Hour, minute: YearMonthDayCalendar.Minute, second: YearMonthDayCalendar.Second) {
+private func timeFromDayFraction(_ dayFraction: Double) -> (hour: YearMonthDayCalendar.Hour, minute: YearMonthDayCalendar.Minute, second: YearMonthDayCalendar.Second) {
 	let (hour, hourFraction) = modf(dayFraction * 24)
 	let (minute, minuteFraction) = modf(hourFraction * 60)
 	let second = minuteFraction * 60
