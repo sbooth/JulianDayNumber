@@ -32,8 +32,41 @@ import Testing
 			#expect(result.dayFraction == dayFraction)
 			#expect(GregorianCalendar.julianDate(from: result.date, dayFraction: result.dayFraction) == julianDate)
 		}
-		// The latest time before midnight
-		#expect(GregorianCalendar.dateAndDayFraction(fromJulianDate: (-0.5).nextDown).dayFraction < 1)
+	}
+
+	@Test func midnight() {
+		// The Julian dates immediately before, at, and after midnight
+		for J in [-2_451_911, -2, -1, 0, 1, 2, 3, 4, 2_451_911] {
+			let midnight = JulianDate(J) - 0.5
+
+			let before = GregorianCalendar.dateAndDayFraction(fromJulianDate: midnight.nextDown)
+			#expect(before.date == GregorianCalendar.date(fromJulianDayNumber: J - 1))
+			#expect(before.dayFraction > 0.999999 && before.dayFraction < 1)
+
+			let at = GregorianCalendar.dateAndDayFraction(fromJulianDate: midnight)
+			#expect(at.date == GregorianCalendar.date(fromJulianDayNumber: J))
+			#expect(at.dayFraction == 0)
+
+			let after = GregorianCalendar.dateAndDayFraction(fromJulianDate: midnight.nextUp)
+			#expect(after.date == GregorianCalendar.date(fromJulianDayNumber: J))
+			#expect(after.dayFraction >= 0 && after.dayFraction < 0.000001)
+		}
+
+		// Adding 0.5 to this Julian date rounds to 1
+		let (Y, M, D, h, m, s) = GregorianCalendar.dateAndTimeFromJulianDate(0.5.nextDown)
+		#expect((Y, M, D) == GregorianCalendar.date(fromJulianDayNumber: 0))
+		#expect((h, m) == (23, 59))
+		#expect(s > 59.999 && s < 60)
+	}
+
+	@Test func largeJulianDates() {
+		// Julian dates this large are whole numbers, and adding 0.5 rounds to the next day when they are odd
+		for julianDate in [0x1p52 + 1, -0x1p52 - 1] {
+			guard let J = Int(exactly: julianDate) else { continue }
+			let (date, dayFraction) = GregorianCalendar.dateAndDayFraction(fromJulianDate: julianDate)
+			#expect(date == GregorianCalendar.date(fromJulianDayNumber: J))
+			#expect(dayFraction == 0.5)
+		}
 	}
 
 	@Test func yearMonthDay() {

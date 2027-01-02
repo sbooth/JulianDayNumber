@@ -36,8 +36,11 @@ extension ArithmeticCalendar {
 	///
 	/// - SeeAlso: ``julianDate(from:dayFraction:)``
 	public static func dateAndDayFraction(fromJulianDate julianDate: JulianDate) -> (date: DateType, dayFraction: Double) {
-		let julianDatePlus12Hours = julianDate + 0.5
-		let J = julianDatePlus12Hours.rounded(.down)
-		return (date(fromJulianDayNumber: JulianDayNumber(J)), julianDatePlus12Hours - J)
+		// Adding 0.5 to the Julian date may round to the next day
+		let wholeDays = julianDate.rounded(.down)
+		let fraction = julianDate - wholeDays
+		let J = fraction < 0.5 ? wholeDays : wholeDays + 1
+		let dayFraction = fraction < 0.5 ? min(fraction + 0.5, Double(1).nextDown) : fraction - 0.5
+		return (date(fromJulianDayNumber: JulianDayNumber(J)), dayFraction)
 	}
 }
