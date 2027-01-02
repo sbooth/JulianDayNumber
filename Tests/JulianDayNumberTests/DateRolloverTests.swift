@@ -91,6 +91,10 @@ import Testing
 				for c in values {
 					let J = ISOCalendar.julianDayNumber(from: (a, b, c))
 					#expect(ISOCalendar.julianDayNumber(from: ISOCalendar.date(fromJulianDayNumber: J)) == J)
+					for isLeap in [false, true] {
+						let J = ChineseCalendar.julianDayNumber(from: (a, ChineseCalendar.Month(b, isLeap: isLeap), c))
+						#expect(ChineseCalendar.julianDayNumber(from: ChineseCalendar.date(fromJulianDayNumber: J)) == J)
+					}
 				}
 			}
 			let J = MayaLongCountCalendar.julianDayNumber(from: (a, a, a, a, a))
@@ -167,6 +171,16 @@ import Testing
 		let (year, week, weekday) = ISOCalendar.latestDate
 		#expect(ISOCalendar.julianDayNumber(from: (year, week - 1, weekday + 7)) == .max)
 		#expect(ISOCalendar.julianDayNumber(from: (year + 1, week - ISOCalendar.isoWeeksInYear(year), weekday)) == .max)
+	}
+
+	@Test func chinese() {
+		#expect(ChineseCalendar.julianDayNumber(from: (2026, 13, 1)) == ChineseCalendar.julianDayNumber(from: (2027, 1, 1)))
+		#expect(ChineseCalendar.julianDayNumber(from: (2027, 0, 1)) == ChineseCalendar.julianDayNumber(from: (2026, 12, 1)))
+		#expect(ChineseCalendar.julianDayNumber(from: (2027, 1, 0)) == ChineseCalendar.julianDayNumber(from: (2026, 12, 29)))
+		#expect(ChineseCalendar.julianDayNumber(from: (2024, .leap(18), 1)) == ChineseCalendar.julianDayNumber(from: (2025, .leap(6), 1)))
+		// From the last year in the table to the first year after it and from the first year to the last year before it
+		#expect(ChineseCalendar.julianDayNumber(from: (2300, 13, 1)) == ChineseCalendar.julianDayNumber(from: (2301, 1, 1)))
+		#expect(ChineseCalendar.julianDayNumber(from: (1901, 0, 1)) == ChineseCalendar.julianDayNumber(from: (1900, 12, 1)))
 	}
 
 	@Test func mayaLongCount() {

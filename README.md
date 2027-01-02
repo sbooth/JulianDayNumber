@@ -10,6 +10,7 @@ Julian day number and Julian date calculations supporting the following calendar
 | [Armenian](https://swiftpackageindex.com/sbooth/juliandaynumber/main/documentation/juliandaynumber/armeniancalendar) | 0552-07-11 CE | Armenian |
 | [Babylonian](https://swiftpackageindex.com/sbooth/juliandaynumber/main/documentation/juliandaynumber/babyloniancalendar) | 0311-04-03 BCE | Seleucid |
 | [Baháʼí](https://swiftpackageindex.com/sbooth/juliandaynumber/main/documentation/juliandaynumber/bahaicalendar) | 1844-03-21 CE | Baháʼí |
+| [Chinese](https://swiftpackageindex.com/sbooth/juliandaynumber/main/documentation/juliandaynumber/chinesecalendar) | 0001-02-11 CE | |
 | [Coptic](https://swiftpackageindex.com/sbooth/juliandaynumber/main/documentation/juliandaynumber/copticcalendar) | 0284-08-29 CE | Diocletian |
 | [Egyptian](https://swiftpackageindex.com/sbooth/juliandaynumber/main/documentation/juliandaynumber/egyptiancalendar) | 0747-02-26 BCE | Nabonassar |
 | [Ethiopian](https://swiftpackageindex.com/sbooth/juliandaynumber/main/documentation/juliandaynumber/ethiopiancalendar) | 0008-08-29 CE | Incarnation |
