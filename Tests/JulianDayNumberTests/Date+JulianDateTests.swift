@@ -9,7 +9,7 @@ import Testing
 import Foundation
 @testable import JulianDayNumber
 
-@Suite struct DateJDTests {
+@Suite struct DateJulianDateTests {
 	@Test func referenceDate() {
 		#expect(Date(timeIntervalSinceReferenceDate: 0).julianDate == 2451910.5)
 		#expect(Date(julianDate: 2451910.5) == Date(timeIntervalSinceReferenceDate: 0))
